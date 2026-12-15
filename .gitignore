@@ -1,0 +1,13 @@
+# Build-Ausgaben
+bin/
+obj/
+release/
+.vs/
+*.user
+TestResults/
+
+# Game file, not part of the source code
+Among Us.exe
+
+# Working notes and plans, local only
+docs/

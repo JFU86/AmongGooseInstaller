@@ -1,0 +1,21 @@
+Web|Prüfe deine Internetverbindung und versuche es noch einmal.|Der Remoteserver hat einen Fehler zurückgegeben: (404) Nicht gefunden.
+WebInner|Prüfe deine Internetverbindung und versuche es noch einmal.|lesen\nx
+Socket|Prüfe deine Internetverbindung und versuche es noch einmal.|lesen\nEine vorhandene Verbindung wurde vom Remotehost geschlossen
+InvalidData|Die heruntergeladene Datei ist unvollständig. Versuche es noch einmal. Klappt es wieder nicht, melde das Problem über Einstellungen → „Problem melden“.|zip kaputt
+Unauthorized|Windows erlaubt hier keinen Zugriff. Schließe Among Us und offene Ordnerfenster und versuche es noch einmal.|verboten
+DiskFull|Auf dem Laufwerk ist nicht genug Platz frei. Schaffe Platz und versuche es noch einmal.|voll
+HandleDiskFull|Auf dem Laufwerk ist nicht genug Platz frei. Schaffe Platz und versuche es noch einmal.|voll
+Sharing|Eine Datei ist gerade geöffnet. Schließe Among Us und offene Ordnerfenster und versuche es noch einmal.|teilen
+Lock|Eine Datei ist gerade geöffnet. Schließe Among Us und offene Ordnerfenster und versuche es noch einmal.|sperre
+FileNotFound|Eine Datei fehlt. Versuche es noch einmal.|fehlt
+DirNotFound|Eine Datei fehlt. Versuche es noch einmal.|ordner fehlt
+Io|Versuche es noch einmal. Klappt es wieder nicht, melde das Problem über Einstellungen → „Problem melden“.|allgemein
+Other|Versuche es noch einmal. Klappt es wieder nicht, melde das Problem über Einstellungen → „Problem melden“.|anders
+AggregateOne|Windows erlaubt hier keinen Zugriff. Schließe Among Us und offene Ordnerfenster und versuche es noch einmal.|Mindestens ein Fehler ist aufgetreten.\ninnen
+AggregateTwo|Versuche es noch einmal. Klappt es wieder nicht, melde das Problem über Einstellungen → „Problem melden“.|Mindestens ein Fehler ist aufgetreten.\na
+Plain|Klartext.|Details eins\ninnen
+PlainNoDetails|Klartext.|innen
+PlainOnly|Klartext.|<null>
+Dup|Versuche es noch einmal. Klappt es wieder nicht, melde das Problem über Einstellungen → „Problem melden“.|gleich
+Report|Melde das Problem über Einstellungen → „Problem melden“.
+Fallback|Versuche es noch einmal. Klappt es wieder nicht, melde das Problem über Einstellungen → „Problem melden“.

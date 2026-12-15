@@ -1,0 +1,98 @@
+<!--
+  Main window. Layout: header, tabs, content (update banner, Spielen,
+  Installieren), status bar and above it the overlay layer (Willkommen, Einstellungen, Dialog).
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="clr-namespace:AmongGooseInstaller.Core.Text;assembly=AmongGooseInstaller.Core"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:design="using:AmongGooseInstaller.App.Design"
+        mc:Ignorable="d"
+        d:DataContext="{x:Static design:DesignData.Main}"
+        xmlns:vm="using:AmongGooseInstaller.App.ViewModels"
+        xmlns:v="using:AmongGooseInstaller.App.Views"
+        xmlns:o="using:AmongGooseInstaller.App.Views.Overlays"
+        x:Class="AmongGooseInstaller.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="{x:Static vm:MainViewModel.WindowTitle}"
+        Icon="/Assets/launcher.ico"
+        Width="680" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="BorderOnly" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="36"
+        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="{DynamicResource UiFont}" FontSize="{StaticResource UiFontSize}"
+        UseLayoutRounding="True">
+  <!-- Without WindowDecorations="BorderOnly" Avalonia 12 additionally draws title and buttons over the own -->
+  <Panel>
+    <!-- Own 1 px border; with rounded corners from the system (Windows 11) MainWindow.axaml.cs sets it to 0.
+         Hidden from screen readers while an overlay is open (AutomationGate) -->
+    <v:AutomationGate x:Name="RootBorder" BorderBrush="#2E3160" BorderThickness="1"
+                      IsCovered="{Binding IsOverlayOpen}">
+      <!-- Header, tabs and status stay in place; if the window does not fit on the screen,
+           only the area in between scrolls (MaxHeight is set by FitToWorkArea) -->
+      <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <v:HeaderView x:Name="Header" />
+
+        <!-- Tabs -->
+        <StackPanel Grid.Row="1" Margin="18,16,18,0">
+          <Border Padding="4" CornerRadius="12" Background="#121433" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                  Margin="0,0,0,14">
+            <Grid ColumnDefinitions="*,4,*">
+              <RadioButton x:Name="TabPlay" AutomationProperties.Name="{x:Static t:Strings.Main_Tab_Play}" GroupName="Tabs" Theme="{StaticResource TabButton}"
+                           IsChecked="{Binding IsPlayTab}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource IconPlay}" Fill="{Binding $parent[RadioButton].Foreground}"
+                        Width="13" Height="13" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+                  <TextBlock Text="{x:Static t:Strings.Main_Tab_Play}" VerticalAlignment="Center" />
+                </StackPanel>
+              </RadioButton>
+              <RadioButton x:Name="TabInstall" AutomationProperties.Name="{x:Static t:Strings.Common_Install}" Grid.Column="2" GroupName="Tabs"
+                           Theme="{StaticResource TabButton}" IsChecked="{Binding IsInstallTab}">
+                <StackPanel Orientation="Horizontal">
+                  <Viewbox Width="16" Height="16" Margin="0,0,8,0">
+                    <Canvas Width="24" Height="24">
+                      <Path Data="{StaticResource IconDownload}" Classes="IconPath" StrokeThickness="2.2" />
+                    </Canvas>
+                  </Viewbox>
+                  <TextBlock Text="{x:Static t:Strings.Common_Install}" VerticalAlignment="Center" />
+                </StackPanel>
+              </RadioButton>
+            </Grid>
+          </Border>
+        </StackPanel>
+
+        <ScrollViewer x:Name="ContentScroll" Grid.Row="2" Margin="18,0,6,0" Theme="{StaticResource OverlayScroll}"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+          <StackPanel Margin="0,0,12,6">
+            <v:UpdateBannerView x:Name="UpdateBanner" />
+            <v:PlayView x:Name="PlayPage" IsVisible="{Binding IsPlayTab}" />
+            <Panel IsVisible="{Binding IsInstallTab}">
+              <v:InstallView x:Name="InstallPage" DataContext="{Binding Install}" />
+            </Panel>
+          </StackPanel>
+        </ScrollViewer>
+
+        <v:StatusBarView x:Name="StatusBar" Grid.Row="3" DataContext="{Binding Status}" />
+      </Grid>
+    </v:AutomationGate>
+
+    <!-- ══ Overlay layer: Willkommen, Einstellungen, Dialog (the dialog lies above both) ══
+         AutomationGate: what lies under an open overlay is not reachable by screen readers -->
+    <v:AutomationGate x:Name="WelcomeLayer" IsVisible="{Binding Welcome.IsOpen}">
+      <v:AutomationGate.IsCovered>
+        <MultiBinding Converter="{x:Static BoolConverters.Or}">
+          <Binding Path="Settings.IsOpen" />
+          <Binding Path="Dialogs.IsOpen" />
+        </MultiBinding>
+      </v:AutomationGate.IsCovered>
+      <o:WelcomeOverlay x:Name="WelcomeOverlay" DataContext="{Binding Welcome}" />
+    </v:AutomationGate>
+    <v:AutomationGate x:Name="SettingsLayer" IsVisible="{Binding Settings.IsOpen}" IsCovered="{Binding Dialogs.IsOpen}">
+      <o:SettingsOverlay x:Name="SettingsOverlay" DataContext="{Binding Settings}" />
+    </v:AutomationGate>
+    <v:AutomationGate x:Name="DialogLayer" IsVisible="{Binding Dialogs.IsOpen}">
+      <o:DialogOverlay x:Name="DialogOverlay" DataContext="{Binding Dialogs.Current}" />
+    </v:AutomationGate>
+  </Panel>
+</Window>

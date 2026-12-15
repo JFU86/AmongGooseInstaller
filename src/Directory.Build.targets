@@ -1,0 +1,10 @@
+<Project>
+  <!--
+    Test folder redirection via AMONGUSMODLAUNCHER_ROOT: in Debug, or in Release with -p:LauncherTestRoot=true.
+    Lives here instead of in Directory.Build.props because Configuration is still empty there without "-c" (the SDK sets
+    "Debug" only afterwards), so the redirection would be missing in Debug builds without -c.
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' or '$(LauncherTestRoot)' == 'true'">
+    <DefineConstants>$(DefineConstants);LAUNCHER_TEST_ROOT</DefineConstants>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,42 @@
+<!--
+  Tabs: RadioButton in tab form ("Spielen", "Installieren").
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+
+    <ControlTheme x:Key="TabButton" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+      <Setter Property="Height" Value="38" />
+      <Setter Property="FontSize" Value="13.5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Bd" CornerRadius="9" BorderThickness="1" Background="Transparent" BorderBrush="Transparent">
+              <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </Border>
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      </Style>
+      <Style Selector="^:checked">
+        <Setter Property="Foreground" Value="{StaticResource CyanBrush}" />
+      </Style>
+      <Style Selector="^:checked /template/ Border#Bd">
+        <Setter Property="Background" Value="#1F3FE0D0" />
+        <Setter Property="BorderBrush" Value="#B33FE0D0" />
+      </Style>
+    </ControlTheme>
+
+  </Styles.Resources>
+</Styles>

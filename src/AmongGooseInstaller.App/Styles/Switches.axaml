@@ -1,0 +1,90 @@
+<!--
+  Switches: on/off switch (CheckBox) and choice between two ways (RadioButton).
+  IsChecked → :checked. Visibility.Hidden (dot of the choice) → Opacity 0, space stays.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+
+    <!-- ── Switch ───────────────────────────────────────────────────────────── -->
+    <ControlTheme x:Key="SwitchBox" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Grid Background="Transparent" ColumnDefinitions="Auto,*">
+              <Grid VerticalAlignment="Center" Width="40" Height="22">
+                <Border x:Name="Track" CornerRadius="11" BorderThickness="1"
+                        Background="#262A5C" BorderBrush="{StaticResource LineStrongBrush}" />
+                <Ellipse x:Name="Thumb" Width="16" Height="16" HorizontalAlignment="Left" Margin="3,0,0,0"
+                         Fill="{StaticResource MutedBrush}" />
+              </Grid>
+              <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center"
+                                Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </Grid>
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:checked /template/ Border#Track">
+        <Setter Property="Background" Value="#403FE0D0" />
+        <Setter Property="BorderBrush" Value="#993FE0D0" />
+      </Style>
+      <Style Selector="^:checked /template/ Ellipse#Thumb">
+        <Setter Property="Margin" Value="20,0,0,0" />
+        <Setter Property="Fill" Value="{StaticResource CyanBrush}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="0.5" />
+      </Style>
+    </ControlTheme>
+
+    <!-- ── Choice between two ways (replace / install additionally) ─────── -->
+    <ControlTheme x:Key="OptionRadio" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Bd" Padding="12,10" CornerRadius="10" BorderThickness="1"
+                    Background="{StaticResource InputBrush}" BorderBrush="{StaticResource LineStrongBrush}">
+              <Grid ColumnDefinitions="Auto,*">
+                <Grid Width="18" Height="18" Margin="0,1,10,0" VerticalAlignment="Top">
+                  <Ellipse x:Name="Ring" Stroke="{StaticResource MutedBrush}" StrokeThickness="1.5" />
+                  <Ellipse x:Name="Dot" Width="8" Height="8" Fill="{StaticResource CyanBrush}"
+                           Opacity="0" IsHitTestVisible="False" />
+                </Grid>
+                <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" Grid.Column="1" VerticalAlignment="Center"
+                                  Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+              </Grid>
+            </Border>
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Ellipse#Ring">
+        <Setter Property="Stroke" Value="{StaticResource CyanBrush}" />
+      </Style>
+      <Style Selector="^:checked /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="#993FE0D0" />
+        <Setter Property="Background" Value="#0F3FE0D0" />
+      </Style>
+      <Style Selector="^:checked /template/ Ellipse#Ring">
+        <Setter Property="Stroke" Value="{StaticResource CyanBrush}" />
+      </Style>
+      <Style Selector="^:checked /template/ Ellipse#Dot">
+        <Setter Property="Opacity" Value="1" />
+      </Style>
+    </ControlTheme>
+
+  </Styles.Resources>
+</Styles>

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "kind": "mod",
+      "folder": "Among Us The Other Roles",
+      "icon": "tor",
+      "versions": [
+        {
+          "version": "4.8.1",
+          "drive": "17ttCRmUfZ6KL1SZ8qrmG1PAxjijBtRiq",
+          "amongUs": "2026.12.1",
+          "date": "2026-12-15"
+        },
+        {
+          "version": "4.8.0",
+          "drive": "1xPQ54EQRFVAoVHqvWyIFlA7PLujZYt9H",
+          "amongUs": "2024.11.26",
+          "date": "2025-02-23"
+        }
+      ]
+    },
+    {
+      "kind": "mod",
+      "folder": "Among Us The Other Roles GMIA",
+      "icon": "gmia",
+      "versions": [
+        {
+          "version": "1.4.1",
+          "drive": "1QAhQBKGd21nQtp5r4ZNiRdUbklxMD6LF",
+          "date": "2026-07-11"
+        }
+      ]
+    },
+    {
+      "kind": "link",
+      "name": "Shadow Saloon",
+      "text_de": "Spiele mit Freunden im Browser · shadowsaloon.net",
+      "text_en": "Play with friends in your browser · shadowsaloon.net",
+      "url": "https://shadowsaloon.net",
+      "icon": "saloon"
+    }
+  ]
+}

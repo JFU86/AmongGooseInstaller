@@ -1,0 +1,146 @@
+<!--
+  Status bar at the bottom. Line on top: gray at rest, green/red after
+  success/error, progress while working. Color and icon per kind via classes on the root grid.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:AmongGooseInstaller.Core.Text;assembly=AmongGooseInstaller.Core"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:design="using:AmongGooseInstaller.App.Design"
+             mc:Ignorable="d"
+             d:DataContext="{x:Static design:DesignData.Status}" d:DesignWidth="680"
+             xmlns:vm="using:AmongGooseInstaller.App.ViewModels"
+             xmlns:v="using:AmongGooseInstaller.App.Views"
+             x:Class="AmongGooseInstaller.App.Views.StatusBarView"
+             x:DataType="vm:StatusViewModel">
+  <UserControl.Styles>
+    <!-- Info (base state): cyan -->
+    <!-- Base values as a style, not local: local values would take precedence over the class styles below in Avalonia -->
+    <Style Selector="Grid#StatusRoot Border#StatusGlow">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Grid#StatusRoot Border#StatusLine">
+      <Setter Property="Height" Value="1" />
+      <Setter Property="Background" Value="{StaticResource LineBrush}" />
+    </Style>
+    <Style Selector="Grid#StatusRoot ProgressBar#StatusProgress">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Grid#StatusRoot Path#StatusIcon.IconPath">
+      <Setter Property="Data" Value="{StaticResource IconStatusInfo}" />
+      <Setter Property="Stroke" Value="{StaticResource CyanBrush}" />
+    </Style>
+    <Style Selector="Grid#StatusRoot TextBlock#PercentText">
+      <Setter Property="Foreground" Value="{StaticResource CyanBrush}" />
+    </Style>
+    <Style Selector="Grid#StatusRoot.busy Path#StatusIcon">
+      <Setter Property="Data" Value="{StaticResource IconStatusBusy}" />
+    </Style>
+    <Style Selector="Grid#StatusRoot.busy ProgressBar#StatusProgress">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="Grid#StatusRoot.busy Border#StatusLine">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <!-- Success: green, line 2 px -->
+    <Style Selector="Grid#StatusRoot.success Path#StatusIcon">
+      <Setter Property="Data" Value="{StaticResource IconStatusOk}" />
+      <Setter Property="Stroke" Value="{StaticResource GreenBrush}" />
+    </Style>
+    <Style Selector="Grid#StatusRoot.success TextBlock#PercentText">
+      <Setter Property="Foreground" Value="{StaticResource GreenBrush}" />
+    </Style>
+    <Style Selector="Grid#StatusRoot.success Border#StatusLine">
+      <Setter Property="Height" Value="2" />
+      <Setter Property="Background" Value="{StaticResource GreenBrush}" />
+    </Style>
+    <Style Selector="Grid#StatusRoot.success ProgressBar#StatusProgress">
+      <Setter Property="Foreground" Value="{StaticResource GreenBarBrush}" />
+    </Style>
+    <!-- Error: red, line 2 px, red glow from above -->
+    <Style Selector="Grid#StatusRoot.error Path#StatusIcon">
+      <Setter Property="Data" Value="{StaticResource IconStatusError}" />
+      <Setter Property="Stroke" Value="{StaticResource RedBrush}" />
+    </Style>
+    <Style Selector="Grid#StatusRoot.error TextBlock#PercentText">
+      <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    </Style>
+    <Style Selector="Grid#StatusRoot.error Border#StatusLine">
+      <Setter Property="Height" Value="2" />
+      <Setter Property="Background" Value="{StaticResource RedBrush}" />
+    </Style>
+    <Style Selector="Grid#StatusRoot.error Border#StatusGlow">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="Grid#StatusRoot.error ProgressBar#StatusProgress">
+      <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    </Style>
+    <!-- Warning: amber, otherwise like Info -->
+    <Style Selector="Grid#StatusRoot.warning Path#StatusIcon">
+      <Setter Property="Data" Value="{StaticResource IconWarn}" />
+      <Setter Property="Stroke" Value="{StaticResource AmberBrush}" />
+    </Style>
+    <Style Selector="Grid#StatusRoot.warning TextBlock#PercentText">
+      <Setter Property="Foreground" Value="{StaticResource AmberBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid x:Name="StatusRoot" Background="#0D0F28"
+        Classes.busy="{Binding Kind, Converter={x:Static v:Conv.Is}, ConverterParameter='Busy'}"
+        Classes.success="{Binding Kind, Converter={x:Static v:Conv.Is}, ConverterParameter='Success'}"
+        Classes.error="{Binding Kind, Converter={x:Static v:Conv.Is}, ConverterParameter='Error'}"
+        Classes.warning="{Binding Kind, Converter={x:Static v:Conv.Is}, ConverterParameter='Warning'}">
+    <Border x:Name="StatusGlow">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Color="#14FF4757" Offset="0" />
+          <GradientStop Color="#00FF4757" Offset="0.8" />
+        </LinearGradientBrush>
+      </Border.Background>
+    </Border>
+    <Border x:Name="StatusLine" VerticalAlignment="Top" />
+    <!-- Value is set by StatusBarView.axaml.cs with a 350 ms transition. Indeterminate only while the bar is visible (Busy):
+         the :indeterminate animation would otherwise also run in the invisible bar ("Mods werden geladen …" is Info) -->
+    <ProgressBar x:Name="StatusProgress" Theme="{StaticResource StatusProgress}" Height="2" VerticalAlignment="Top"
+                 AutomationProperties.Name="{x:Static t:Strings.Status_Progress}">
+      <ProgressBar.IsIndeterminate>
+        <MultiBinding Converter="{x:Static BoolConverters.And}">
+          <Binding Path="Kind" Converter="{x:Static v:Conv.Is}" ConverterParameter="Busy" />
+          <Binding Path="IsIndeterminate" />
+        </MultiBinding>
+      </ProgressBar.IsIndeterminate>
+      <Classes.running>
+        <MultiBinding Converter="{x:Static BoolConverters.And}">
+          <Binding Path="Kind" Converter="{x:Static v:Conv.Is}" ConverterParameter="Busy" />
+          <Binding Path="!IsIndeterminate" />
+        </MultiBinding>
+      </Classes.running>
+    </ProgressBar>
+    <Grid Margin="18,12,18,12" ColumnDefinitions="Auto,*,Auto">
+      <!-- Spins while working -->
+      <Decorator x:Name="StatusSpin" Width="16" Height="16" VerticalAlignment="Top" Margin="0,2,10,0"
+                 RenderTransformOrigin="50%,50%"
+                 Classes.spin="{Binding Kind, Converter={x:Static v:Conv.Is}, ConverterParameter='Busy'}">
+        <Path x:Name="StatusIcon" Classes="IconPath" StrokeThickness="1.8" Width="16" Height="16" />
+      </Decorator>
+      <StackPanel Grid.Column="1" VerticalAlignment="Top">
+        <!-- Live region: screen readers announce new messages -->
+        <TextBlock x:Name="StatusText" FontSize="13" TextWrapping="Wrap" LineHeight="19"
+                             AutomationProperties.LiveSetting="Polite" />
+        <!-- Technical cause, paths: only on request -->
+        <Button x:Name="StatusDetailsLink" Theme="{StaticResource LinkButton}" Margin="0,4,0,0" HorizontalAlignment="Left"
+                Content="{Binding DetailsLinkText}" IsVisible="{Binding HasDetails}" Command="{Binding ToggleDetailsCommand}"
+                AutomationProperties.Name="{Binding DetailsLinkText}" />
+        <TextBox x:Name="StatusDetailsBox" Theme="{StaticResource DetailsBox}" Margin="0,6,0,0"
+                 Text="{Binding Details, Mode=OneWay}" IsVisible="{Binding DetailsOpen}"
+                 AutomationProperties.Name="{x:Static t:Strings.Common_Details}" v:LocalizedTextMenu.IsEnabled="True" />
+      </StackPanel>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+        <TextBlock x:Name="PercentText" Text="{Binding PercentText}" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" />
+        <Button x:Name="CancelButton" Theme="{StaticResource CancelButton}" Content="{x:Static t:Strings.Common_Cancel}" Margin="10,0,0,0"
+                IsVisible="{Binding CanCancel}" Command="{Binding CancelCommand}" AutomationProperties.Name="{x:Static t:Strings.Common_Cancel}" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</UserControl>

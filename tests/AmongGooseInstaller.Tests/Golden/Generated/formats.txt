@@ -1,0 +1,115 @@
+Size|-5|0 KB
+FormatSize|-5|0 MB
+Size|0|0 KB
+FormatSize|0|0 MB
+Size|1|0 KB
+FormatSize|1|0 MB
+Size|1023|0 KB
+FormatSize|1023|0 MB
+Size|1024|1 KB
+FormatSize|1024|0 MB
+Size|1025|1 KB
+FormatSize|1025|0 MB
+Size|1536|1 KB
+FormatSize|1536|0 MB
+Size|524288|512 KB
+FormatSize|524288|1 MB
+Size|1048575|1023 KB
+FormatSize|1048575|1 MB
+Size|1048576|1 MB
+FormatSize|1048576|1 MB
+Size|1048577|1 MB
+FormatSize|1048577|1 MB
+Size|1572864|1 MB
+FormatSize|1572864|2 MB
+Size|10485760|10 MB
+FormatSize|10485760|10 MB
+Size|52428800|50 MB
+FormatSize|52428800|50 MB
+Size|104857599|99 MB
+FormatSize|104857599|100 MB
+Size|367001600|350 MB
+FormatSize|367001600|350 MB
+Size|671088640|640 MB
+FormatSize|671088640|640 MB
+Size|1073741823|1023 MB
+FormatSize|1073741823|1024 MB
+Size|1073741824|1,0 GB
+FormatSize|1073741824|1,0 GB
+Size|1073741825|1,0 GB
+FormatSize|1073741825|1,0 GB
+Size|1127428915|1,0 GB
+FormatSize|1127428915|1,0 GB
+Size|1181116006|1,1 GB
+FormatSize|1181116006|1,1 GB
+Size|1288490188|1,2 GB
+FormatSize|1288490188|1,2 GB
+Size|1395864371|1,3 GB
+FormatSize|1395864371|1,3 GB
+Size|1449551462|1,3 GB
+FormatSize|1449551462|1,3 GB
+Size|1503238553|1,4 GB
+FormatSize|1503238553|1,4 GB
+Size|1610612736|1,5 GB
+FormatSize|1610612736|1,5 GB
+Size|1771674010|1,7 GB
+FormatSize|1771674010|1,7 GB
+Size|2147483648|2,0 GB
+FormatSize|2147483648|2,0 GB
+Size|2684354560|2,5 GB
+FormatSize|2684354560|2,5 GB
+Size|10737418240|10,0 GB
+FormatSize|10737418240|10,0 GB
+Size|11274289152|10,5 GB
+FormatSize|11274289152|10,5 GB
+Size|1099511627776|1024,0 GB
+FormatSize|1099511627776|1024,0 GB
+Speed|0|0 KB/s
+Speed|0.4|0 KB/s
+Speed|1|0 KB/s
+Speed|511|0 KB/s
+Speed|512|0 KB/s
+Speed|1023.4|1 KB/s
+Speed|1024|1 KB/s
+Speed|102400|100 KB/s
+Speed|524288|512 KB/s
+Speed|1048575|1024 KB/s
+Speed|1048576|1,0 MB/s
+Speed|1101004.8|1,1 MB/s
+Speed|1153433.6|1,1 MB/s
+Speed|2621440|2,5 MB/s
+Speed|10485759|10,0 MB/s
+Speed|10485760|10 MB/s
+Speed|11010048|10 MB/s
+Speed|12582912|12 MB/s
+Speed|13107200|12 MB/s
+Remaining|0|noch wenige Sekunden
+Remaining|9.99|noch wenige Sekunden
+Remaining|10|noch etwa 10 Sekunden
+Remaining|10.1|noch etwa 20 Sekunden
+Remaining|15|noch etwa 20 Sekunden
+Remaining|20|noch etwa 20 Sekunden
+Remaining|20.0001|noch etwa 30 Sekunden
+Remaining|45|noch etwa 50 Sekunden
+Remaining|49.9|noch etwa 50 Sekunden
+Remaining|50|noch etwa 1 Minute
+Remaining|89.9|noch etwa 1 Minute
+Remaining|90|noch etwa 2 Minuten
+Remaining|119|noch etwa 2 Minuten
+Remaining|120|noch etwa 2 Minuten
+Remaining|149|noch etwa 2 Minuten
+Remaining|150|noch etwa 2 Minuten
+Remaining|151|noch etwa 3 Minuten
+Remaining|600|noch etwa 10 Minuten
+Remaining|3600|noch etwa 60 Minuten
+Describe|0|-1|0|0|-1|0 KB geladen
+Describe|671088640|1503238553|12582912|0|44|640 MB von 1,4 GB · 12 MB/s · noch etwa 1 Minute
+Describe|671088640|1503238553|12582912|5|44|640 MB von 1,4 GB · seit 5 Sekunden keine Daten
+Describe|671088640|1503238553|0.5|0|44|640 MB von 1,4 GB
+Describe|1503238553|1503238553|12582912|0|100|1,4 GB von 1,4 GB · 12 MB/s
+Describe|5242880|-1|1048576|0|-1|5 MB geladen · 1,0 MB/s
+Describe|5242880|-1|1048576|4|-1|5 MB geladen · 1,0 MB/s
+Describe|100|1000|10|0|10|0 KB von 0 KB · 0 KB/s · noch etwa 2 Minuten
+Describe|2000|1000|10|0|100|1 KB von 0 KB · 0 KB/s
+Stalled|Der Download ist stehen geblieben. Prüfe deine Internetverbindung und versuche es noch einmal.|Seit 30 s keine Daten bei 640 MB von 1,4 GB
+Stalled|Der Download ist stehen geblieben. Prüfe deine Internetverbindung und versuche es noch einmal.|Seit 30 s keine Daten bei 5 MB

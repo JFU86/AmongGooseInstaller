@@ -1,0 +1,164 @@
+<!-- One mod row in the "Spielen" tab, also that of the original Among Us -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:st="using:AmongGooseInstaller.App.Styles"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:AmongGooseInstaller.Core.Text;assembly=AmongGooseInstaller.Core"
+             xmlns:vm="using:AmongGooseInstaller.App.ViewModels"
+             xmlns:v="using:AmongGooseInstaller.App.Views"
+             x:Class="AmongGooseInstaller.App.Views.ModRowView"
+             x:DataType="vm:ModRowViewModel">
+  <UserControl.Styles>
+    <!-- Tag kind; "ok" = green is the base state -->
+    <Style Selector="Border#StatusTag">
+      <Setter Property="Background" Value="#1F3DDC84" />
+    </Style>
+    <Style Selector="Border#StatusTag TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource GreenBrush}" />
+    </Style>
+    <Style Selector="Border#StatusTag.amber">
+      <Setter Property="Background" Value="#24F5B942" />
+    </Style>
+    <Style Selector="Border#StatusTag.amber TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource AmberBrush}" />
+    </Style>
+    <Style Selector="Border#StatusTag.orig">
+      <Setter Property="Background" Value="#1F3FE0D0" />
+    </Style>
+    <Style Selector="Border#StatusTag.orig TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource CyanBrush}" />
+    </Style>
+    <Style Selector="Border#StatusTag.off">
+      <Setter Property="Background" Value="#0FFFFFFF" />
+    </Style>
+    <Style Selector="Border#StatusTag.off TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+    </Style>
+
+    <!-- Tile: package icon on a red gradient; dark with its own image (HasIcon); dimmed when the mod is missing (IsDim) -->
+    <!-- Base values as a style, not local: local values would take precedence over the class styles in Avalonia -->
+    <Style Selector="Border#Row">
+      <Setter Property="Background" Value="{StaticResource CardBrush}" />
+    </Style>
+    <Style Selector="Border#Tile">
+      <Setter Property="BorderBrush" Value="#4DFF4757" />
+      <Setter Property="Background">
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+          <GradientStop Color="#40FF4757" Offset="0" />
+          <GradientStop Color="#1AC8102E" Offset="1" />
+        </LinearGradientBrush>
+      </Setter>
+    </Style>
+    <Style Selector="Border#Tile Path#TileIcon.IconPath">
+      <Setter Property="Stroke" Value="{StaticResource RedBrush}" />
+    </Style>
+    <Style Selector="Border#Tile.hasIcon">
+      <Setter Property="Background" Value="#0C0A18" />
+    </Style>
+    <Style Selector="Border#Row.dim">
+      <Setter Property="Background" Value="#10122E" />
+    </Style>
+    <Style Selector="Border#Tile.dim">
+      <Setter Property="Background" Value="#0AFFFFFF" />
+      <Setter Property="BorderBrush" Value="{StaticResource LineStrongBrush}" />
+    </Style>
+    <Style Selector="Border#Tile.dim Path#TileIcon">
+      <Setter Property="Stroke" Value="{StaticResource FaintBrush}" />
+    </Style>
+    <Style Selector="Border#Tile.dim Image#TileImage">
+      <Setter Property="Opacity" Value="0.45" />
+    </Style>
+  </UserControl.Styles>
+
+  <StackPanel Margin="0,0,0,10">
+    <Border x:Name="Row" Padding="14" CornerRadius="14" BorderThickness="1"
+            BorderBrush="{StaticResource LineBrush}"
+            Classes.dim="{Binding IsDim}">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <Border x:Name="Tile" Width="46" Height="46" CornerRadius="12" BorderThickness="1" VerticalAlignment="Center"
+                Classes.dim="{Binding IsDim}">
+          <Panel>
+            <Viewbox x:Name="TileGlyph" Width="22" Height="22">
+              <Canvas Width="24" Height="24">
+                <Path x:Name="TileIcon" Data="{StaticResource IconPackage}" Classes="IconPath"
+                      StrokeThickness="1.8" />
+              </Canvas>
+            </Viewbox>
+            <!-- Own icon of the mod or the icon of Among Us.exe (ModRowView.axaml.cs) -->
+            <Image x:Name="TileImage" Width="38" Height="38" IsVisible="False"
+                   RenderOptions.BitmapInterpolationMode="HighQuality" />
+          </Panel>
+        </Border>
+
+        <StackPanel Grid.Column="1" Margin="14,0,10,0" VerticalAlignment="Center">
+          <TextBlock Text="{Binding DisplayName}" ToolTip.Tip="{Binding DisplayName}" FontSize="14.5" FontWeight="SemiBold"
+                     TextTrimming="CharacterEllipsis" />
+          <!-- If the text does not fit next to the tag, it goes in its own line below -->
+          <WrapPanel Margin="0,4,0,0">
+            <Border x:Name="StatusTag" Classes="TagBorder" Margin="0,0,8,0"
+                    Classes.amber="{Binding Tag, Converter={x:Static v:Conv.Is}, ConverterParameter='Update,Warn'}"
+                    Classes.orig="{Binding Tag, Converter={x:Static v:Conv.Is}, ConverterParameter='Orig'}"
+                    Classes.off="{Binding Tag, Converter={x:Static v:Conv.Is}, ConverterParameter='Off'}">
+              <TextBlock x:Name="StatusTagText" Text="{Binding StatusText}" Classes="TagText" />
+            </Border>
+            <TextBlock Text="{Binding MetaText}" FontSize="12" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+          </WrapPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="UpdateButton" Theme="{StaticResource AmberButton}" Content="{x:Static t:Strings.Mod_Update}" Margin="8,0,0,0"
+                  IsVisible="{Binding HasUpdate}" Command="{Binding GoInstallCommand}"
+                  AutomationProperties.Name="{Binding DisplayName, StringFormat={x:Static t:Strings.Mod_Update_Name}}" />
+          <!-- Original missing or Steam missing: the way there -->
+          <Button x:Name="OriginalActionButton" Theme="{StaticResource AmberButton}" Margin="8,0,0,0"
+                  IsVisible="{Binding HasOriginalAction}" Command="{Binding OriginalActionCommand}"
+                  AutomationProperties.Name="{Binding OriginalActionText}">
+            <StackPanel Orientation="Horizontal">
+              <Viewbox Width="15" Height="15" Margin="0,0,8,0">
+                <Canvas Width="24" Height="24">
+                  <Path Data="{StaticResource IconDownload}" Classes="IconPath" StrokeThickness="2.2" />
+                </Canvas>
+              </Viewbox>
+              <TextBlock Text="{Binding OriginalActionText}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <!-- Several installed versions: choice for which Starten and ⋯ apply -->
+          <Button x:Name="VersionButton" Theme="{StaticResource SelectButton}" Margin="8,0,0,0"
+                  ToolTip.Tip="{x:Static t:Strings.Mod_Version_Tip}" IsVisible="{Binding HasVersions}" Click="OnVersionClick"
+                  AutomationProperties.Name="{Binding DisplayName, StringFormat={x:Static t:Strings.Mod_Version_Name}}">
+            <TextBlock Text="{Binding SelectedLabel}" VerticalAlignment="Center" />
+          </Button>
+          <Button x:Name="MoreButton" Theme="{StaticResource MoreButton}" Margin="8,0,0,0"
+                  ToolTip.Tip="{x:Static t:Strings.Mod_More_Tip}" IsVisible="{Binding IsInstalled}" Click="OnMoreClick"
+                  AutomationProperties.Name="{Binding DisplayName, StringFormat={x:Static t:Strings.Mod_More_Name}}">
+            <Viewbox Width="18" Height="18">
+              <Canvas Width="24" Height="24">
+                <Path Data="{StaticResource IconMore}" Fill="{Binding $parent[Button].Foreground}" />
+              </Canvas>
+            </Viewbox>
+          </Button>
+          <Button x:Name="PlayButton" Theme="{StaticResource PrimarySmallButton}" Margin="8,0,0,0"
+                  IsVisible="{Binding IsInstalled}" IsEnabled="{Binding CanAct}" Command="{Binding PlayCommand}"
+                  AutomationProperties.Name="{Binding DisplayName, StringFormat={x:Static t:Strings.Mod_Start_Name}}">
+            <StackPanel Orientation="Horizontal" Margin="16,0">
+              <Path Data="{StaticResource IconPlay}" Fill="{Binding $parent[Button].Foreground}"
+                    Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+              <TextBlock Text="{x:Static t:Strings.Common_Start}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button x:Name="InstallButton" Theme="{StaticResource GhostButton}" Content="{x:Static t:Strings.Common_Install}" Margin="8,0,0,0"
+                  IsVisible="{Binding ShowInstall}" Command="{Binding GoInstallCommand}"
+                  AutomationProperties.Name="{Binding DisplayName, StringFormat={x:Static t:Strings.Mod_Install_Name}}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+    <!-- Notice below the row (only for the original, when it is missing), with a link to the shop page -->
+    <TextBlock x:Name="SubLine" st:WpfLineHeight.IsEnabled="False" Margin="4,6,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"
+               IsVisible="{Binding HasSubText}">
+      <!-- The line break between Run and link counts as a space: one is added
+           to the space at the end of SubText -->
+      <Run Text="{Binding SubText}" /><Run Text=" " /><InlineUIContainer BaselineAlignment="TextBottom"><HyperlinkButton x:Name="SubLink"
+           Theme="{StaticResource InlineLink}" Content="{Binding SubLinkText}" Command="{Binding SubLinkCommand}"
+           AutomationProperties.Name="{Binding SubLinkText}" /></InlineUIContainer>
+    </TextBlock>
+  </StackPanel>
+</UserControl>

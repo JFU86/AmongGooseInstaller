@@ -1,0 +1,28 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AmongGooseInstaller.App.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <!-- Colors, fonts, icons (UiFont is set by App.axaml.cs) -->
+        <ResourceInclude Source="/Styles/Colors.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <!-- Grid-fitted line height -->
+    <StyleInclude Source="/Styles/Text.axaml" />
+    <!-- Own styles following Themes\Theme.xaml; scrolling before menus and dialog, which use OverlayScroll -->
+    <StyleInclude Source="/Styles/Buttons.axaml" />
+    <StyleInclude Source="/Styles/Switches.axaml" />
+    <StyleInclude Source="/Styles/Tabs.axaml" />
+    <StyleInclude Source="/Styles/Scrolling.axaml" />
+    <StyleInclude Source="/Styles/Menus.axaml" />
+    <StyleInclude Source="/Styles/Status.axaml" />
+    <StyleInclude Source="/Styles/Dialog.axaml" />
+    <!-- Building blocks of the views only (link in running text) -->
+    <StyleInclude Source="/Views/ViewStyles.axaml" />
+  </Application.Styles>
+</Application>

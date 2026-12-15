@@ -1,0 +1,94 @@
+using System.Net;
+using System.Text;
+using AmongGooseInstaller.Core.Launcher;
+using AmongGooseInstaller.Core.Mods;
+using AmongGooseInstaller.Core.Net;
+
+namespace AmongGooseInstaller.Tests.Publishing;
+
+/// <summary>
+/// The two text files come from fixed GitHub addresses, the repo contains
+/// <c>feed/mods.json</c> and <c>feed/launcher.json</c>, and <c>drive-ids.txt</c> now only lists the EXE.
+/// </summary>
+public class FeedFilesTests
+{
+    private static string RepoRoot([System.Runtime.CompilerServices.CallerFilePath] string source = "")
+    {
+        foreach (string start in new[] { AppContext.BaseDirectory, Path.GetDirectoryName(source) ?? "" })
+            for (var dir = start.Length == 0 ? null : new DirectoryInfo(start); dir != null; dir = dir.Parent)
+                if (File.Exists(Path.Combine(dir.FullName, "publishing", "write-launcher-json.ps1"))) return dir.FullName;
+        throw new InvalidOperationException("publishing\\write-launcher-json.ps1 not found");
+    }
+
+    private static string Feed(string file) => File.ReadAllText(Path.Combine(RepoRoot(), "feed", file), Encoding.UTF8);
+
+    [Fact]
+    public void The_Feed_Base_Is_The_Fixed_GitHub_Address()
+    {
+        Assert.Equal("https://raw.githubusercontent.com/JFU86/AmongGooseInstaller/main/feed", FeedSource.Base);
+        Assert.Equal("https://raw.githubusercontent.com/JFU86/AmongGooseInstaller/main/feed/mods.json", FeedSource.Url(FeedSource.Base, FeedSource.ModsJson));
+        Assert.Equal("http://x/feed/launcher.json", FeedSource.Url("http://x/feed/", FeedSource.LauncherJson));
+        Assert.Equal(["mods.json", "launcher.json"], FeedSource.AllFiles());
+    }
+
+    /// <summary>Remembers the addresses and answers like GitHub with <c>text/plain</c>.</summary>
+    private sealed class RecordingHandler : HttpMessageHandler
+    {
+        public List<Uri> Uris { get; } = [];
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Uris.Add(request.RequestUri!);
+            var response = new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("{}", Encoding.UTF8, "text/plain") };
+            return Task.FromResult(response);
+        }
+    }
+
+    [Fact]
+    public async Task Without_A_Redirect_The_Download_Asks_GitHub_For_Both_Files_And_Never_Drive()
+    {
+        var handler = new RecordingHandler();
+        using var download = new FileDownload(handler);
+
+        await download.DownloadFeedStringAsync(FeedSource.ModsJson, TestContext.Current.CancellationToken);
+        await download.ProbeFeedAsync(FeedSource.LauncherJson, 2, TestContext.Current.CancellationToken);
+
+        Assert.Equal(["https://raw.githubusercontent.com/JFU86/AmongGooseInstaller/main/feed/mods.json",
+                      "https://raw.githubusercontent.com/JFU86/AmongGooseInstaller/main/feed/launcher.json"],
+                     handler.Uris.Select(u => u.AbsoluteUri));
+    }
+
+    [Fact]
+    public void The_Feed_List_Holds_Tor_4_8_1_First_And_Is_Read_Without_Rejections()
+    {
+        ModCatalog catalog = ModCatalog.Parse(Feed("mods.json"));
+
+        Assert.Empty(catalog.Rejected);
+        Assert.Equal(["Among Us The Other Roles", "Among Us The Other Roles GMIA"], catalog.Mods.Select(m => m.Folder));
+        Assert.Equal(["4.8.1", "4.8.0"], catalog.Mods[0].Versions.Select(v => v.VersionLabel));
+        Assert.All(catalog.Versions, v => Assert.NotNull(FileDownload.ParseDriveId(v.Drive)));
+        Assert.Equal("2026.12.1", catalog.Mods[0].Versions[0].AmongUs);
+        Assert.Equal(["Shadow Saloon"], catalog.Links.Select(l => l.Name));
+    }
+
+    [Fact]
+    public void The_Feed_Launcher_Is_1_3_0_So_That_2_x_Finds_No_Update_Before_The_Release()
+    {
+        LauncherManifest manifest = LauncherUpdate.Parse(Feed("launcher.json"));
+
+        Assert.Equal("1.3.0", manifest.Version);
+        Assert.Equal("AmongUsModInstaller.exe", manifest.File);
+        Assert.False(string.IsNullOrWhiteSpace(manifest.Sha256));
+        Assert.True(Version.Parse(manifest.Version!) < new Version(2, 0, 0));
+    }
+
+    [Fact]
+    public void Drive_Ids_Keeps_Only_The_Exe()
+    {
+        string[] lines = File.ReadAllLines(Path.Combine(RepoRoot(), "publishing", "drive-ids.txt"), Encoding.UTF8)
+            .Where(l => l.Length > 0 && !l.StartsWith('#')).ToArray();
+
+        Assert.Single(lines);
+        Assert.StartsWith("exe=", lines[0], StringComparison.Ordinal);
+    }
+}

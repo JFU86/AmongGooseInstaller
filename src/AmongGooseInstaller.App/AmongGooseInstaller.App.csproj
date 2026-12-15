@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Same name as earlier launcher versions: shortcuts, Apps entry and self-update depend on it -->
+    <AssemblyName>AmongUsModInstaller</AssemblyName>
+    <RootNamespace>AmongGooseInstaller.App</RootNamespace>
+    <ApplicationIcon>Assets\launcher.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Without it new CultureInfo("de") throws under InvariantGlobalization; the German texts are picked by culture name -->
+    <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
+    <PublishAot>true</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AmongGooseInstaller.Core\AmongGooseInstaller.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AmongGooseInstaller.Tests" />
+  </ItemGroup>
+
+  <Import Project="NativeBundle.targets" />
+
+  <!--
+    After publishing, copy the EXE into the release folder and write the matching launcher.json
+    (publishing\write-launcher-json.ps1, version from the version resource, SHA-256 of the published file).
+    Only when LauncherReleaseDir is set (publish.cmd); any other publish leaves release\ alone.
+    A test EXE (LauncherTestRoot) must never go there.
+    CheckLauncherReleaseDir checks the protection rules before restore and build, so that a wrong call aborts
+    before anything is built or published.
+  -->
+  <Target Name="CheckLauncherReleaseDir" BeforeTargets="Restore;BeforeBuild" Condition="'$(LauncherReleaseDir)' != ''">
+    <Error Condition="'$(LauncherTestRoot)' == 'true'"
+           Text="A test EXE (-p:LauncherTestRoot=true) is never published. Omit LauncherReleaseDir." />
+    <Error Condition="'$(Configuration)' != 'Release'" Text="launcher.json only from a Release build (-c Release)." />
+  </Target>
+
+  <Target Name="WriteLauncherJson" AfterTargets="Publish" DependsOnTargets="CheckLauncherReleaseDir"
+          Condition="'$(LauncherReleaseDir)' != ''">
+    <PropertyGroup>
+      <_LauncherPublishedExe>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(PublishDir)', '$(TargetName).exe'))))</_LauncherPublishedExe>
+      <_LauncherReleaseDir>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(LauncherReleaseDir)'))).TrimEnd('\'))</_LauncherReleaseDir>
+      <_LauncherJsonScript>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\publishing\write-launcher-json.ps1'))</_LauncherJsonScript>
+    </PropertyGroup>
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_LauncherJsonScript)&quot; -Exe &quot;$(_LauncherPublishedExe)&quot; -Version &quot;$(Version)&quot; -Out &quot;$(_LauncherReleaseDir)&quot;"
+          StdOutEncoding="utf-8" StandardOutputImportance="high" />
+  </Target>
+</Project>

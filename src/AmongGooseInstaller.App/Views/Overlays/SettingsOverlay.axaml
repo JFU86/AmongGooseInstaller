@@ -1,0 +1,207 @@
+<!-- Settings behind the gear; changes apply immediately, "Fertig" and Esc only close -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:design="using:AmongGooseInstaller.App.Design"
+             mc:Ignorable="d"
+             d:DataContext="{x:Static design:DesignData.Settings}" d:DesignWidth="680" d:DesignHeight="1000"
+             xmlns:vm="using:AmongGooseInstaller.App.ViewModels"
+             xmlns:o="using:AmongGooseInstaller.App.Views.Overlays"
+             xmlns:t="clr-namespace:AmongGooseInstaller.Core.Text;assembly=AmongGooseInstaller.Core"
+             x:Class="AmongGooseInstaller.App.Views.Overlays.SettingsOverlay"
+             x:DataType="vm:SettingsViewModel">
+  <UserControl.Styles>
+    <!-- Set up: green tick; otherwise amber notice -->
+    <Style Selector="Path#SettingsSetupIcon.IconPath">
+      <Setter Property="Data" Value="{StaticResource IconStatusInfo}" />
+      <Setter Property="Stroke" Value="{StaticResource AmberBrush}" />
+    </Style>
+    <Style Selector="Path#SettingsSetupIcon.setUp">
+      <Setter Property="Data" Value="{StaticResource IconStatusOk}" />
+      <Setter Property="Stroke" Value="{StaticResource GreenBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel x:Name="Backdrop" Background="#B8050612">
+    <Border x:Name="SettingsCard" KeyboardNavigation.TabNavigation="Cycle" Width="600" Margin="16" Padding="24,22"
+            VerticalAlignment="Center" HorizontalAlignment="Center" CornerRadius="16" BorderThickness="1" BorderBrush="#733FE0D0"
+            BoxShadow="{StaticResource DialogShadow}">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Color="#1C1F48" Offset="0" />
+          <GradientStop Color="#15183A" Offset="1" />
+        </LinearGradientBrush>
+      </Border.Background>
+      <!-- Grid instead of DockPanel: buttons come after the content in the tree, so tab and reading order are right -->
+      <Grid RowDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="Auto,*">
+          <Border Width="38" Height="38" CornerRadius="10" BorderThickness="1" Background="#1F3FE0D0" BorderBrush="#4D3FE0D0">
+            <Viewbox Width="18" Height="18">
+              <Canvas Width="24" Height="24">
+                <Path Data="{StaticResource IconGear}" Classes="IconPath" Stroke="{StaticResource CyanBrush}" StrokeThickness="1.8" />
+              </Canvas>
+            </Viewbox>
+          </Border>
+          <TextBlock Grid.Column="1" Margin="12,0,0,0" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" Text="{x:Static t:Strings.Settings_Title}" />
+        </Grid>
+        <ScrollViewer Grid.Row="1" Theme="{StaticResource OverlayScroll}" Margin="0,0,-14,0" Focusable="False"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="0,0,14,0">
+
+            <!-- Launcher -->
+            <TextBlock Text="{x:Static t:Strings.Settings_Section_Launcher}" Classes="SettingsSection" Margin="0,14,0,6" />
+            <Border CornerRadius="12" BorderThickness="1" Background="{StaticResource InputBrush}" BorderBrush="{StaticResource LineStrongBrush}">
+              <StackPanel>
+                <Grid Margin="12,11" ColumnDefinitions="Auto,*,Auto">
+                  <Path x:Name="SettingsSetupIcon" Classes="IconPath" Classes.setUp="{Binding IsSetUp}" StrokeThickness="1.6"
+                        Width="16" Height="16" Margin="0,1,10,0" VerticalAlignment="Top" />
+                  <StackPanel Grid.Column="1">
+                    <TextBlock x:Name="SettingsSetupTitle" FontSize="13" Text="{Binding SetupTitle}" />
+                    <TextBlock x:Name="SettingsSetupSub" Text="{Binding SetupSub}" FontSize="12" TextWrapping="Wrap"
+                               Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
+                  </StackPanel>
+                  <Button x:Name="SettingsSetupButton" Grid.Column="2" Theme="{StaticResource GhostButton}" Height="30" FontSize="12"
+                          Margin="10,0,0,0" VerticalAlignment="Center" Content="{x:Static t:Strings.Settings_Setup_Button}" IsVisible="{Binding ShowSetupButton}"
+                          Command="{Binding SetupCommand}" AutomationProperties.Name="{x:Static t:Strings.Common_SetupLauncher}" />
+                </Grid>
+                <Grid x:Name="SettingsLanguageRow" Margin="12,11" ColumnDefinitions="*,Auto,Auto">
+                  <StackPanel>
+                    <TextBlock Text="{x:Static t:Strings.Settings_Language_Title}" FontSize="13" />
+                    <TextBlock Text="{x:Static t:Strings.Settings_Language_Sub}" FontSize="12" TextWrapping="Wrap"
+                               Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
+                  </StackPanel>
+                  <Button x:Name="SettingsLanguageGerman" Grid.Column="1" Theme="{StaticResource GhostButton}" Height="30" FontSize="12"
+                          Margin="10,0,0,0" VerticalAlignment="Center" Content="{Binding LanguageGermanText}"
+                          Command="{Binding ChooseLanguageCommand}" CommandParameter="de" AutomationProperties.Name="Deutsch" />
+                  <Button x:Name="SettingsLanguageEnglish" Grid.Column="2" Theme="{StaticResource GhostButton}" Height="30" FontSize="12"
+                          Margin="6,0,0,0" VerticalAlignment="Center" Content="{Binding LanguageEnglishText}"
+                          Command="{Binding ChooseLanguageCommand}" CommandParameter="en" AutomationProperties.Name="English" />
+                </Grid>
+                <Border Height="1" Background="{StaticResource LineBrush}" />
+                <Border x:Name="SettingsDesktopLine" Height="1" Background="{StaticResource LineBrush}" IsVisible="{Binding IsSetUp}" />
+                <CheckBox x:Name="SettingsDesktopCheck" AutomationProperties.Name="{x:Static t:Strings.Common_DesktopIcon}" Theme="{StaticResource SwitchBox}"
+                          Margin="12,11" IsChecked="{Binding DesktopChecked}" IsVisible="{Binding IsSetUp}">
+                  <StackPanel>
+                    <TextBlock Text="{x:Static t:Strings.Common_DesktopIcon}" FontSize="13" />
+                    <TextBlock Text="{x:Static t:Strings.Common_DesktopIconSub}" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1,0,0" />
+                  </StackPanel>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+
+            <!-- Mods -->
+            <TextBlock Text="{x:Static t:Strings.Settings_Section_Mods}" Classes="SettingsSection" />
+            <Border CornerRadius="12" BorderThickness="1" Background="{StaticResource InputBrush}" BorderBrush="{StaticResource LineStrongBrush}">
+              <StackPanel>
+                <o:LocationRow x:Name="SettingsLocation" DataContext="{Binding Location}" />
+                <Border Height="1" Background="{StaticResource LineBrush}" />
+                <CheckBox x:Name="SettingsModShortcutCheck" AutomationProperties.Name="{x:Static t:Strings.Common_ModShortcut}"
+                          Theme="{StaticResource SwitchBox}" Margin="12,11" IsChecked="{Binding ModShortcutChecked}">
+                  <StackPanel>
+                    <TextBlock Text="{x:Static t:Strings.Common_ModShortcut}" FontSize="13" />
+                    <TextBlock Text="{x:Static t:Strings.Settings_ModShortcut_Sub}" FontSize="12"
+                               TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,1,0,0" />
+                  </StackPanel>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+
+            <!-- Help -->
+            <TextBlock Text="{x:Static t:Strings.Settings_Section_Help}" Classes="SettingsSection" />
+            <Border CornerRadius="12" BorderThickness="1" Background="{StaticResource InputBrush}" BorderBrush="{StaticResource LineStrongBrush}">
+              <Grid Margin="12,11" ColumnDefinitions="Auto,*,Auto">
+                <Path Data="{StaticResource IconStatusInfo}" Classes="IconPath" StrokeThickness="1.6"
+                      Stroke="{StaticResource CyanBrush}" Width="16" Height="16" Margin="0,1,10,0" VerticalAlignment="Top" />
+                <StackPanel Grid.Column="1">
+                  <TextBlock Text="{x:Static t:Strings.Settings_Welcome_Title}" FontSize="13" />
+                  <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"
+                             Text="{x:Static t:Strings.Settings_Welcome_Sub}" />
+                </StackPanel>
+                <Button x:Name="SettingsWelcomeButton" Grid.Column="2" Theme="{StaticResource GhostButton}" Height="30" FontSize="12"
+                        Margin="10,0,0,0" VerticalAlignment="Center" Content="{x:Static t:Strings.Settings_Welcome_Button}" Command="{Binding ShowWelcomeCommand}"
+                        AutomationProperties.Name="{x:Static t:Strings.Settings_Welcome_Name}" />
+              </Grid>
+            </Border>
+            <Border CornerRadius="12" BorderThickness="1" Background="{StaticResource InputBrush}" BorderBrush="{StaticResource LineStrongBrush}"
+                    Margin="0,8,0,0">
+              <Grid Margin="12,11" ColumnDefinitions="Auto,*,Auto">
+                <Viewbox Width="16" Height="16" Margin="0,2,10,0" VerticalAlignment="Top">
+                  <Canvas Width="24" Height="24">
+                    <Path Data="{StaticResource IconFile}" Classes="IconPath" Stroke="{StaticResource CyanBrush}" StrokeThickness="1.8" />
+                  </Canvas>
+                </Viewbox>
+                <StackPanel Grid.Column="1">
+                  <TextBlock Text="{x:Static t:Strings.Settings_Report_Title}" FontSize="13" />
+                  <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"
+                             Text="{x:Static t:Strings.Settings_Report_Sub}" />
+                </StackPanel>
+                <!-- "✔ Kopiert" as a polite announcement: name from SpokenName (feedback or label), live region polite -->
+                <Button x:Name="SettingsReportButton" Grid.Column="2" Theme="{StaticResource GhostButton}" Height="30" FontSize="12"
+                        Margin="10,0,0,0" MinWidth="124" VerticalAlignment="Center" Content="{Binding ReportButton.Text}"
+                        Command="{Binding ReportButton.CopyCommand}" AutomationProperties.LiveSetting="Polite"
+                        AutomationProperties.Name="{Binding ReportButton.SpokenName}" />
+              </Grid>
+            </Border>
+
+            <ToggleButton x:Name="SettingsAdvanced" Theme="{StaticResource AdvancedToggle}" Margin="0,12,0,0"
+                          IsChecked="{Binding AdvancedOpen}" AutomationProperties.Name="{x:Static t:Strings.Common_AdvancedOptionsFull}">
+              <TextBlock>
+                <Run Text="{x:Static t:Strings.Common_AdvancedOptions}" /><Run Text="{x:Static t:Strings.Common_ForAdvanced}" FontSize="12" FontWeight="Normal"
+                     Foreground="{StaticResource MutedBrush}" />
+              </TextBlock>
+            </ToggleButton>
+            <Border x:Name="SettingsAdvancedPanel" Margin="0,8,0,0" CornerRadius="12" BorderThickness="1" IsVisible="{Binding AdvancedOpen}"
+                    Background="{StaticResource InputBrush}" BorderBrush="{StaticResource LineStrongBrush}">
+              <StackPanel>
+                <Grid Margin="12,11" ColumnDefinitions="Auto,*,Auto">
+                  <Viewbox Width="16" Height="16" Margin="0,2,10,0" VerticalAlignment="Top">
+                    <Canvas Width="24" Height="24">
+                      <Path Data="{StaticResource IconFolder}" Classes="IconPath" Stroke="{StaticResource CyanBrush}" StrokeThickness="1.8" />
+                    </Canvas>
+                  </Viewbox>
+                  <StackPanel Grid.Column="1">
+                    <TextBlock Text="{x:Static t:Strings.Settings_Data_Title}" FontSize="13" />
+                    <TextBlock x:Name="SettingsDataPath" Text="{Binding DataPath}" FontFamily="{StaticResource MonoFont}" FontSize="12"
+                               TextWrapping="Wrap" Margin="0,3,0,0" />
+                    <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"
+                               Text="{x:Static t:Strings.Settings_Data_Sub}" />
+                  </StackPanel>
+                  <Button x:Name="SettingsDataFolderButton" Grid.Column="2" Theme="{StaticResource GhostButton}" Height="30" FontSize="12"
+                          Margin="10,0,0,0" VerticalAlignment="Center" Content="{x:Static t:Strings.Settings_Data_Button}" Command="{Binding OpenDataFolderCommand}"
+                          AutomationProperties.Name="{x:Static t:Strings.Settings_Data_Name}" />
+                </Grid>
+                <Border x:Name="SettingsUninstallLine" Height="1" Background="{StaticResource LineBrush}" IsVisible="{Binding IsSetUp}" />
+                <Grid x:Name="SettingsUninstallRow" Margin="12,11" ColumnDefinitions="Auto,*,Auto" IsVisible="{Binding IsSetUp}">
+                  <Viewbox Width="16" Height="16" Margin="0,2,10,0" VerticalAlignment="Top">
+                    <Canvas Width="24" Height="24">
+                      <Path Data="{StaticResource IconTrash}" Classes="IconPath" Stroke="{StaticResource MenuRedBrush}" StrokeThickness="1.8" />
+                    </Canvas>
+                  </Viewbox>
+                  <StackPanel Grid.Column="1">
+                    <TextBlock Text="{x:Static t:Strings.Settings_Uninstall_Title}" FontSize="13" />
+                    <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"
+                               Text="{x:Static t:Strings.Settings_Uninstall_Sub}" />
+                  </StackPanel>
+                  <Button x:Name="SettingsUninstallButton" Grid.Column="2" Theme="{StaticResource GhostButton}" Height="30" FontSize="12"
+                          Margin="10,0,0,0" Foreground="{StaticResource MenuRedBrush}" BorderBrush="#73FF4757"
+                          VerticalAlignment="Center" Content="{x:Static t:Strings.Settings_Uninstall_Button}" Command="{Binding UninstallCommand}"
+                          AutomationProperties.Name="{x:Static t:Strings.Settings_Uninstall_Title}" />
+                </Grid>
+              </StackPanel>
+            </Border>
+
+          </StackPanel>
+        </ScrollViewer>
+        <Grid Grid.Row="2" Margin="0,16,0,0" ColumnDefinitions="*,Auto">
+          <TextBlock x:Name="SettingsVersion" Text="{Binding VersionText}" FontSize="12" VerticalAlignment="Center"
+                     Foreground="{StaticResource MutedBrush}" />
+          <Button x:Name="SettingsDone" Grid.Column="1" Theme="{StaticResource PrimarySmallButton}" Height="42"
+                  Command="{Binding CloseCommand}" AutomationProperties.Name="{x:Static t:Strings.Settings_Done}">
+            <TextBlock Text="{x:Static t:Strings.Settings_Done}" Margin="18,0" VerticalAlignment="Center" />
+          </Button>
+        </Grid>
+      </Grid>
+    </Border>
+  </Panel>
+</UserControl>

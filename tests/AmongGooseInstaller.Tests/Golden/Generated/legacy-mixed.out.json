@@ -1,0 +1,22 @@
+﻿{
+  "mods": [
+    {
+      "folder": "A 1.0",
+      "name": "A 1.0",
+      "date": "",
+      "installedAt": "",
+      "mod": "A 1.0",
+      "selected": "true",
+      "root": ""
+    },
+    {
+      "folder": "B",
+      "name": "B \"x\" 2",
+      "date": "",
+      "installedAt": "",
+      "mod": "B",
+      "selected": "false",
+      "root": "D:\\Mods"
+    }
+  ]
+}

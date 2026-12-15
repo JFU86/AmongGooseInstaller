@@ -1,0 +1,92 @@
+<!-- "Spielen" tab: "Einrichten" notice, mod rows, empty text, links to the web -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:AmongGooseInstaller.Core.Text;assembly=AmongGooseInstaller.Core"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:design="using:AmongGooseInstaller.App.Design"
+             mc:Ignorable="d"
+             d:DataContext="{x:Static design:DesignData.Main}" d:DesignWidth="644"
+             xmlns:vm="using:AmongGooseInstaller.App.ViewModels"
+             xmlns:v="using:AmongGooseInstaller.App.Views"
+             x:Class="AmongGooseInstaller.App.Views.PlayView"
+             x:DataType="vm:MainViewModel">
+  <StackPanel x:Name="PlayPage">
+    <!-- After "Nicht jetzt" three times: calm notice instead of a question -->
+    <Border x:Name="SetupHint" IsVisible="{Binding Setup.SetupHintVisible}" Margin="0,0,0,12" Padding="14,10" CornerRadius="12"
+            BorderThickness="1" BorderBrush="#593FE0D0" Background="#0F3FE0D0">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <Viewbox Width="16" Height="16" Margin="0,0,10,0" VerticalAlignment="Center">
+          <Canvas Width="24" Height="24">
+            <Path Data="{StaticResource IconPackage}" Classes="IconPath" Stroke="{StaticResource CyanBrush}" />
+          </Canvas>
+        </Viewbox>
+        <TextBlock Grid.Column="1" FontSize="12.5" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="#CDEEEA"
+                   Text="{x:Static t:Strings.Play_SetupHint_Text}" />
+        <Button x:Name="SetupHintButton" Grid.Column="2" Theme="{StaticResource GhostButton}" Height="30" FontSize="12" Margin="10,0,0,0"
+                Content="{x:Static t:Strings.Play_SetupHint_Button}" AutomationProperties.Name="{x:Static t:Strings.Common_SetupLauncher}" Command="{Binding SetupHintCommand}" />
+      </Grid>
+    </Border>
+
+    <ItemsControl x:Name="ModsList" ItemsSource="{Binding Play.Rows}" Focusable="False">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:ModRowViewModel">
+          <v:ModRowView />
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <TextBlock x:Name="ModsEmptyText" IsVisible="{Binding Play.ShowEmpty}" Text="{Binding Play.EmptyText}" Margin="4,0,0,14"
+               FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" />
+
+    <!-- Links to the web from mods.json (Shadow Saloon first; without a loaded list the built-in row): same
+         layout as a mod row, "Öffnen" starts the browser -->
+    <ItemsControl x:Name="LinksList" ItemsSource="{Binding Play.Links}" Focusable="False">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:LinkRowViewModel">
+          <Border Padding="14" CornerRadius="14" BorderThickness="1" Margin="0,0,0,10"
+                  BorderBrush="{StaticResource LineBrush}" Background="{StaticResource CardBrush}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Width="46" Height="46" CornerRadius="12" VerticalAlignment="Center" ClipToBounds="True"
+                      IsVisible="{Binding HasSaloonImage}">
+                <Border.Background>
+                  <ImageBrush Source="/Assets/saloon.png" Stretch="UniformToFill" />
+                </Border.Background>
+              </Border>
+              <!-- Generic web symbol for links without their own image -->
+              <Border Width="46" Height="46" CornerRadius="12" VerticalAlignment="Center" IsVisible="{Binding HasGenericIcon}"
+                      BorderThickness="1" BorderBrush="{StaticResource LineBrush}" Background="#0FFFFFFF">
+                <Viewbox Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Canvas Width="24" Height="24">
+                    <Path Data="{StaticResource IconLink}" Classes="IconPath" StrokeThickness="2" Stroke="{StaticResource MutedBrush}" />
+                  </Canvas>
+                </Viewbox>
+              </Border>
+              <StackPanel Grid.Column="1" Margin="14,0,10,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Name}" FontSize="14.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <WrapPanel Margin="0,4,0,0">
+                  <Border Classes="TagBorder" Margin="0,0,8,0" Background="#29C8922A">
+                    <TextBlock Text="{Binding Tag}" Classes="TagText" Foreground="#E8B84B" />
+                  </Border>
+                  <TextBlock Text="{Binding Text}" FontSize="12" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+                </WrapPanel>
+              </StackPanel>
+              <Button x:Name="OpenLinkButton" Grid.Column="2" Theme="{StaticResource PrimarySmallButton}" VerticalAlignment="Center" Margin="8,0,0,0"
+                      Command="{Binding OpenCommand}" AutomationProperties.Name="{Binding AutomationName}"
+                      ToolTip.Tip="{Binding Tooltip}">
+                <StackPanel Orientation="Horizontal" Margin="16,0">
+                  <Viewbox Width="14" Height="14" Margin="0,0,8,0" VerticalAlignment="Center">
+                    <Canvas Width="24" Height="24">
+                      <Path Data="M14,4 H20 V10 M20,4 L11,13 M18,14 V19 A1,1 0 0 1 17,20 H5 A1,1 0 0 1 4,19 V7 A1,1 0 0 1 5,6 H10"
+                            Classes="IconPath" StrokeThickness="2.2" Stroke="{Binding $parent[Button].Foreground}" />
+                    </Canvas>
+                  </Viewbox>
+                  <TextBlock Text="{x:Static t:Strings.Play_Open}" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

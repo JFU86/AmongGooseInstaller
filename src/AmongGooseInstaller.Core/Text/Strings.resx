@@ -1,0 +1,1832 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Settings_Language_Title" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_Language_Sub" xml:space="preserve">
+    <value>German or English. A change applies after the launcher restarts.</value>
+  </data>
+  <data name="Language_Restart_Title" xml:space="preserve">
+    <value>Restart now?</value>
+  </data>
+  <data name="Language_Restart_Lead" xml:space="preserve">
+    <value>The launcher has to restart for the new language to apply.</value>
+  </data>
+  <data name="Language_Restart_Keep" xml:space="preserve">
+    <value>Your mods, settings and profile stay as they are.</value>
+  </data>
+  <data name="Language_Restart_Later" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="Language_Restart_Now" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="Language_AppliesNextStart" xml:space="preserve">
+    <value>The new language applies the next time you start the launcher.</value>
+  </data>
+  <data name="Language_RestartFailed" xml:space="preserve">
+    <value>The launcher could not restart. Please start it again yourself.</value>
+  </data>
+  <data name="Log_LanguageChosen" xml:space="preserve">
+    <value>Language chosen: {0}</value>
+  </data>
+  <data name="InstallLocation_NotAFolder" xml:space="preserve">
+    <value>That is not a valid folder.</value>
+  </data>
+  <data name="InstallLocation_NotLocal" xml:space="preserve">
+    <value>This folder is not on your PC. Choose a folder on this PC.</value>
+  </data>
+  <data name="InstallLocation_DriveNotLocal" xml:space="preserve">
+    <value>This drive is not on your PC. Choose a folder on this PC.</value>
+  </data>
+  <data name="InstallLocation_DriveReadOnly" xml:space="preserve">
+    <value>Nothing can be saved on this drive. Choose another folder.</value>
+  </data>
+  <data name="InstallLocation_DriveNotReady" xml:space="preserve">
+    <value>Drive {0} cannot be reached. Is it connected?</value>
+  </data>
+  <data name="InstallLocation_WholeDrive" xml:space="preserve">
+    <value>That is a whole drive. Choose or create a folder on it.</value>
+  </data>
+  <data name="InstallLocation_WindowsFolder" xml:space="preserve">
+    <value>Windows protects this folder. Choose another folder.</value>
+  </data>
+  <data name="InstallLocation_ProgramFiles" xml:space="preserve">
+    <value>Windows protects this folder. Choose another folder, for example on another drive.</value>
+  </data>
+  <data name="InstallLocation_OriginalGame" xml:space="preserve">
+    <value>Your original Among Us is here. Choose another folder.</value>
+  </data>
+  <data name="InstallLocation_InsideGame" xml:space="preserve">
+    <value>This folder already belongs to an Among Us. Choose another folder.</value>
+  </data>
+  <data name="InstallLocation_Launcher" xml:space="preserve">
+    <value>The launcher itself is here. Choose another folder.</value>
+  </data>
+  <data name="InstallLocation_TooDeep" xml:space="preserve">
+    <value>The folder is too deep. Choose one higher up, for example right on the drive.</value>
+  </data>
+  <data name="InstallLocation_NotWritable" xml:space="preserve">
+    <value>Nothing can be saved in this folder. Choose another folder.</value>
+  </data>
+  <data name="Dialog_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Dialog_NotNow" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Dialog_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Dialog_Understood" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="Dialog_Removal_Lead" xml:space="preserve">
+    <value>This will be removed:</value>
+  </data>
+  <data name="Dialog_Removal_Keep" xml:space="preserve">
+    <value>Your original Among Us, your saved games and your profile stay.</value>
+  </data>
+  <data name="Dialog_Removal_Warn" xml:space="preserve">
+    <value>This cannot be undone.</value>
+  </data>
+  <data name="Dialog_Reinstall_Lead" xml:space="preserve">
+    <value>This helps if the mod shows errors or no longer starts properly. The mod is downloaded again and replaces the old files.</value>
+  </data>
+  <data name="Dialog_Reinstall_SameVersion" xml:space="preserve">
+    <value>Version {0} will be downloaded again.</value>
+  </data>
+  <data name="Dialog_Reinstall_OtherVersion" xml:space="preserve">
+    <value>The installed version is no longer in the list. The newest one, {0}, will be installed.</value>
+  </data>
+  <data name="Dialog_Reinstall_Settings" xml:space="preserve">
+    <value>Your settings in the mod are kept.</value>
+  </data>
+  <data name="Dialog_Reinstall_Keep" xml:space="preserve">
+    <value>Your profile, your saved games and the original Among Us stay. Nothing is replaced until the download is finished.</value>
+  </data>
+  <data name="Dialog_Reinstall_Button" xml:space="preserve">
+    <value>Reinstall</value>
+  </data>
+  <data name="Dialog_Reinstall_Details" xml:space="preserve">
+    <value>Folder: {0}
+Kept: BepInEx\config</value>
+  </data>
+  <data name="Dialog_Repair_Title" xml:space="preserve">
+    <value>Repair the profile for {0}?</value>
+  </data>
+  <data name="Dialog_Repair_Lead" xml:space="preserve">
+    <value>This helps if the game does not start properly, for example with a black screen. Your profile – your name, settings and friends – is reset. The game creates a new one the next time it starts.</value>
+  </data>
+  <data name="Dialog_Repair_LineActive" xml:space="preserve">
+    <value>This also affects the original Among Us and other mods that use the same profile.</value>
+  </data>
+  <data name="Dialog_Repair_LineOwn" xml:space="preserve">
+    <value>This only affects this mod's own profile. Your profile in the original Among Us stays as it is.</value>
+  </data>
+  <data name="Dialog_Repair_Keep" xml:space="preserve">
+    <value>Your current profile is not deleted, it is set aside.</value>
+  </data>
+  <data name="Dialog_Repair_Button" xml:space="preserve">
+    <value>Repair profile</value>
+  </data>
+  <data name="Dialog_Repair_Details" xml:space="preserve">
+    <value>Set aside in: {0}</value>
+  </data>
+  <data name="Dialog_OwnProfile_Line1" xml:space="preserve">
+    <value>The launcher creates a profile of its own for the mod and remembers it.</value>
+  </data>
+  <data name="Dialog_OwnProfile_Line2" xml:space="preserve">
+    <value>Your profile is backed up and comes back unchanged after the game.</value>
+  </data>
+  <data name="Dialog_ProfileMismatch_Title" xml:space="preserve">
+    <value>This mod probably needs a profile of its own</value>
+  </data>
+  <data name="Dialog_ProfileMismatch_Lead" xml:space="preserve">
+    <value>Your profile – your name, settings and friends – comes from a newer game version. With it, the screen of this older version would probably stay black.</value>
+  </data>
+  <data name="Dialog_ProfileMismatch_StartAnyway" xml:space="preserve">
+    <value>Start anyway</value>
+  </data>
+  <data name="Dialog_ProfileMismatch_Button" xml:space="preserve">
+    <value>With own profile</value>
+  </data>
+  <data name="Dialog_ProfileMismatch_Details" xml:space="preserve">
+    <value>Profile last written by game version {0} ({1})
+Mod runs with game version {2} ({3})</value>
+  </data>
+  <data name="Dialog_NewProfile_Title" xml:space="preserve">
+    <value>This mod needs a profile of its own</value>
+  </data>
+  <data name="Dialog_NewProfile_Lead" xml:space="preserve">
+    <value>Your profile – your name, settings and friends – does not fit this older game version. With it, the screen would stay black.</value>
+  </data>
+  <data name="Dialog_NewProfile_Button" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Dialog_NewProfile_Details" xml:space="preserve">
+    <value>Your profile has format {0}
+{1} needs format {2}</value>
+  </data>
+  <data name="Dialog_Setup_TitleAgain" xml:space="preserve">
+    <value>Set up {0} again?</value>
+  </data>
+  <data name="Dialog_Setup_Title" xml:space="preserve">
+    <value>Set up {0}?</value>
+  </data>
+  <data name="Dialog_Setup_LeadAgain" xml:space="preserve">
+    <value>The launcher was deleted or moved. Set it up again so that the icons work again.</value>
+  </data>
+  <data name="Dialog_Setup_Lead" xml:space="preserve">
+    <value>This way you can always find the {0} again, even if you delete the downloaded file.</value>
+  </data>
+  <data name="Dialog_Setup_LineLinks" xml:space="preserve">
+    <value>In the Start menu and on the desktop</value>
+  </data>
+  <data name="Dialog_Setup_LineList" xml:space="preserve">
+    <value>In the Windows list of programs, where you can also uninstall it</value>
+  </data>
+  <data name="Dialog_Setup_Keep" xml:space="preserve">
+    <value>Your mods, settings and profile stay where they are.</value>
+  </data>
+  <data name="Dialog_Setup_ButtonAgain" xml:space="preserve">
+    <value>Set up again</value>
+  </data>
+  <data name="Dialog_Setup_Button" xml:space="preserve">
+    <value>Set up</value>
+  </data>
+  <data name="Dialog_Setup_Details" xml:space="preserve">
+    <value>Location: {0}
+Only for your user account, no admin rights needed.</value>
+  </data>
+  <data name="Dialog_NewerCopy_Title" xml:space="preserve">
+    <value>Update the installed {0}?</value>
+  </data>
+  <data name="Dialog_NewerCopy_Lead" xml:space="preserve">
+    <value>You have downloaded a newer version ({0}). The installed launcher ({1}) will be replaced and then restarts.</value>
+  </data>
+  <data name="Dialog_NewerCopy_Keep" xml:space="preserve">
+    <value>Your mods, settings and profile stay as they are.</value>
+  </data>
+  <data name="Dialog_NewerCopy_Warn" xml:space="preserve">
+    <value>The installed launcher is open right now and will be closed for this.</value>
+  </data>
+  <data name="Dialog_NewerCopy_Button" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Dialog_NewerCopy_Details" xml:space="preserve">
+    <value>Installed launcher: {0}</value>
+  </data>
+  <data name="Dialog_UninstallBlocked_Title" xml:space="preserve">
+    <value>Close Among Us first</value>
+  </data>
+  <data name="Dialog_UninstallBlocked_Lead" xml:space="preserve">
+    <value>The launcher cannot be removed while Among Us is running or your profile is not back yet. Close the game and try again.</value>
+  </data>
+  <data name="Dialog_UninstallLauncher_Title" xml:space="preserve">
+    <value>Uninstall {0}?</value>
+  </data>
+  <data name="Dialog_UninstallLauncher_LineLauncher" xml:space="preserve">
+    <value>The launcher</value>
+  </data>
+  <data name="Dialog_UninstallLauncher_LineLinks" xml:space="preserve">
+    <value>The icons in the Start menu and on the desktop, including those of the mods</value>
+  </data>
+  <data name="Dialog_UninstallLauncher_LineList" xml:space="preserve">
+    <value>The entry in the Windows list of programs</value>
+  </data>
+  <data name="Dialog_UninstallLauncher_Button" xml:space="preserve">
+    <value>Remove launcher</value>
+  </data>
+  <data name="Dialog_UninstallLauncher_DetailsFolder" xml:space="preserve">
+    <value>Launcher folder: {0}</value>
+  </data>
+  <data name="Dialog_UninstallLauncher_DetailsMod" xml:space="preserve">
+    <value>Mod folder: {0}</value>
+  </data>
+  <data name="Dialog_UninstallLauncher_Check" xml:space="preserve">
+    <value>Remove the mods too</value>
+  </data>
+  <data name="Dialog_UninstallLauncher_CheckOne" xml:space="preserve">
+    <value>1 mod, {0}</value>
+  </data>
+  <data name="Dialog_UninstallLauncher_CheckMany" xml:space="preserve">
+    <value>{0} mods, {1}</value>
+  </data>
+  <data name="Dialog_UninstallLauncher_ButtonAll" xml:space="preserve">
+    <value>Delete everything for good</value>
+  </data>
+  <data name="Dialog_UninstallMod_LineMod" xml:space="preserve">
+    <value>The mod with all its files</value>
+  </data>
+  <data name="Dialog_UninstallMod_LineLink" xml:space="preserve">
+    <value>Its icon on the desktop</value>
+  </data>
+  <data name="Dialog_UninstallMod_Button" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="Dialog_Crash_TitleFatal" xml:space="preserve">
+    <value>The launcher has to close</value>
+  </data>
+  <data name="Dialog_Crash_Title" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="Dialog_Crash_LeadFatal" xml:space="preserve">
+    <value>An unexpected error occurred and the launcher cannot keep running. Just start it again afterwards.</value>
+  </data>
+  <data name="Dialog_Crash_Lead" xml:space="preserve">
+    <value>An unexpected error occurred. The launcher keeps running.</value>
+  </data>
+  <data name="Dialog_Crash_LeadBusy" xml:space="preserve">
+    <value>An unexpected error occurred. The launcher keeps running. If buttons stay locked, close it and start it again.</value>
+  </data>
+  <data name="Dialog_Crash_KeepFatal" xml:space="preserve">
+    <value>Your mods and your normal profile are kept. A profile switch that was begun is reset the next time you start.</value>
+  </data>
+  <data name="Dialog_Crash_Keep" xml:space="preserve">
+    <value>Your mods and your normal profile are kept.</value>
+  </data>
+  <data name="Dialog_Crash_ButtonFatal" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ModCatalog_ListBroken" xml:space="preserve">
+    <value>The mod list on the server is faulty.</value>
+  </data>
+  <data name="ModCatalog_Detail_NotJson" xml:space="preserve">
+    <value>mods.json is not valid JSON: {0}</value>
+  </data>
+  <data name="ModCatalog_Detail_NotObject" xml:space="preserve">
+    <value>mods.json is not a JSON object.</value>
+  </data>
+  <data name="ModCatalog_Detail_NoEntries" xml:space="preserve">
+    <value>mods.json has no field “entries” with a list.</value>
+  </data>
+  <data name="ModCatalog_Where_Entry" xml:space="preserve">
+    <value>Entry {0}</value>
+  </data>
+  <data name="ModCatalog_Where_Mod" xml:space="preserve">
+    <value>{0} (mod “{1}”)</value>
+  </data>
+  <data name="ModCatalog_Where_ModUnnamed" xml:space="preserve">
+    <value>{0} (mod)</value>
+  </data>
+  <data name="ModCatalog_Where_Link" xml:space="preserve">
+    <value>{0} (link “{1}”)</value>
+  </data>
+  <data name="ModCatalog_Where_LinkUnnamed" xml:space="preserve">
+    <value>{0} (link)</value>
+  </data>
+  <data name="ModCatalog_Where_Version" xml:space="preserve">
+    <value>{0}, version {1}</value>
+  </data>
+  <data name="ModCatalog_Rejected" xml:space="preserve">
+    <value>{0}: {1}, skipped.</value>
+  </data>
+  <data name="ModCatalog_Rejected_UnknownKind" xml:space="preserve">
+    <value>{0}: unknown kind “{1}”, skipped.</value>
+  </data>
+  <data name="ModCatalog_Rejected_VersionsMissing" xml:space="preserve">
+    <value>{0}: field “versions” is missing or is not a list, skipped.</value>
+  </data>
+  <data name="ModCatalog_Rejected_NoValidVersion" xml:space="preserve">
+    <value>{0}: no valid version, skipped.</value>
+  </data>
+  <data name="ModCatalog_Rejected_NameMissing" xml:space="preserve">
+    <value>{0}: “name” is missing or empty, skipped.</value>
+  </data>
+  <data name="ModCatalog_Rejected_UrlInvalid" xml:space="preserve">
+    <value>{0}: “url” is missing or is not an absolute https address, skipped.</value>
+  </data>
+  <data name="ModCatalog_Rejected_NameTaken" xml:space="preserve">
+    <value>{0}: the name is already used by an earlier link, skipped.</value>
+  </data>
+  <data name="ModCatalog_Problem_NotObject" xml:space="preserve">
+    <value>not an object</value>
+  </data>
+  <data name="ModCatalog_Problem_KindMissing" xml:space="preserve">
+    <value>field “kind” is missing</value>
+  </data>
+  <data name="ModCatalog_Problem_VersionMissing" xml:space="preserve">
+    <value>field “version” is missing</value>
+  </data>
+  <data name="ModCatalog_Problem_VersionInvalid" xml:space="preserve">
+    <value>“{0}” is not a version number (digits and dots only)</value>
+  </data>
+  <data name="ModCatalog_Problem_VersionTaken" xml:space="preserve">
+    <value>version {0} is already in this mod</value>
+  </data>
+  <data name="ModCatalog_Problem_DriveMissing" xml:space="preserve">
+    <value>field “drive” is missing</value>
+  </data>
+  <data name="ModCatalog_Problem_DriveInvalid" xml:space="preserve">
+    <value>“drive” is neither a file ID nor a share link</value>
+  </data>
+  <data name="ModCatalog_Problem_ShaInvalid" xml:space="preserve">
+    <value>“sha256” is not a checksum of 64 hex characters</value>
+  </data>
+  <data name="ModCatalog_Problem_FolderMissing" xml:space="preserve">
+    <value>“folder” is missing or empty</value>
+  </data>
+  <data name="ModCatalog_Problem_FolderChars" xml:space="preserve">
+    <value>“folder” contains a character that is not allowed in folder names</value>
+  </data>
+  <data name="ModCatalog_Problem_FolderEdges" xml:space="preserve">
+    <value>“folder” starts or ends with a dot or a space</value>
+  </data>
+  <data name="ModCatalog_Problem_FolderDots" xml:space="preserve">
+    <value>“folder” consists only of dots</value>
+  </data>
+  <data name="ModCatalog_Problem_FolderReserved" xml:space="preserve">
+    <value>“folder” is a reserved Windows name</value>
+  </data>
+  <data name="ModCatalog_Problem_FolderOriginal" xml:space="preserve">
+    <value>“folder” must not be called “Among Us” (that is the original)</value>
+  </data>
+  <data name="ModCatalog_Problem_FolderTaken" xml:space="preserve">
+    <value>“folder” already belongs to an earlier mod</value>
+  </data>
+  <data name="ModCatalog_Problem_FolderDiffers" xml:space="preserve">
+    <value>“folder” turns into a different folder name</value>
+  </data>
+  <data name="ModCatalog_Problem_FieldNotText" xml:space="preserve">
+    <value>field “{0}” is not text</value>
+  </data>
+  <data name="Header_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Header_Minimize" xml:space="preserve">
+    <value>Minimize</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Header_By" xml:space="preserve">
+    <value> · by </value>
+  </data>
+  <data name="Main_Tab_Play" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="Common_Install" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="Common_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Common_SetupLauncher" xml:space="preserve">
+    <value>Set up launcher</value>
+  </data>
+  <data name="Common_AdvancedOptions" xml:space="preserve">
+    <value>Advanced options</value>
+  </data>
+  <data name="Common_AdvancedOptionsFull" xml:space="preserve">
+    <value>Advanced options for advanced users</value>
+  </data>
+  <data name="Common_ForAdvanced" xml:space="preserve">
+    <value>  for advanced users</value>
+  </data>
+  <data name="Common_DesktopIcon" xml:space="preserve">
+    <value>Icon on the desktop</value>
+  </data>
+  <data name="Common_DesktopIconSub" xml:space="preserve">
+    <value>“Among Goose Mod Launcher”</value>
+  </data>
+  <data name="Common_ModShortcut" xml:space="preserve">
+    <value>Desktop icon for every installed mod</value>
+  </data>
+  <data name="Common_BackToSteamFolder" xml:space="preserve">
+    <value>Back to the Steam folder</value>
+  </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>Change …</value>
+  </data>
+  <data name="Common_ChangeLocation" xml:space="preserve">
+    <value>Change storage location</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Location_Title" xml:space="preserve">
+    <value>Storage location for new mods</value>
+  </data>
+  <data name="Status_Progress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Update_Later" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="Update_LaterName" xml:space="preserve">
+    <value>Update later</value>
+  </data>
+  <data name="Update_NowName" xml:space="preserve">
+    <value>Update launcher now</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="Mod_Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Mod_Update_Name" xml:space="preserve">
+    <value>Update: {0}</value>
+  </data>
+  <data name="Mod_Version_Tip" xml:space="preserve">
+    <value>Choose version</value>
+  </data>
+  <data name="Mod_Version_Name" xml:space="preserve">
+    <value>Choose version: {0}</value>
+  </data>
+  <data name="Mod_More_Tip" xml:space="preserve">
+    <value>More actions</value>
+  </data>
+  <data name="Mod_More_Name" xml:space="preserve">
+    <value>More actions: {0}</value>
+  </data>
+  <data name="Mod_Start_Name" xml:space="preserve">
+    <value>Start: {0}</value>
+  </data>
+  <data name="Mod_Install_Name" xml:space="preserve">
+    <value>Install: {0}</value>
+  </data>
+  <data name="Play_SetupHint_Text" xml:space="preserve">
+    <value>Set up the launcher so you can find it in the Start menu and on the desktop.</value>
+  </data>
+  <data name="Play_SetupHint_Button" xml:space="preserve">
+    <value>Set up</value>
+  </data>
+  <data name="Play_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Install_Title" xml:space="preserve">
+    <value>Install a mod</value>
+  </data>
+  <data name="Install_Lead" xml:space="preserve">
+    <value>Choose a mod and click Install.</value>
+  </data>
+  <data name="Install_Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Install_Refresh" xml:space="preserve">
+    <value>Reload list</value>
+  </data>
+  <data name="Install_ReplaceSub" xml:space="preserve">
+    <value>Your settings in the mod are kept.</value>
+  </data>
+  <data name="Install_AddOption" xml:space="preserve">
+    <value>Install as an extra copy</value>
+  </data>
+  <data name="Install_Shortcut" xml:space="preserve">
+    <value>Create desktop icon</value>
+  </data>
+  <data name="Install_ShortcutSub" xml:space="preserve">
+    <value>This way you start the mod with a double click.</value>
+  </data>
+  <data name="Settings_Setup_Button" xml:space="preserve">
+    <value>Set up …</value>
+  </data>
+  <data name="Settings_Section_Launcher" xml:space="preserve">
+    <value>LAUNCHER</value>
+  </data>
+  <data name="Settings_Section_Mods" xml:space="preserve">
+    <value>MODS</value>
+  </data>
+  <data name="Settings_Section_Help" xml:space="preserve">
+    <value>HELP</value>
+  </data>
+  <data name="Settings_ModShortcut_Sub" xml:space="preserve">
+    <value>Default for the switch on the Install tab.</value>
+  </data>
+  <data name="Settings_Welcome_Title" xml:space="preserve">
+    <value>Welcome page</value>
+  </data>
+  <data name="Settings_Welcome_Sub" xml:space="preserve">
+    <value>A short explanation of what the launcher does, and the recommended settings.</value>
+  </data>
+  <data name="Settings_Welcome_Button" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Settings_Welcome_Name" xml:space="preserve">
+    <value>Show welcome page</value>
+  </data>
+  <data name="Settings_Report_Title" xml:space="preserve">
+    <value>Report a problem</value>
+  </data>
+  <data name="Settings_Report_Sub" xml:space="preserve">
+    <value>Copies a report for the developers: version, Windows, Steam, your mods and the latest messages. Without passwords and profile contents.</value>
+  </data>
+  <data name="Settings_Data_Title" xml:space="preserve">
+    <value>Launcher data</value>
+  </data>
+  <data name="Settings_Data_Sub" xml:space="preserve">
+    <value>List of installed mods, remembered settings, backups of the profiles.</value>
+  </data>
+  <data name="Settings_Data_Button" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Settings_Data_Name" xml:space="preserve">
+    <value>Open the folder with the launcher data</value>
+  </data>
+  <data name="Settings_Uninstall_Title" xml:space="preserve">
+    <value>Uninstall launcher</value>
+  </data>
+  <data name="Settings_Uninstall_Sub" xml:space="preserve">
+    <value>Like under Windows → Apps. In the next step you decide whether the mods stay.</value>
+  </data>
+  <data name="Settings_Uninstall_Button" xml:space="preserve">
+    <value>Uninstall …</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Welcome_Intro" xml:space="preserve">
+    <value>Here you install and start mods for Among Us, such as The Other Roles. Every mod gets its own folder, your original Among Us stays unchanged.</value>
+  </data>
+  <data name="Welcome_Install_Sub" xml:space="preserve">
+    <value>Choose a mod and version, the launcher downloads it.</value>
+  </data>
+  <data name="Welcome_Start_Sub" xml:space="preserve">
+    <value>Checks Steam and starts the mod or the original.</value>
+  </data>
+  <data name="Welcome_Profile_Title" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Welcome_Profile_Sub" xml:space="preserve">
+    <value>Adjusts your profile to the game version and puts it back afterwards.</value>
+  </data>
+  <data name="Welcome_Reset" xml:space="preserve">
+    <value>Restore recommended settings</value>
+  </data>
+  <data name="Welcome_ModShortcut_Sub" xml:space="preserve">
+    <value>Default for the switch on the Install tab, where you can change it for each mod.</value>
+  </data>
+  <data name="Welcome_Hint" xml:space="preserve">
+    <value>You can change all of this later with the gear at the top right.</value>
+  </data>
+  <data name="Welcome_Go" xml:space="preserve">
+    <value>Let's go</value>
+  </data>
+  <data name="Dialog_DetailsHide" xml:space="preserve">
+    <value>Hide details</value>
+  </data>
+  <data name="Dialog_DetailsShow" xml:space="preserve">
+    <value>Show details</value>
+  </data>
+  <data name="Header_LinkNotOpened" xml:space="preserve">
+    <value>{0} is not being opened.</value>
+  </data>
+  <data name="Header_LinkNotHttps" xml:space="preserve">
+    <value>The address is not a secure web address (https).</value>
+  </data>
+  <data name="Header_LinkOpened" xml:space="preserve">
+    <value>{0} is being opened in the browser.</value>
+  </data>
+  <data name="LinkRow_Tag" xml:space="preserve">
+    <value>WEBSITE</value>
+  </data>
+  <data name="LinkRow_OpenInBrowser" xml:space="preserve">
+    <value>Open {0} in the browser</value>
+  </data>
+  <data name="Location_Label" xml:space="preserve">
+    <value>Storage location</value>
+  </data>
+  <data name="ModRow_Installed" xml:space="preserve">
+    <value>installed {0}</value>
+  </data>
+  <data name="ModRow_ReinstallUnavailableTip" xml:space="preserve">
+    <value>Only works if this version is in the loaded version list. Check your internet connection (the Reload button on the Install tab).</value>
+  </data>
+  <data name="ModRow_FilesNoVersion" xml:space="preserve">
+    <value>View game files</value>
+  </data>
+  <data name="ModRow_FilesVersion" xml:space="preserve">
+    <value>View game files {0}</value>
+  </data>
+  <data name="ModRow_ReinstallNoVersion" xml:space="preserve">
+    <value>Reinstall mod</value>
+  </data>
+  <data name="ModRow_ReinstallVersion" xml:space="preserve">
+    <value>Reinstall {0}</value>
+  </data>
+  <data name="ModRow_UninstallVersion" xml:space="preserve">
+    <value>Uninstall {0} · {1}</value>
+  </data>
+  <data name="ModRow_UpdateMenu" xml:space="preserve">
+    <value>Update {0} to {1}</value>
+  </data>
+  <data name="Play_FallbackLinkText" xml:space="preserve">
+    <value>Play games with friends in the browser · shadowsaloon.net</value>
+  </data>
+  <data name="Play_Loading" xml:space="preserve">
+    <value>Loading mods …</value>
+  </data>
+  <data name="Play_Empty" xml:space="preserve">
+    <value>No mods in the list. Reload the list on the Install tab.</value>
+  </data>
+  <data name="Play_FilesNotFound" xml:space="preserve">
+    <value>The game files of {0} were not found.</value>
+  </data>
+  <data name="Play_FilesNotOpened" xml:space="preserve">
+    <value>The game files could not be opened.</value>
+  </data>
+  <data name="Report_Copied" xml:space="preserve">
+    <value>✔ Copied</value>
+  </data>
+  <data name="Report_NotCopied" xml:space="preserve">
+    <value>Not copied</value>
+  </data>
+  <data name="Report_CopiedName" xml:space="preserve">
+    <value>Problem report copied</value>
+  </data>
+  <data name="Report_NotCopiedName" xml:space="preserve">
+    <value>Problem report not copied</value>
+  </data>
+  <data name="UpdateBanner_Title" xml:space="preserve">
+    <value>New launcher version {0} available</value>
+  </data>
+  <data name="UpdateBanner_Sub" xml:space="preserve">
+    <value>You have {0}</value>
+  </data>
+  <data name="Log_Cause" xml:space="preserve">
+    <value>Cause:</value>
+  </data>
+  <data name="Log_StatusError" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="Log_StatusErrorDetails" xml:space="preserve">
+    <value>
+Details: {0}</value>
+  </data>
+  <data name="Status_NothingChanged" xml:space="preserve">
+    <value>Nothing has changed in your mods.</value>
+  </data>
+  <data name="Install_HaveOne" xml:space="preserve">
+    <value>You already have version {0}.</value>
+  </data>
+  <data name="Install_HaveMany" xml:space="preserve">
+    <value>You already have versions {0} and {1}.</value>
+  </data>
+  <data name="Install_AddSub" xml:space="preserve">
+    <value>Both versions stay playable. Needs about {0} more space.</value>
+  </data>
+  <data name="Install_ReplaceText" xml:space="preserve">
+    <value>Replace {0}</value>
+  </data>
+  <data name="Install_OriginalMissingSteam" xml:space="preserve">
+    <value>To install mods you need Among Us from Steam.</value>
+  </data>
+  <data name="Install_OriginalMissingNoSteam" xml:space="preserve">
+    <value>To install mods you need Steam and Among Us from the Steam store.</value>
+  </data>
+  <data name="Install_OriginalMissingButtonInstall" xml:space="preserve">
+    <value>Install in Steam</value>
+  </data>
+  <data name="Install_OriginalMissingButtonDownload" xml:space="preserve">
+    <value>Download Steam</value>
+  </data>
+  <data name="Main_Loading" xml:space="preserve">
+    <value>Loading mods …</value>
+  </data>
+  <data name="Main_Ready" xml:space="preserve">
+    <value>Ready. Choose a mod and start it.</value>
+  </data>
+  <data name="Main_ManifestRefused" xml:space="preserve">
+    <value>The mod list cannot be loaded right now.</value>
+  </data>
+  <data name="Main_ManifestRetryLaterSub" xml:space="preserve">
+    <value>Please try again later. You can still start installed mods.</value>
+  </data>
+  <data name="Main_ManifestBrokenSub" xml:space="preserve">
+    <value>You can still start installed mods. Try again later.</value>
+  </data>
+  <data name="Main_ManifestServer" xml:space="preserve">
+    <value>The server is not answering properly right now.</value>
+  </data>
+  <data name="Main_ManifestOffline" xml:space="preserve">
+    <value>No connection to the mod server.</value>
+  </data>
+  <data name="Main_ManifestOfflineSub" xml:space="preserve">
+    <value>You can still start installed mods. To install, check your internet connection and reload the list on the Install tab.</value>
+  </data>
+  <data name="Main_SetupFailed" xml:space="preserve">
+    <value>The launcher could not be set up.</value>
+  </data>
+  <data name="Main_Cancelling" xml:space="preserve">
+    <value>Cancelling …</value>
+  </data>
+  <data name="Main_ClosingAfter" xml:space="preserve">
+    <value>The launcher closes afterwards.</value>
+  </data>
+  <data name="Main_Finishing" xml:space="preserve">
+    <value>Finishing the installation …</value>
+  </data>
+  <data name="Main_FinishingSub" xml:space="preserve">
+    <value>The launcher closes afterwards. This way no half-installed mod is left behind.</value>
+  </data>
+  <data name="Main_ProfileSwitching" xml:space="preserve">
+    <value>Your profile is being switched right now …</value>
+  </data>
+  <data name="Main_UninstallIncomplete" xml:space="preserve">
+    <value>The uninstall is not complete.</value>
+  </data>
+  <data name="Main_NotStartedUninstall" xml:space="preserve">
+    <value>Uninstalling was not started.</value>
+  </data>
+  <data name="Main_NotStartedMod" xml:space="preserve">
+    <value>{0} was not started.</value>
+  </data>
+  <data name="Main_SecondStartDialogUninstall" xml:space="preserve">
+    <value>Close the open dialog first and try again.</value>
+  </data>
+  <data name="Main_SecondStartDialogMod" xml:space="preserve">
+    <value>Close the open dialog first and then start the mod here.</value>
+  </data>
+  <data name="Main_SecondStartBusyUninstall" xml:space="preserve">
+    <value>The launcher is busy right now. Try again as soon as it is done.</value>
+  </data>
+  <data name="Main_SecondStartBusyMod" xml:space="preserve">
+    <value>The launcher is busy right now. Start the mod as soon as it is done.</value>
+  </data>
+  <data name="Log_SecondStartUninstall" xml:space="preserve">
+    <value>Second start: uninstall from Windows → Apps</value>
+  </data>
+  <data name="Log_SecondStartLaunch" xml:space="preserve">
+    <value>Second start via the icon of {0}</value>
+  </data>
+  <data name="Log_SecondStartFront" xml:space="preserve">
+    <value>Second start: window to the front</value>
+  </data>
+  <data name="Settings_VersionText" xml:space="preserve">
+    <value>Version {0} · Changes apply immediately.</value>
+  </data>
+  <data name="Settings_SetupTitleDone" xml:space="preserve">
+    <value>Set up</value>
+  </data>
+  <data name="Settings_SetupTitleNot" xml:space="preserve">
+    <value>Not set up yet</value>
+  </data>
+  <data name="Settings_SetupSubDone" xml:space="preserve">
+    <value>You find the launcher in the Start menu and under Windows → Apps.</value>
+  </data>
+  <data name="Settings_SetupSubNot" xml:space="preserve">
+    <value>The launcher is running from the downloaded file. Once it is set up, you find it in the Start menu.</value>
+  </data>
+  <data name="Settings_ReportButton" xml:space="preserve">
+    <value>Copy report</value>
+  </data>
+  <data name="Settings_DesktopIconCreateFailed" xml:space="preserve">
+    <value>The icon on the desktop could not be created.</value>
+  </data>
+  <data name="Settings_DesktopIconRemoveFailed" xml:space="preserve">
+    <value>The icon on the desktop could not be removed.</value>
+  </data>
+  <data name="Settings_LocationKept" xml:space="preserve">
+    <value>{0} The previous storage location stays.</value>
+  </data>
+  <data name="Settings_WelcomeFailed" xml:space="preserve">
+    <value>The welcome page could not be opened.</value>
+  </data>
+  <data name="Settings_FolderOpenFailed" xml:space="preserve">
+    <value>The folder could not be opened.</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Welcome to the {0}</value>
+  </data>
+  <data name="Welcome_SetupSubDefault" xml:space="preserve">
+    <value>A fixed place under %LOCALAPPDATA%\Programs, an entry in the Start menu and in the Windows list of programs (where you can also uninstall it). No admin rights needed.</value>
+  </data>
+  <data name="Welcome_SetupSubDone" xml:space="preserve">
+    <value>Already set up.</value>
+  </data>
+  <data name="Welcome_DesktopIconFailed" xml:space="preserve">
+    <value>The icon on the desktop could not be changed.</value>
+  </data>
+  <data name="Welcome_SummaryCustom" xml:space="preserve">
+    <value>Your own settings chosen:</value>
+  </data>
+  <data name="Welcome_SummaryRecommended" xml:space="preserve">
+    <value>Recommended – everything is already set:</value>
+  </data>
+  <data name="Welcome_SumNoSetup" xml:space="preserve">
+    <value>The launcher is not set up. You keep starting it from the downloaded file.</value>
+  </data>
+  <data name="Welcome_SumDesktop" xml:space="preserve">
+    <value>You find the launcher in the Start menu and on the desktop.</value>
+  </data>
+  <data name="Welcome_SumNoDesktop" xml:space="preserve">
+    <value>You find the launcher in the Start menu (without an icon on the desktop).</value>
+  </data>
+  <data name="Welcome_SumModsSteam" xml:space="preserve">
+    <value>Mods go next to Among Us in your Steam library.</value>
+  </data>
+  <data name="Welcome_SumModsCustom" xml:space="preserve">
+    <value>Mods go to {0}.</value>
+  </data>
+  <data name="Welcome_SumShortcut" xml:space="preserve">
+    <value>Every installed mod gets an icon on the desktop.</value>
+  </data>
+  <data name="Welcome_SumNoShortcut" xml:space="preserve">
+    <value>Mods do not get an icon on the desktop.</value>
+  </data>
+  <data name="PlainError_Report" xml:space="preserve">
+    <value>Report the problem via Settings → “Report a problem”.</value>
+  </data>
+  <data name="PlainError_Fallback" xml:space="preserve">
+    <value>Try again. If it fails again, report the problem via Settings → “Report a problem”.</value>
+  </data>
+  <data name="PlainError_Network" xml:space="preserve">
+    <value>Check your internet connection and try again.</value>
+  </data>
+  <data name="PlainError_ServerTrouble" xml:space="preserve">
+    <value>The server is not answering properly right now. Please try again later.</value>
+  </data>
+  <data name="PlainError_Incomplete" xml:space="preserve">
+    <value>The downloaded file is incomplete. Try again. If it fails again, report the problem via Settings → “Report a problem”.</value>
+  </data>
+  <data name="PlainError_AccessDenied" xml:space="preserve">
+    <value>Windows does not allow access here. Close Among Us and any open folder windows and try again.</value>
+  </data>
+  <data name="PlainError_DiskFull" xml:space="preserve">
+    <value>There is not enough free space on the drive. Free up some space and try again.</value>
+  </data>
+  <data name="PlainError_FileInUse" xml:space="preserve">
+    <value>A file is open right now. Close Among Us and any open folder windows and try again.</value>
+  </data>
+  <data name="PlainError_FileMissing" xml:space="preserve">
+    <value>A file is missing. Try again.</value>
+  </data>
+  <data name="Profile_Repair_NoFile" xml:space="preserve">
+    <value>The profile file does not exist – nothing to do.
+({0})</value>
+  </data>
+  <data name="Profile_Repair_Done" xml:space="preserve">
+    <value>Profile file renamed (not deleted).
+Among Us creates it again the next time it starts.
+
+Backup: {0}</value>
+  </data>
+  <data name="Profile_GameRunningRetry" xml:space="preserve">
+    <value>Among Us is already running. Close the game and try again.</value>
+  </data>
+  <data name="Profile_ChangedMeanwhile" xml:space="preserve">
+    <value>Your profile has changed in the meantime. Please start the mod again.</value>
+  </data>
+  <data name="Profile_GameStillRunning" xml:space="preserve">
+    <value>Among Us is still running.</value>
+  </data>
+  <data name="Profile_BackupBroken" xml:space="preserve">
+    <value>The backup of your profile is missing or damaged, so nothing was changed. Report the problem via Settings → “Report a problem”.</value>
+  </data>
+  <data name="Profile_GameStillRunningRetry" xml:space="preserve">
+    <value>Among Us is still running. Close the game and try again.</value>
+  </data>
+  <data name="Profile_CopyFailed" xml:space="preserve">
+    <value>Your profile could not be copied safely. Try again.</value>
+  </data>
+  <data name="Profile_CopyFailed_Details" xml:space="preserve">
+    <value>Checksum of the copy differs: {0}</value>
+  </data>
+  <data name="Profile_SwitchInProgress" xml:space="preserve">
+    <value>Your profile is already being switched. Wait a moment and try again.</value>
+  </data>
+  <data name="Profile_UsedByOtherWindow" xml:space="preserve">
+    <value>Another launcher window is using your profile right now. Close it or wait until the game has ended.</value>
+  </data>
+  <data name="Profile_PendingUnreadable" xml:space="preserve">
+    <value>The last profile switch cannot be evaluated, so nothing was changed. Report the problem via Settings → “Report a problem”.</value>
+  </data>
+  <data name="Steam_NotFound" xml:space="preserve">
+    <value>Steam was not found. Is Steam installed?</value>
+  </data>
+  <data name="Steam_NotFound_NoRegistry" xml:space="preserve">
+    <value>No Steam entry in the registry.</value>
+  </data>
+  <data name="Steam_NotFound_ExeMissing" xml:space="preserve">
+    <value>steam.exe is missing: {0}</value>
+  </data>
+  <data name="Steam_NoSteamPath" xml:space="preserve">
+    <value>(no Steam path)</value>
+  </data>
+  <data name="Steam_NotLoggedIn" xml:space="preserve">
+    <value>Steam is open, but you are not signed in yet. Sign in in the Steam window and try again. You find the window at the bottom of the taskbar.</value>
+  </data>
+  <data name="Steam_NotStarting" xml:space="preserve">
+    <value>Steam does not start. Open Steam yourself, sign in and try again.</value>
+  </data>
+  <data name="Steam_NotReady_Details" xml:space="preserve">
+    <value>Steam not ready after {0} s.</value>
+  </data>
+  <data name="Setup_OtherWindowOpen" xml:space="preserve">
+    <value>Another launcher window is still open. Close it and try again.</value>
+  </data>
+  <data name="Update_Broken" xml:space="preserve">
+    <value>The downloaded file was faulty. Your launcher stays as it is; try again later.</value>
+  </data>
+  <data name="Update_Broken_NoFile" xml:space="preserve">
+    <value>launcher.json without a file name (file).</value>
+  </data>
+  <data name="Update_Broken_NoChecksum" xml:space="preserve">
+    <value>launcher.json without a checksum (sha256).</value>
+  </data>
+  <data name="Update_Broken_NoDriveId" xml:space="preserve">
+    <value>launcher.json without a usable Drive ID (drive).</value>
+  </data>
+  <data name="Update_Broken_ChecksumMismatch" xml:space="preserve">
+    <value>The checksum (SHA-256) does not match.</value>
+  </data>
+  <data name="Log_SecondStartHandoverFailed" xml:space="preserve">
+    <value>Second start: handing over to the running launcher failed. {0}</value>
+  </data>
+  <data name="Log_SecondStartWaitFailed" xml:space="preserve">
+    <value>Waiting for a second start: {0}</value>
+  </data>
+  <data name="SystemInfo_Bit64" xml:space="preserve">
+    <value>, 64-bit</value>
+  </data>
+  <data name="SystemInfo_Bit32" xml:space="preserve">
+    <value>, 32-bit</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>Among Goose Mod Launcher – problem report</value>
+  </data>
+  <data name="Report_Created" xml:space="preserve">
+    <value>Created: {0} UTC</value>
+  </data>
+  <data name="Report_Original" xml:space="preserve">
+    <value>Among Us (original): {0}</value>
+  </data>
+  <data name="Report_FreeSpace" xml:space="preserve">
+    <value>Free space: {0}</value>
+  </data>
+  <data name="Report_LastEntries" xml:space="preserve">
+    <value>Latest entries:</value>
+  </data>
+  <data name="Report_Unreadable" xml:space="preserve">
+    <value>not readable ({0})</value>
+  </data>
+  <data name="Report_SetupDone" xml:space="preserve">
+    <value>set up</value>
+  </data>
+  <data name="Report_SetupCopyRunsFrom" xml:space="preserve">
+    <value>set up, this copy runs from {0}</value>
+  </data>
+  <data name="Report_SetupNotDone" xml:space="preserve">
+    <value>not set up, runs from {0}</value>
+  </data>
+  <data name="Report_Screen" xml:space="preserve">
+    <value>Screen {0}×{1}, scaling {2} %</value>
+  </data>
+  <data name="Report_NotFound" xml:space="preserve">
+    <value>not found</value>
+  </data>
+  <data name="Report_SteamRunning" xml:space="preserve">
+    <value>running</value>
+  </data>
+  <data name="Report_SteamNotStarted" xml:space="preserve">
+    <value>not started</value>
+  </data>
+  <data name="Report_SteamWithLibrary" xml:space="preserve">
+    <value>{0} · library {1}</value>
+  </data>
+  <data name="Report_VersionUnknown" xml:space="preserve">
+    <value>version unknown</value>
+  </data>
+  <data name="Report_AmongUsVersion" xml:space="preserve">
+    <value>Among Us {0}</value>
+  </data>
+  <data name="Report_FolderMissing" xml:space="preserve">
+    <value>folder missing</value>
+  </data>
+  <data name="Report_NoMods" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="Log_Start_AfterSetupPrevOpen" xml:space="preserve">
+    <value>After setting up: the previous launcher is still open, this one starts anyway</value>
+  </data>
+  <data name="Log_Start_RunBesideInstalled" xml:space="preserve">
+    <value>File is newer than the installed launcher: runs next to it to replace it</value>
+  </data>
+  <data name="Log_Start" xml:space="preserve">
+    <value>Start: launcher {0}</value>
+  </data>
+  <data name="Log_Start_WithArgs" xml:space="preserve">
+    <value>Start: launcher {0} · {1}</value>
+  </data>
+  <data name="Log_OpenWindowFailed" xml:space="preserve">
+    <value>Unexpected error while opening the window, the launcher is closing</value>
+  </data>
+  <data name="Log_StartFailed" xml:space="preserve">
+    <value>Unexpected error at startup, the launcher is closing</value>
+  </data>
+  <data name="Log_Fatal" xml:space="preserve">
+    <value>Unexpected error, the launcher is closing</value>
+  </data>
+  <data name="Log_UnobservedTask" xml:space="preserve">
+    <value>Unobserved error in a background task</value>
+  </data>
+  <data name="Startup_Crashed" xml:space="preserve">
+    <value>The launcher crashed at startup.
+
+Start it again. If it fails again, download it anew.</value>
+  </data>
+  <data name="Startup_Damaged" xml:space="preserve">
+    <value>A part of the launcher is damaged.
+
+Download the launcher again and then start it again.</value>
+  </data>
+  <data name="Startup_NativeLoad" xml:space="preserve">
+    <value>The launcher could not start.
+
+Restart your computer and try again.</value>
+  </data>
+  <data name="Startup_AlreadyStarting" xml:space="preserve">
+    <value>The launcher is already starting.
+
+Wait a moment and try again.</value>
+  </data>
+  <data name="Startup_NoSpace" xml:space="preserve">
+    <value>The launcher could not put its program parts on your computer.
+
+Check whether there is still free space on your computer. Then start the launcher again, if need be with a right click and “Run as administrator”.</value>
+  </data>
+  <data name="Startup_OpenFailed" xml:space="preserve">
+    <value>The launcher could not be opened. Please start it again.
+
+Details are in the log launcher.log.</value>
+  </data>
+  <data name="Startup_Fatal" xml:space="preserve">
+    <value>An unexpected error occurred and the launcher has to close. Just start it again afterwards.</value>
+  </data>
+  <data name="Startup_UpdateFailed" xml:space="preserve">
+    <value>The update could not be installed.
+
+Your previous launcher stays as it is. Please start it again.
+
+Details: </value>
+  </data>
+  <data name="Log_Native_Extracted" xml:space="preserve">
+    <value>Native libraries: {0} (unpacked), {1} ms, of which lock {2} ms</value>
+  </data>
+  <data name="Log_Native_Present" xml:space="preserve">
+    <value>Native libraries: {0} (present), {1} ms, of which lock {2} ms</value>
+  </data>
+  <data name="Log_Native_Fallback" xml:space="preserve">
+    <value>Native libraries: falling back to TEMP because {0}</value>
+  </data>
+  <data name="Check_Error" xml:space="preserve">
+    <value>ERROR</value>
+  </data>
+  <data name="Check_ResultOk" xml:space="preserve">
+    <value>Result: all good</value>
+  </data>
+  <data name="SelfTest_Header" xml:space="preserve">
+    <value>Self-test {0:yyyy-MM-dd HH:mm} UTC, version {1}</value>
+  </data>
+  <data name="SelfTest_DataFolder" xml:space="preserve">
+    <value>Data folder: {0}</value>
+  </data>
+  <data name="SelfTest_Result_Failed" xml:space="preserve">
+    <value>Result: {0} errors</value>
+  </data>
+  <data name="SelfTest_Name_Native" xml:space="preserve">
+    <value>Native libraries</value>
+  </data>
+  <data name="SelfTest_Name_Zip" xml:space="preserve">
+    <value>ZIP with code page</value>
+  </data>
+  <data name="SelfTest_Name_Numbers" xml:space="preserve">
+    <value>Number format</value>
+  </data>
+  <data name="SelfTest_Name_Languages" xml:space="preserve">
+    <value>Languages</value>
+  </data>
+  <data name="SelfTest_Name_Download" xml:space="preserve">
+    <value>Download (localhost)</value>
+  </data>
+  <data name="SelfTest_Name_Icon" xml:space="preserve">
+    <value>Program icon</value>
+  </data>
+  <data name="SelfTest_Name_Registration" xml:space="preserve">
+    <value>Apps entry</value>
+  </data>
+  <data name="SelfTest_Name_Shortcut" xml:space="preserve">
+    <value>Shortcut</value>
+  </data>
+  <data name="SelfTest_Name_Registry" xml:space="preserve">
+    <value>Registry</value>
+  </data>
+  <data name="SelfTest_Name_ViewModels" xml:space="preserve">
+    <value>View model composition</value>
+  </data>
+  <data name="SelfTest_Name_VersionResource" xml:space="preserve">
+    <value>Version resource</value>
+  </data>
+  <data name="SelfTest_Name_StartArgs" xml:space="preserve">
+    <value>Start arguments</value>
+  </data>
+  <data name="SelfTest_Name_Window" xml:space="preserve">
+    <value>Window</value>
+  </data>
+  <data name="SelfTest_Name_FrameRate" xml:space="preserve">
+    <value>Frame rate</value>
+  </data>
+  <data name="SelfTest_Name_Styles" xml:space="preserve">
+    <value>Styles</value>
+  </data>
+  <data name="SelfTest_Registry_Result" xml:space="preserve">
+    <value>{0} entries readable</value>
+  </data>
+  <data name="SelfTest_ViewModels_Result" xml:space="preserve">
+    <value>status, dialog, Esc, tab, start ({0})</value>
+  </data>
+  <data name="SelfTest_StartPlan_Result" xml:space="preserve">
+    <value>update, cleanup, after setup, upper case</value>
+  </data>
+  <data name="SelfTest_Shortcut_Result" xml:space="preserve">
+    <value>create, read, redirect with working folder</value>
+  </data>
+  <data name="SelfTest_Native_None" xml:space="preserve">
+    <value>none embedded (build without RuntimeIdentifier)</value>
+  </data>
+  <data name="SelfTest_Native_Extracted" xml:space="preserve">
+    <value>{0} files from {1}, unpacked, {2} ms, of which lock {3} ms</value>
+  </data>
+  <data name="SelfTest_Native_Present" xml:space="preserve">
+    <value>{0} files from {1}, present, {2} ms, of which lock {3} ms</value>
+  </data>
+  <data name="SelfTest_Window_Result" xml:space="preserve">
+    <value>opened and closed</value>
+  </data>
+  <data name="SelfTest_FrameRate_Result" xml:space="preserve">
+    <value>read {0} frames/s after opening (SleepLoopRenderTimer, Avalonia default {1})</value>
+  </data>
+  <data name="CoreCheck_Zip_Result" xml:space="preserve">
+    <value>code page {0}, umlaut in the name intact</value>
+  </data>
+  <data name="CoreCheck_Download_Result" xml:space="preserve">
+    <value>Drive path: {0} bytes, {1} messages, without credentials; notice page → “{2}”; text from the feed as UTF-8</value>
+  </data>
+  <data name="CoreCheck_Icon_Result" xml:space="preserve">
+    <value>notepad.exe: {0} images, {1} bytes</value>
+  </data>
+  <data name="CoreCheck_Reg_Missing" xml:space="preserve">
+    <value>real entry missing</value>
+  </data>
+  <data name="CoreCheck_Reg_Found" xml:space="preserve">
+    <value>real entry with {0} values</value>
+  </data>
+  <data name="CoreCheck_Reg_ReadOnly" xml:space="preserve">
+    <value>{0} (read only)</value>
+  </data>
+  <data name="CoreCheck_Reg_Tested" xml:space="preserve">
+    <value>{0}, test entry written, read, deleted</value>
+  </data>
+  <data name="Check_NotPossible" xml:space="preserve">
+    <value>Check not possible: {0}: {1}</value>
+  </data>
+  <data name="Check_Header_Before" xml:space="preserve">
+    <value>Check of the sources (before uploading), launcher {0}</value>
+  </data>
+  <data name="Check_Header_After" xml:space="preserve">
+    <value>Check of the sources (after uploading), launcher {0}</value>
+  </data>
+  <data name="Check_GitHub_Reachable" xml:space="preserve">
+    <value>{0} on GitHub: reachable, {1} bytes, {2}</value>
+  </data>
+  <data name="Check_GitHub_ReachableNoSize" xml:space="preserve">
+    <value>{0} on GitHub: reachable, size unknown, {1}</value>
+  </data>
+  <data name="Check_GitHub_Failed" xml:space="preserve">
+    <value>{0} on GitHub: {1}</value>
+  </data>
+  <data name="Check_Drive_Reachable" xml:space="preserve">
+    <value>{0}: reachable, {1} bytes, {2}</value>
+  </data>
+  <data name="Check_Drive_ReachableNoSize" xml:space="preserve">
+    <value>{0}: reachable, size unknown, {1}</value>
+  </data>
+  <data name="Check_Result_One" xml:space="preserve">
+    <value>Result: {0} finding</value>
+  </data>
+  <data name="Check_Result_Many" xml:space="preserve">
+    <value>Result: {0} findings</value>
+  </data>
+  <data name="Check_Launcher_LoadFailed" xml:space="preserve">
+    <value>launcher.json on GitHub cannot be loaded: {0}</value>
+  </data>
+  <data name="Check_Launcher_VersionMismatch" xml:space="preserve">
+    <value>launcher.json on GitHub names version “{0}”, this launcher is {1}.</value>
+  </data>
+  <data name="Check_Launcher_NoFile" xml:space="preserve">
+    <value>launcher.json on GitHub has no “file”.</value>
+  </data>
+  <data name="Check_Launcher_NoSha" xml:space="preserve">
+    <value>launcher.json on GitHub has no “sha256”.</value>
+  </data>
+  <data name="Check_Launcher_BadDrive" xml:space="preserve">
+    <value>launcher.json on GitHub has no usable “drive” (found: “{0}”).</value>
+  </data>
+  <data name="Check_Launcher_Complete" xml:space="preserve">
+    <value>launcher.json on GitHub: version {0}, file, sha256 and drive present.</value>
+  </data>
+  <data name="Check_Exe_WrongSum" xml:space="preserve">
+    <value>The EXE under the Drive ID has the checksum {0}, launcher.json names {1}.</value>
+  </data>
+  <data name="Check_Exe_NotThisFile" xml:space="preserve">
+    <value>The EXE under the Drive ID ({0}) is not this file ({1}).</value>
+  </data>
+  <data name="Check_Exe_Ok" xml:space="preserve">
+    <value>EXE under the Drive ID: checksum {0} matches launcher.json and this file.</value>
+  </data>
+  <data name="Check_Exe_LoadFailed" xml:space="preserve">
+    <value>The EXE cannot be loaded under the Drive ID: {0}</value>
+  </data>
+  <data name="Check_Mods_ReadFailed" xml:space="preserve">
+    <value>mods.json on GitHub cannot be read: {0}</value>
+  </data>
+  <data name="Check_Mods_Rejected" xml:space="preserve">
+    <value>mods.json: {0}</value>
+  </data>
+  <data name="Check_Mods_NotZip" xml:space="preserve">
+    <value>{0}: the file under the Drive ID is not a ZIP (first bytes {1}).</value>
+  </data>
+  <data name="Check_Mods_Ok" xml:space="preserve">
+    <value>mods.json on GitHub: {0}, {1}, {2} with checksum requested.</value>
+  </data>
+  <data name="Check_Count_Mod_One" xml:space="preserve">
+    <value>{0} mod</value>
+  </data>
+  <data name="Check_Count_Mod_Many" xml:space="preserve">
+    <value>{0} mods</value>
+  </data>
+  <data name="Check_Count_Link_One" xml:space="preserve">
+    <value>{0} link</value>
+  </data>
+  <data name="Check_Count_Link_Many" xml:space="preserve">
+    <value>{0} links</value>
+  </data>
+  <data name="Check_Count_Zip_One" xml:space="preserve">
+    <value>{0} ZIP</value>
+  </data>
+  <data name="Check_Count_Zip_Many" xml:space="preserve">
+    <value>{0} ZIPs</value>
+  </data>
+  <data name="ModInstaller_AlmostDone" xml:space="preserve">
+    <value>Almost done …</value>
+  </data>
+  <data name="ModInstaller_Preparing" xml:space="preserve">
+    <value>Getting ready …</value>
+  </data>
+  <data name="ModInstaller_Downloading" xml:space="preserve">
+    <value>Downloading {0} …</value>
+  </data>
+  <data name="ModInstaller_Installing" xml:space="preserve">
+    <value>Installing {0} …</value>
+  </data>
+  <data name="ModInstaller_Done_Installed" xml:space="preserve">
+    <value>✔ {0} is installed.</value>
+  </data>
+  <data name="ModInstaller_Done_Reinstalled" xml:space="preserve">
+    <value>✔ {0} was reinstalled.</value>
+  </data>
+  <data name="ModInstaller_Done_Leftover" xml:space="preserve">
+    <value>Leftovers of the old files could not be deleted:
+{0}</value>
+  </data>
+  <data name="ModInstaller_Done_Replaced" xml:space="preserve">
+    <value>✔ {0} is installed and replaces the previous version.</value>
+  </data>
+  <data name="ModInstaller_NotFound" xml:space="preserve">
+    <value>The mod was not found. Install it again on the Install tab.</value>
+  </data>
+  <data name="ModInstaller_AlreadyExists" xml:space="preserve">
+    <value>This version already exists as a folder of its own. Your mod was not changed.</value>
+  </data>
+  <data name="ModInstaller_AlreadyExists_Details" xml:space="preserve">
+    <value>The folder already exists: {0}</value>
+  </data>
+  <data name="ModInstaller_ReplaceCopyFailed_Back" xml:space="preserve">
+    <value>The new files could not be copied completely. The old version is still there. {0}</value>
+  </data>
+  <data name="ModInstaller_ReplaceCopyFailed_NotBack" xml:space="preserve">
+    <value>The new files could not be copied completely. Install the mod again on the Install tab.</value>
+  </data>
+  <data name="ModInstaller_ReplaceCopyFailed_Back_Details" xml:space="preserve">
+    <value>Folder renamed back: {0}</value>
+  </data>
+  <data name="ModInstaller_ReplaceCopyFailed_NotBack_Details" xml:space="preserve">
+    <value>The folder is now at: {0}</value>
+  </data>
+  <data name="ModInstaller_RollBack_Restored" xml:space="preserve">
+    <value>The new files could not be copied. The old version has been restored. {0}</value>
+  </data>
+  <data name="ModInstaller_RollBack_NotRestored" xml:space="preserve">
+    <value>The new files could not be copied, and the old version could not be put back. {0}</value>
+  </data>
+  <data name="ModInstaller_RollBack_NotRestored_Details" xml:space="preserve">
+    <value>Old files unchanged in: {0}</value>
+  </data>
+  <data name="ModInstaller_Incomplete" xml:space="preserve">
+    <value>The downloaded mod is incomplete. {0} Your mod was not changed.</value>
+  </data>
+  <data name="ModInstaller_Incomplete_Details" xml:space="preserve">
+    <value>Among Us.exe is missing in the archive.</value>
+  </data>
+  <data name="ModInstaller_StillRunning" xml:space="preserve">
+    <value>Among Us is still running. Close the game and try again. Your mod was not changed.</value>
+  </data>
+  <data name="ModInstaller_InUse" xml:space="preserve">
+    <value>The mod is open right now. Close Among Us and any open folder windows and try again. Your mod was not changed.</value>
+  </data>
+  <data name="ModInstaller_Corrupt" xml:space="preserve">
+    <value>The downloaded file is damaged. Please try again.</value>
+  </data>
+  <data name="ModInstaller_Corrupt_Details" xml:space="preserve">
+    <value>The checksum (SHA-256) does not match: expected {0}, downloaded {1}.</value>
+  </data>
+  <data name="ModInstaller_ExeMissing" xml:space="preserve">
+    <value>The downloaded mod is incomplete. {0}</value>
+  </data>
+  <data name="ModInstaller_ExeMissing_Details" xml:space="preserve">
+    <value>Among Us.exe is missing after copying: {0}</value>
+  </data>
+  <data name="ModUninstaller_NotFound" xml:space="preserve">
+    <value>The mod was not found.</value>
+  </data>
+  <data name="ModUninstaller_Removing" xml:space="preserve">
+    <value>Removing …</value>
+  </data>
+  <data name="ModUninstaller_InUse" xml:space="preserve">
+    <value>A file of the mod is open right now. Close Among Us and any open folder windows and try again.</value>
+  </data>
+  <data name="ModUninstaller_InUse_Details" xml:space="preserve">
+    <value>Not deleted: {0}</value>
+  </data>
+  <data name="Log_SameErrorAgain" xml:space="preserve">
+    <value>The same error again ({0}×): {1}</value>
+  </data>
+  <data name="Log_UnexpectedError" xml:space="preserve">
+    <value>Unexpected error</value>
+  </data>
+  <data name="Log_UnexpectedErrorFatal" xml:space="preserve">
+    <value>Unexpected error, the launcher is closing</value>
+  </data>
+  <data name="Crash_CopyReport" xml:space="preserve">
+    <value>Copy problem report</value>
+  </data>
+  <data name="Game_NotInstalledOriginal" xml:space="preserve">
+    <value>Among Us is not installed.
+{0}Install the game in Steam.</value>
+  </data>
+  <data name="Game_NotInstalledMod" xml:space="preserve">
+    <value>{0} is not installed.
+{1}Install the mod on the Install tab.</value>
+  </data>
+  <data name="Game_AlreadyRunning" xml:space="preserve">
+    <value>Among Us is already running.
+{0}Close the game and then start again.</value>
+  </data>
+  <data name="Game_Cancelled" xml:space="preserve">
+    <value>Start cancelled.</value>
+  </data>
+  <data name="Game_ProfilePrepareFailed" xml:space="preserve">
+    <value>Your profile could not be prepared.</value>
+  </data>
+  <data name="Game_Started" xml:space="preserve">
+    <value>{0} is starting.
+{1}The launcher waits in the taskbar at the bottom and comes back as soon as the game has ended.</value>
+  </data>
+  <data name="Game_StartedWithNote" xml:space="preserve">
+    <value>{0} is starting.
+{1}{2}
+{1}The launcher waits in the taskbar at the bottom and comes back as soon as the game has ended.</value>
+  </data>
+  <data name="Game_StartFailed" xml:space="preserve">
+    <value>{0} could not be started.</value>
+  </data>
+  <data name="Game_ProfileNote_New" xml:space="preserve">
+    <value>The mod starts with a profile of its own. Yours comes back after the game.</value>
+  </data>
+  <data name="Game_ProfileNote_Own" xml:space="preserve">
+    <value>The mod starts with its own profile. Yours comes back after the game.</value>
+  </data>
+  <data name="Game_ProfileNote_Fit" xml:space="preserve">
+    <value>The mod starts with the matching profile.</value>
+  </data>
+  <data name="Game_SteamWait_Login" xml:space="preserve">
+    <value>Waiting for the Steam sign-in …
+{0}Sign in in the Steam window if it asks you to. {1} starts as soon as Steam is ready ({2} s of {3} s).</value>
+  </data>
+  <data name="Game_SteamWait_Start" xml:space="preserve">
+    <value>Starting Steam …
+{0}{1} starts as soon as Steam is ready ({2} s of {3} s).</value>
+  </data>
+  <data name="Install_Preparing" xml:space="preserve">
+    <value>Getting ready …</value>
+  </data>
+  <data name="Install_Cancelled" xml:space="preserve">
+    <value>Installation cancelled.</value>
+  </data>
+  <data name="Install_Failed" xml:space="preserve">
+    <value>{0} could not be installed.</value>
+  </data>
+  <data name="Install_CanStart" xml:space="preserve">
+    <value>You can start the mod now.</value>
+  </data>
+  <data name="Install_DetailsPlace" xml:space="preserve">
+    <value>Location: {0}</value>
+  </data>
+  <data name="Mod_NotInstalledAnymore" xml:space="preserve">
+    <value>{0} is no longer installed.</value>
+  </data>
+  <data name="Install_ReinstallTitleVersion" xml:space="preserve">
+    <value>Reinstall {0} {1}?</value>
+  </data>
+  <data name="Install_ReinstallTitle" xml:space="preserve">
+    <value>Reinstall {0}?</value>
+  </data>
+  <data name="Install_Reinstalling" xml:space="preserve">
+    <value>Reinstalling {0} …</value>
+  </data>
+  <data name="Install_ReinstallCancelled" xml:space="preserve">
+    <value>Reinstall cancelled.</value>
+  </data>
+  <data name="Install_ReinstallFailed" xml:space="preserve">
+    <value>{0} could not be reinstalled.</value>
+  </data>
+  <data name="Context_PageOpenFailed" xml:space="preserve">
+    <value>The page could not be opened.</value>
+  </data>
+  <data name="Log_UpdateCheckFailed" xml:space="preserve">
+    <value>The check for a launcher update failed: {0}: {1}</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Downloading launcher {0} …
+{1}The launcher restarts afterwards.</value>
+  </data>
+  <data name="Update_DownloadingProgress" xml:space="preserve">
+    <value>Downloading launcher {0} …
+{1}{2}</value>
+  </data>
+  <data name="Update_Installed" xml:space="preserve">
+    <value>Launcher {0} is installed.
+{1}The launcher is restarting now …</value>
+  </data>
+  <data name="Update_Cancelled" xml:space="preserve">
+    <value>Update cancelled.
+{0}Your launcher stays as it is.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>The update could not be downloaded. Your launcher stays as it is.</value>
+  </data>
+  <data name="Location_NoSteam" xml:space="preserve">
+    <value>Steam library (Steam was not found)</value>
+  </data>
+  <data name="Location_PickerTitle" xml:space="preserve">
+    <value>Choose storage location for mods</value>
+  </data>
+  <data name="Location_SubFree" xml:space="preserve">
+    <value>{0} · {1} free</value>
+  </data>
+  <data name="Location_OriginSteam" xml:space="preserve">
+    <value>Steam library with Among Us</value>
+  </data>
+  <data name="Location_OriginOwn" xml:space="preserve">
+    <value>Own location</value>
+  </data>
+  <data name="Location_OriginOfCopy" xml:space="preserve">
+    <value>Location of {0}</value>
+  </data>
+  <data name="Location_Fixed" xml:space="preserve">
+    <value>Stays in the folder of {0}</value>
+  </data>
+  <data name="Location_LowSpace" xml:space="preserve">
+    <value>Drive {0} has only {1} free, the mod needs about {2}. Free up space first, otherwise the installation may fail.</value>
+  </data>
+  <data name="Mod_NotInstalledTag" xml:space="preserve">
+    <value>NOT INSTALLED</value>
+  </data>
+  <data name="Mod_UpdateAvailableTag" xml:space="preserve">
+    <value>UPDATE AVAILABLE</value>
+  </data>
+  <data name="Mod_InstalledTag" xml:space="preserve">
+    <value>INSTALLED</value>
+  </data>
+  <data name="Mod_Versions" xml:space="preserve">
+    <value>{0} versions · {1}</value>
+  </data>
+  <data name="Mod_VersionUnknown" xml:space="preserve">
+    <value>Version unknown</value>
+  </data>
+  <data name="Mod_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Mod_VersionUnknownGame" xml:space="preserve">
+    <value>Version unknown · Among Us {0}</value>
+  </data>
+  <data name="Mod_VersionGame" xml:space="preserve">
+    <value>Version {0} · Among Us {1}</value>
+  </data>
+  <data name="Mod_Available" xml:space="preserve">
+    <value>Version {0} available</value>
+  </data>
+  <data name="Mod_AvailableGame" xml:space="preserve">
+    <value>Version {0} available · Among Us {1}</value>
+  </data>
+  <data name="Mod_OriginalBase" xml:space="preserve">
+    <value>Base game for all mods</value>
+  </data>
+  <data name="Mod_OpenShop" xml:space="preserve">
+    <value>Open store page</value>
+  </data>
+  <data name="Mod_InstallInSteam" xml:space="preserve">
+    <value>Install in Steam</value>
+  </data>
+  <data name="Mod_NotBought" xml:space="preserve">
+    <value>Not bought yet? You can get Among Us in the Steam store: </value>
+  </data>
+  <data name="Mod_DownloadSteam" xml:space="preserve">
+    <value>Download Steam</value>
+  </data>
+  <data name="Mod_NeedSteam" xml:space="preserve">
+    <value>Mods need Steam and Among Us from the Steam store: </value>
+  </data>
+  <data name="Log_ModsJsonLoadFailed" xml:space="preserve">
+    <value>mods.json cannot be loaded: {0}: {1}</value>
+  </data>
+  <data name="Profile_RepairFailed" xml:space="preserve">
+    <value>The profile could not be repaired.</value>
+  </data>
+  <data name="Profile_ResetDone" xml:space="preserve">
+    <value>The profile for {0} has been reset.
+{1}The game creates a new one the next time it starts. Your previous one is set aside.</value>
+  </data>
+  <data name="Profile_Ended_Pending" xml:space="preserve">
+    <value>{0} has ended, but your profile is not back yet. The launcher keeps trying.</value>
+  </data>
+  <data name="Profile_Ended_Problem" xml:space="preserve">
+    <value>{0} has ended, but there was a problem with your profile.</value>
+  </data>
+  <data name="Profile_Ended_Back" xml:space="preserve">
+    <value>{0} has ended.
+{1}Your profile is back, the mod's profile is saved.</value>
+  </data>
+  <data name="Profile_Ended_Plain" xml:space="preserve">
+    <value>{0} has ended.
+{1}Choose a mod and start it.</value>
+  </data>
+  <data name="Profile_Recovered" xml:space="preserve">
+    <value>Your profile is back.
+{0}The changes from the last game are saved.</value>
+  </data>
+  <data name="Profile_RecoverFailed" xml:space="preserve">
+    <value>Your profile could not be brought back yet. The launcher keeps trying.</value>
+  </data>
+  <data name="Report_Incomplete" xml:space="preserve">
+    <value>Problem report incomplete: {0}</value>
+  </data>
+  <data name="Log_ReportCopied" xml:space="preserve">
+    <value>Problem report copied</value>
+  </data>
+  <data name="Log_ReportClipboardFailed" xml:space="preserve">
+    <value>Problem report: clipboard not reachable</value>
+  </data>
+  <data name="Setup_Running" xml:space="preserve">
+    <value>The launcher is being set up …</value>
+  </data>
+  <data name="Setup_Failed" xml:space="preserve">
+    <value>The launcher could not be set up.</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>The launcher is set up.</value>
+  </data>
+  <data name="Setup_FoundDesktop" xml:space="preserve">
+    <value>{0}You find it in the Start menu and on the desktop under “{1}”.</value>
+  </data>
+  <data name="Setup_FoundMenu" xml:space="preserve">
+    <value>{0}You find it in the Start menu under “{1}”.</value>
+  </data>
+  <data name="Setup_DeleteDownload" xml:space="preserve">
+    <value>You no longer need the downloaded file and can delete it.</value>
+  </data>
+  <data name="Setup_DownloadedFile" xml:space="preserve">
+    <value>Downloaded file: {0}</value>
+  </data>
+  <data name="Setup_CloseFailed" xml:space="preserve">
+    <value>The installed launcher could not be closed.
+{0}Close it yourself and start this file again.</value>
+  </data>
+  <data name="Setup_Updating" xml:space="preserve">
+    <value>The installed launcher is being updated.
+{0}It restarts in a moment …</value>
+  </data>
+  <data name="Log_PreviousLauncherClosed" xml:space="preserve">
+    <value>The previous launcher has closed, this one is now the only one</value>
+  </data>
+  <data name="Log_End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Steam_Starting" xml:space="preserve">
+    <value>Starting Steam …</value>
+  </data>
+  <data name="Steam_NotInstalled" xml:space="preserve">
+    <value>Steam not installed</value>
+  </data>
+  <data name="Steam_Running" xml:space="preserve">
+    <value>Steam is running</value>
+  </data>
+  <data name="Steam_NotStarted" xml:space="preserve">
+    <value>Steam not started</value>
+  </data>
+  <data name="Uninstall_Removing" xml:space="preserve">
+    <value>Removing {0} …</value>
+  </data>
+  <data name="Uninstall_RemovingLauncher" xml:space="preserve">
+    <value>Removing the launcher …</value>
+  </data>
+  <data name="Uninstall_LauncherDoneWithMods" xml:space="preserve">
+    <value>The launcher is uninstalled.
+{0}The mods have been removed as well.</value>
+  </data>
+  <data name="Uninstall_LauncherDoneKeepMods" xml:space="preserve">
+    <value>The launcher is uninstalled.
+{0}The mods stay installed.</value>
+  </data>
+  <data name="Uninstall_LauncherIncomplete" xml:space="preserve">
+    <value>The uninstall is not complete.</value>
+  </data>
+  <data name="Uninstall_ModFailed" xml:space="preserve">
+    <value>The uninstall did not work.</value>
+  </data>
+  <data name="Uninstall_ModNotFound" xml:space="preserve">
+    <value>{0} was not found.</value>
+  </data>
+  <data name="Uninstall_DetailsFolder" xml:space="preserve">
+    <value>Folder: {0}</value>
+  </data>
+  <data name="Uninstall_DetailsIcon" xml:space="preserve">
+    <value>Icon: {0}</value>
+  </data>
+  <data name="Uninstall_DetailsEntry" xml:space="preserve">
+    <value>The entry in installed.json is being removed</value>
+  </data>
+  <data name="Uninstall_ModRemoved" xml:space="preserve">
+    <value>{0} has been removed.
+{1}You can install the mod again at any time on the Install tab.</value>
+  </data>
+  <data name="Uninstall_ModIncomplete" xml:space="preserve">
+    <value>{0} could not be removed completely.</value>
+  </data>
+  <data name="ModUninstaller_Done" xml:space="preserve">
+    <value>done</value>
+  </data>
+  <data name="ModCopyInfo_Unknown" xml:space="preserve">
+    <value>unknown</value>
+  </data>
+  <data name="Download_Size_OfTotal" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Download_Size_Received" xml:space="preserve">
+    <value>{0} downloaded</value>
+  </data>
+  <data name="Download_NoData" xml:space="preserve">
+    <value>{0} · no data for {1} seconds</value>
+  </data>
+  <data name="Download_Join" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Download_Stalled" xml:space="preserve">
+    <value>The download has stalled. Check your internet connection and try again.</value>
+  </data>
+  <data name="Download_Stalled_Details" xml:space="preserve">
+    <value>No data for {0} s at {1}</value>
+  </data>
+  <data name="Download_Stalled_DetailsOf" xml:space="preserve">
+    <value>No data for {0} s at {1} of {2}</value>
+  </data>
+  <data name="Download_DriveRefused" xml:space="preserve">
+    <value>Google Drive is not handing out the file right now. Please try again later.</value>
+  </data>
+  <data name="Download_FeedRefused" xml:space="preserve">
+    <value>The list cannot be loaded right now. Please try again later.</value>
+  </data>
+  <data name="Download_Timeout" xml:space="preserve">
+    <value>The operation timed out.</value>
+  </data>
+  <data name="Download_NoDriveId" xml:space="preserve">
+    <value>No usable Drive ID: “{0}”.</value>
+  </data>
+  <data name="Download_Refused_Status" xml:space="preserve">
+    <value>Response {0} ({1})</value>
+  </data>
+  <data name="Download_Refused_NoticePage" xml:space="preserve">
+    <value>Notice page (text/html) instead of the file</value>
+  </data>
+  <data name="Download_ServerError" xml:space="preserve">
+    <value>The remote server returned an error: ({0}) {1}.</value>
+  </data>
+  <data name="Log_FrameRate_NoLoop" xml:space="preserve">
+    <value>IRenderLoop is missing</value>
+  </data>
+  <data name="Log_FrameRate_Locator" xml:space="preserve">
+    <value>Locator is {0}</value>
+  </data>
+  <data name="Log_FrameRate_Loop" xml:space="preserve">
+    <value>Loop is {0}</value>
+  </data>
+  <data name="Log_FrameRate_Timer" xml:space="preserve">
+    <value>Timer is {0}</value>
+  </data>
+  <data name="Log_FrameRate_AfterSet" xml:space="preserve">
+    <value>after setting {0}</value>
+  </data>
+  <data name="Log_FrameRate_Set" xml:space="preserve">
+    <value>Frame rate {0} set (Avalonia default {1})</value>
+  </data>
+  <data name="Log_FrameRate_Again" xml:space="preserve">
+    <value>Frame rate was {0} again, set {1} again</value>
+  </data>
+  <data name="Log_FrameRate_Default" xml:space="preserve">
+    <value>Frame rate: Avalonia default ({0})</value>
+  </data>
+  <data name="ModRow_Menu_OpenInSteam" xml:space="preserve">
+    <value>Open in Steam</value>
+  </data>
+  <data name="ModRow_Menu_InstallAnother" xml:space="preserve">
+    <value>Install another version …</value>
+  </data>
+  <data name="ModRow_CopySelected" xml:space="preserve">
+    <value>selected</value>
+  </data>
+  <data name="Remaining_FewSeconds" xml:space="preserve">
+    <value>a few seconds left</value>
+  </data>
+  <data name="Remaining_Seconds" xml:space="preserve">
+    <value>about {0} seconds left</value>
+  </data>
+  <data name="Remaining_OneMinute" xml:space="preserve">
+    <value>about 1 minute left</value>
+  </data>
+  <data name="Remaining_Minutes" xml:space="preserve">
+    <value>about {0} minutes left</value>
+  </data>
+  <data name="Menu_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Menu_SelectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+</root>

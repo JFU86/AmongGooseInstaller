@@ -1,0 +1,23 @@
+<Project>
+  <!-- Shared settings of the projects under src\ (also of the tests via tests\Directory.Build.props) -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Package vulnerability notices stay warnings, so that a new notice does not break every build at once -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+    <Version>2.0.0</Version>
+    <Product>Among Goose Mod Launcher</Product>
+    <Company>Ayur</Company>
+    <Authors>Ayur</Authors>
+    <Copyright>© 2026 Ayur</Copyright>
+    <!-- Test redirection of the folders: always in Debug, in Release only with -p:LauncherTestRoot=true -->
+  </PropertyGroup>
+  <!-- Release without a .pdb next to the EXE -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+</Project>

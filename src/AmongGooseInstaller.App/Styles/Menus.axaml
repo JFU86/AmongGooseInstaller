@@ -1,0 +1,225 @@
+<!--
+  Menus and select lists: context menu of the mod row, version picker (ComboBox) with
+  entries and templates, tags ("INSTALLED").
+  IsHighlighted → :pointerover or :selected (Avalonia marks menu entries and list entries via the selection).
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AmongGooseInstaller.App.ViewModels"
+        xmlns:t="clr-namespace:AmongGooseInstaller.Core.Text;assembly=AmongGooseInstaller.Core">
+
+  <!-- ── Tags (styles TagBorder, TagText) ───────────────────────────── -->
+  <Style Selector="Border.TagBorder">
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="7,2" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.TagText">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <!-- Entry of the version list: tick and tag only for the installed version.
+       The tick was Visibility.Hidden: Opacity 0, space stays -->
+  <Style Selector="Grid.VersionItem Path.VersionCheck">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="Grid.VersionItem.installed Path.VersionCheck">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
+  <Styles.Resources>
+
+    <!-- ── Version picker ───────────────────────────────────────────────────── -->
+
+    <!-- Display of the selected version in the closed box -->
+    <DataTemplate x:Key="SelectedVersionTemplate" x:DataType="vm:VersionItemViewModel">
+      <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+    </DataTemplate>
+
+    <!-- Entry in the opened list -->
+    <DataTemplate x:Key="VersionItemTemplate" x:DataType="vm:VersionItemViewModel">
+      <Grid Classes="VersionItem" Classes.installed="{Binding IsInstalled}" ColumnDefinitions="16,*,Auto,Auto">
+        <Path Classes="VersionCheck" Data="{StaticResource IconCheck}" StrokeLineCap="Round" StrokeJoin="Round"
+              Stroke="{StaticResource GreenBrush}" StrokeThickness="2.2" Width="16" Height="16" />
+        <TextBlock Grid.Column="1" Margin="10,0,0,0" Text="{Binding Name}" FontWeight="SemiBold"
+                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+        <Border Grid.Column="2" Margin="10,0,0,0" Classes="TagBorder" Background="#1F3DDC84"
+                IsVisible="{Binding IsInstalled}">
+          <TextBlock Text="{x:Static t:Strings.Mod_InstalledTag}" Classes="TagText" Foreground="{StaticResource GreenBrush}" />
+        </Border>
+        <TextBlock Grid.Column="3" Margin="10,0,0,0" Text="{Binding Info}" FontSize="12" FontWeight="Normal"
+                   Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+      </Grid>
+    </DataTemplate>
+
+    <ControlTheme x:Key="VersionItemContainer" TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="FontSize" Value="13.5" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="Bd" CornerRadius="7" Padding="10,9" Background="Transparent">
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:selected /template/ Border#Bd">
+        <Setter Property="Background" Value="#1A3FE0D0" />
+      </Style>
+      <!-- Highlighted (mouse or arrow keys) -->
+      <Style Selector="^:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="#0FFFFFFF" />
+      </Style>
+      <Style Selector="^:focus /template/ Border#Bd">
+        <Setter Property="Background" Value="#0FFFFFFF" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="VersionCombo" TargetType="ComboBox">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="Height" Value="44" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+      <!-- The focus shows on the cyan border instead of a focus adorner -->
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <Setter Property="MaxDropDownHeight" Value="280" />
+      <Setter Property="ItemTemplate" Value="{StaticResource VersionItemTemplate}" />
+      <Setter Property="SelectionBoxItemTemplate" Value="{StaticResource SelectedVersionTemplate}" />
+      <Setter Property="ItemContainerTheme" Value="{StaticResource VersionItemContainer}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <!-- The Avalonia ComboBox opens itself on click -->
+          <Panel Background="Transparent">
+            <Border x:Name="Bd" CornerRadius="10" BorderThickness="1"
+                    Background="{StaticResource InputBrush}" BorderBrush="{StaticResource FieldBorderBrush}" />
+            <ContentPresenter x:Name="PART_ContentPresenter" IsHitTestVisible="False" Margin="14,0,40,0"
+                              VerticalAlignment="Center"
+                              Content="{TemplateBinding SelectionBoxItem}"
+                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" />
+            <Path x:Name="Chevron" Data="{StaticResource IconChevron}" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round"
+                  Stroke="{StaticResource MutedBrush}" Width="16" Height="16" IsHitTestVisible="False"
+                  HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,13,0"
+                  RenderTransformOrigin="50%,50%" />
+            <!-- Placement Bottom would center the popup in Avalonia; hence BottomEdgeAlignedLeft -->
+            <Popup x:Name="PART_Popup" Placement="BottomEdgeAlignedLeft" VerticalOffset="6"
+                   WindowManagerAddShadowHint="False" IsLightDismissEnabled="True" InheritsTransform="True"
+                   IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}">
+              <!-- Margin for the shadow (blur area 4,10,-4,-10, radius 20, 50 % black) -->
+              <Border x:Name="DropDown" Margin="0,0,16,20" CornerRadius="10" Padding="6" Background="#1B1E48"
+                      BorderBrush="#593FE0D0" BorderThickness="1" BoxShadow="4 10 20 0 #80000000"
+                      Width="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}">
+                <ScrollViewer Theme="{StaticResource OverlayScroll}" MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                              VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                  <ItemsPresenter x:Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                </ScrollViewer>
+              </Border>
+            </Popup>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource CyanBorderBrush}" />
+      </Style>
+      <!-- Any focus, also after a click -->
+      <Style Selector="^:focus /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource CyanBrush}" />
+      </Style>
+      <Style Selector="^:dropdownopen /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource CyanBorderBrush}" />
+      </Style>
+      <!-- Fade of 150 ms linear. Avalonia popups have no
+           animation; the list therefore fades in itself on opening -->
+      <Style Selector="^:dropdownopen /template/ Border#DropDown">
+        <Style.Animations>
+          <Animation Duration="0:0:0.15">
+            <KeyFrame Cue="0%">
+              <Setter Property="Opacity" Value="0" />
+            </KeyFrame>
+            <KeyFrame Cue="100%">
+              <Setter Property="Opacity" Value="1" />
+            </KeyFrame>
+          </Animation>
+        </Style.Animations>
+      </Style>
+      <Style Selector="^:dropdownopen /template/ Path#Chevron">
+        <Setter Property="RenderTransform">
+          <RotateTransform Angle="180" />
+        </Setter>
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="0.55" />
+        <Setter Property="Cursor" Value="Arrow" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource LineStrongBrush}" />
+      </Style>
+    </ControlTheme>
+
+    <!-- ── Menu ─────────────────────────────────────────────────────────────── -->
+        <ControlTheme x:Key="DarkMenu" TargetType="ContextMenu">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="FontFamily" Value="{DynamicResource UiFont}" />
+      <Setter Property="FontSize" Value="13.5" />
+      <Setter Property="WindowManagerAddShadowHint" Value="False" />
+      <Setter Property="UseLayoutRounding" Value="True" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border MinWidth="220" Padding="6" CornerRadius="10" BorderThickness="1"
+                  Background="#1B1E48" BorderBrush="#593FE0D0">
+            <ItemsPresenter x:Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"
+                            KeyboardNavigation.TabNavigation="Continue" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="DarkMenuItem" TargetType="MenuItem">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="Bd" Padding="8.5,7.5" CornerRadius="7" BorderThickness="1.5"
+                  Background="Transparent" BorderBrush="Transparent">
+            <StackPanel x:Name="Row" Orientation="Horizontal">
+              <Viewbox Width="17" Height="17" Margin="0,0,10,0">
+                <Panel Width="24" Height="24">
+                  <ContentPresenter Content="{TemplateBinding Icon}" />
+                </Panel>
+              </Viewbox>
+              <!-- ContentPresenter without RecognizesAccessKey: "_" in version names stays visible -->
+              <ContentPresenter x:Name="PART_HeaderPresenter" VerticalAlignment="Center" RecognizesAccessKey="False"
+                                Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" />
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <!-- Highlighted. The lighter area alone stands out only with 1.4 : 1, the border with 6.7 : 1 -->
+      <Style Selector="^:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="#1FFFFFFF" />
+        <Setter Property="BorderBrush" Value="{StaticResource CyanBrush}" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#Bd">
+        <Setter Property="Background" Value="#1FFFFFFF" />
+        <Setter Property="BorderBrush" Value="{StaticResource CyanBrush}" />
+      </Style>
+      <Style Selector="^:disabled /template/ StackPanel#Row">
+        <Setter Property="Opacity" Value="0.4" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="DarkMenuSeparator" TargetType="Separator">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Height="1" Margin="4,5" Background="{StaticResource LineStrongBrush}" />
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+  </Styles.Resources>
+</Styles>

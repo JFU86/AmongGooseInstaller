@@ -1,0 +1,15 @@
+<!--
+  Text with grid-fitted line heights (like WPF TextFormattingMode Display).
+  Lines are then as tall as the grid-fitted font with Segoe UI (12 px → 15 px instead of 16), see WpfLineHeight.cs.
+  Applies to every TextBlock (also in templates); a locally set LineHeight wins. Text boxes (TextPresenter)
+  stay untouched: the only one, DetailsBox, uses the monospace font, whose line height is already equal.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:st="using:AmongGooseInstaller.App.Styles">
+
+  <Style Selector="TextBlock">
+    <Setter Property="st:WpfLineHeight.IsEnabled" Value="True" />
+  </Style>
+
+</Styles>

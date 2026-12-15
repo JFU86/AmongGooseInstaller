@@ -1,0 +1,506 @@
+<!--
+  Buttons, plus the base styles for icons (IconPath) and the focus ring.
+  Every button template is a ControlTheme with a key, applied via Theme="{StaticResource …}".
+  Triggers are pseudo-classes: IsMouseOver → :pointerover, IsPressed → :pressed, IsEnabled=False → :disabled.
+  Later styles win over earlier ones; the order matters.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- ── Icon path (style IconPath, stroke in the font color of the surrounding control) ──
+       Note the precedence: in Avalonia a selector with a class or pseudo-class has the priority StyleTrigger, one
+       with only a type and name has the lower priority Style (BindingPriority). This base style therefore beats every
+       style without a class, even one closer to the element. Whoever sets Stroke of an IconPath by style adds .IconPath to the
+       selector (e.g. Path#StatusIcon.IconPath); IconPathRankTests guards this. -->
+  <Style Selector="Path.IconPath">
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="StrokeJoin" Value="Round" />
+    <Setter Property="Stroke" Value="{Binding $self.(TextElement.Foreground)}" />
+  </Style>
+
+  <!--
+    ── Focus ring ─────────────────────────
+    Every template with a focus ring carries as its last element a Border with the class FocusRing; it appears only on
+    focus via the keyboard (:focus-visible).
+  -->
+  <Style Selector="Border.FocusRing">
+    <Setter Property="Margin" Value="-3" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="BorderBrush" Value="{StaticResource CyanBrush}" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector=":focus-visible /template/ Border.FocusRing">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+
+  <Styles.Resources>
+
+    <!-- ── Main button (Installieren) ───────────────────────────────────────── -->
+    <ControlTheme x:Key="PrimaryButton" TargetType="Button">
+      <Setter Property="Foreground" Value="#06201E" />
+      <Setter Property="FontSize" Value="14.5" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Height" Value="46" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <!-- Filled area 8,8,8,-4 with BlurEffect 18. A BoxShadow only draws outside
+                 the shape: under the pressed button (88 %) an inner border would then appear. Effects cost
+                 computing time per frame in software rendering -->
+            <Border x:Name="Glow" CornerRadius="10" Margin="8,8,8,-4" Opacity="0.30" Background="#3FE0D0"
+                    IsHitTestVisible="False">
+              <Border.Effect>
+                <BlurEffect Radius="18" />
+              </Border.Effect>
+            </Border>
+            <Border x:Name="Bd" CornerRadius="10" BorderThickness="1" BorderBrush="Transparent">
+              <Border.Background>
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                  <GradientStop Color="#5BF0E1" Offset="0" />
+                  <GradientStop Color="#3FE0D0" Offset="0.45" />
+                  <GradientStop Color="#12A89C" Offset="1" />
+                </LinearGradientBrush>
+              </Border.Background>
+            </Border>
+            <Border x:Name="Shine" CornerRadius="10" BorderThickness="0,1,0,0" BorderBrush="#59FFFFFF" />
+            <Border x:Name="Overlay" CornerRadius="10" Background="White" Opacity="0" />
+            <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Overlay">
+        <Setter Property="Opacity" Value="0.08" />
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#Glow">
+        <Setter Property="Opacity" Value="0.45" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#Overlay">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#Bd">
+        <Setter Property="Opacity" Value="0.88" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="{StaticResource FaintBrush}" />
+        <Setter Property="Cursor" Value="Arrow" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#Bd">
+        <Setter Property="Background" Value="#1D2049" />
+        <Setter Property="BorderBrush" Value="{StaticResource LineStrongBrush}" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#Glow">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#Shine">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+    </ControlTheme>
+
+    <!-- ── Small main button (Starten) ──────────────────────────────────────── -->
+    <ControlTheme x:Key="PrimarySmallButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+      <Setter Property="Height" Value="40" />
+      <Setter Property="FontSize" Value="13.5" />
+    </ControlTheme>
+
+    <!-- ── Warning button (repair profile) ──────────────────────────────────── -->
+    <ControlTheme x:Key="DangerButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+      <Setter Property="FontSize" Value="14.5" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Height" Value="46" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Bd" CornerRadius="10" BorderThickness="1" Background="#0FFF4757" BorderBrush="#73FF4757">
+              <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </Border>
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="#24FF4757" />
+        <Setter Property="BorderBrush" Value="{StaticResource RedBrush}" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#Bd">
+        <Setter Property="Background" Value="#33FF4757" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Cursor" Value="Arrow" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#Bd">
+        <Setter Property="Opacity" Value="0.45" />
+      </Style>
+    </ControlTheme>
+
+    <!-- ── Square icon button (refresh) ─────────────────────────────────────── -->
+    <ControlTheme x:Key="IconButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+      <Setter Property="Width" Value="44" />
+      <Setter Property="Height" Value="44" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Bd" CornerRadius="10" BorderThickness="1"
+                    Background="{StaticResource InputBrush}" BorderBrush="{StaticResource LineStrongBrush}">
+              <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </Border>
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource CyanBrush}" />
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource CyanBorderBrush}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Cursor" Value="Arrow" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#Bd">
+        <Setter Property="Opacity" Value="0.7" />
+      </Style>
+    </ControlTheme>
+
+    <!-- ── Title bar buttons ────────────────────────────────────────────────── -->
+    <!-- ElementRole User, so that the click does not drag the window -->
+    <ControlTheme x:Key="CaptionButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+      <Setter Property="Width" Value="46" />
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="WindowDecorationProperties.ElementRole" Value="User" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Bd" Background="Transparent">
+              <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </Border>
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="#14FFFFFF" />
+      </Style>
+    </ControlTheme>
+
+    <!-- Gear in the title bar: reachable by keyboard, visibly paler when disabled -->
+    <ControlTheme x:Key="SettingsCaptionButton" TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+      <Setter Property="Focusable" Value="True" />
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="0.45" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="CloseCaptionButton" TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+      <Style Selector="^:pointerover">
+        <Setter Property="Foreground" Value="White" />
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="#E81123" />
+      </Style>
+    </ControlTheme>
+
+    <!-- ── Button ⋯ (menu of the mod row) ───────────────────────────────────── -->
+    <ControlTheme x:Key="MoreButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+      <Setter Property="Width" Value="40" />
+      <Setter Property="Height" Value="40" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Bd" CornerRadius="10" BorderThickness="1"
+                    Background="#0AFFFFFF" BorderBrush="{StaticResource LineStrongBrush}">
+              <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </Border>
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource CyanBrush}" />
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource CyanBorderBrush}" />
+        <Setter Property="Background" Value="#143FE0D0" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Cursor" Value="Arrow" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#Bd">
+        <Setter Property="Opacity" Value="0.4" />
+      </Style>
+    </ControlTheme>
+
+    <!-- ── Red solid button (delete permanently) ────────────────────────────── -->
+    <ControlTheme x:Key="SolidDangerButton" TargetType="Button">
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Height" Value="42" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <!-- Shadow #FF4757, blur 18, depth 4 (direction 315°), opacity 0.3. The BoxShadow is closer to the
+                 intended look (ring around the button: mean deviation 3.4) than DropShadowDirectionEffect (6.5);
+                 the area covers, no inner border as with the PrimaryButton appears -->
+            <Border x:Name="Bd" CornerRadius="10" BoxShadow="2.83 2.83 18 0 #4DFF4757">
+              <Border.Background>
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                  <GradientStop Color="#D63445" Offset="0" />
+                  <GradientStop Color="#B8283A" Offset="1" />
+                </LinearGradientBrush>
+              </Border.Background>
+            </Border>
+            <Border x:Name="Overlay" CornerRadius="10" Background="White" Opacity="0" />
+            <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Margin="18,0"
+                              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Overlay">
+        <Setter Property="Opacity" Value="0.1" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#Bd">
+        <Setter Property="Opacity" Value="0.88" />
+      </Style>
+    </ControlTheme>
+
+    <!-- ── Outlined buttons (Installieren / Aktualisieren / Abbrechen) ──────── -->
+    <ControlTheme x:Key="OutlineButton" TargetType="Button">
+      <Setter Property="Height" Value="40" />
+      <Setter Property="FontSize" Value="13.5" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Panel x:Name="Root">
+              <Border x:Name="Bd" CornerRadius="10" BorderThickness="1"
+                      Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" />
+              <Border x:Name="Overlay" CornerRadius="10" Background="{TemplateBinding Foreground}" Opacity="0" />
+              <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Margin="16,0"
+                                Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </Panel>
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Overlay">
+        <Setter Property="Opacity" Value="0.12" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#Overlay">
+        <Setter Property="Opacity" Value="0.22" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Cursor" Value="Arrow" />
+      </Style>
+      <Style Selector="^:disabled /template/ Panel#Root">
+        <Setter Property="Opacity" Value="0.45" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="GhostButton" TargetType="Button" BasedOn="{StaticResource OutlineButton}">
+      <Setter Property="Foreground" Value="{StaticResource CyanBrush}" />
+      <Setter Property="Background" Value="#0F3FE0D0" />
+      <Setter Property="BorderBrush" Value="#993FE0D0" />
+    </ControlTheme>
+
+    <ControlTheme x:Key="AmberButton" TargetType="Button" BasedOn="{StaticResource OutlineButton}">
+      <Setter Property="Foreground" Value="{StaticResource AmberBrush}" />
+      <Setter Property="Background" Value="#12F5B942" />
+      <Setter Property="BorderBrush" Value="#A6F5B942" />
+    </ControlTheme>
+
+    <!-- Based on GhostButton with its own template; the triggers of the base (pressed, disabled) do not apply there.
+         Hence an own ControlTheme here with the values of GhostButton and only the hover -->
+    <ControlTheme x:Key="CancelButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource CyanBrush}" />
+      <Setter Property="Background" Value="#0F3FE0D0" />
+      <Setter Property="BorderBrush" Value="#993FE0D0" />
+      <Setter Property="Height" Value="26" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Bd" CornerRadius="7" BorderThickness="1"
+                    Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" />
+            <Border x:Name="Overlay" CornerRadius="7" Background="{TemplateBinding Foreground}" Opacity="0" />
+            <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Margin="10,0"
+                              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Overlay">
+        <Setter Property="Opacity" Value="0.12" />
+      </Style>
+    </ControlTheme>
+
+    <!-- ── Version picker in the mod row (opens a menu) ─────────────────────── -->
+    <ControlTheme x:Key="SelectButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="Height" Value="40" />
+      <Setter Property="FontSize" Value="13.5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Bd" CornerRadius="10" BorderThickness="1" Padding="12,0,10,0"
+                    Background="{StaticResource InputBrush}" BorderBrush="{StaticResource FieldBorderBrush}">
+              <!-- Clip on the StackPanel: the presenter gets unlimited width in it -->
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center" ClipToBounds="True">
+                <ContentPresenter x:Name="PART_ContentPresenter" VerticalAlignment="Center"
+                                  Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                <!-- In templates, values instead of the class IconPath: values from the template count less than styles in Avalonia.
+                     Intended: 14 × 14, Margin 8,1,0,0, Stretch Uniform, with the stroke thickness subtracted and the
+                     stretched shape (8 × 4 → 12 × 6) aligned by VerticalAlignment; Avalonia stretches without the stroke
+                     and draws at the top left. Hence the size of the stretched shape, margin larger by half the stroke thickness -->
+                <Path x:Name="Chevron" Data="{StaticResource IconChevron}" StrokeThickness="2" StrokeLineCap="Round"
+                      StrokeJoin="Round" Stroke="{StaticResource MutedBrush}" Width="12" Height="6" Stretch="Uniform"
+                      Margin="9,2,1,1" VerticalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource CyanBrush}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Cursor" Value="Arrow" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#Bd">
+        <Setter Property="Opacity" Value="0.45" />
+      </Style>
+    </ControlTheme>
+
+    <!-- ── Text link as a button (Details anzeigen, restore recommendation) ─── -->
+    <ControlTheme x:Key="LinkButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource CyanBrush}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Background="Transparent" Padding="0,2" ClipToBounds="True">
+              <TextBlock x:Name="Label" Text="{TemplateBinding Content}" TextDecorations="Underline" />
+            </Border>
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ TextBlock#Label">
+        <Setter Property="Foreground" Value="#8CF0E6" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="0.5" />
+      </Style>
+    </ControlTheme>
+
+    <!-- ── Expander "Erweiterte Optionen" ───────────────────────────────────── -->
+    <ControlTheme x:Key="AdvancedToggle" TargetType="ToggleButton">
+      <Setter Property="Foreground" Value="{StaticResource CyanBrush}" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <StackPanel Orientation="Horizontal" Background="Transparent">
+              <Path x:Name="Chevron" Data="{StaticResource IconChevron}" Stroke="{TemplateBinding Foreground}"
+                    StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round"
+                    Width="16" Height="16" Stretch="None" VerticalAlignment="Center" Margin="0,0,6,0"
+                    RenderTransformOrigin="50%,50%" />
+              <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" VerticalAlignment="Center"
+                                Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </StackPanel>
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:checked /template/ Path#Chevron">
+        <Setter Property="RenderTransform">
+          <RotateTransform Angle="180" />
+        </Setter>
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="0.5" />
+      </Style>
+    </ControlTheme>
+
+  </Styles.Resources>
+</Styles>

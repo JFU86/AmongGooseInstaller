@@ -1,0 +1,44 @@
+<!--
+  Row "Speicherort für neue Mods" in Willkommen and Einstellungen including the message below
+  (same structure in both places).
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:st="using:AmongGooseInstaller.App.Styles"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:AmongGooseInstaller.Core.Text;assembly=AmongGooseInstaller.Core"
+             xmlns:vm="using:AmongGooseInstaller.App.ViewModels"
+             xmlns:v="using:AmongGooseInstaller.App.Views"
+             x:Class="AmongGooseInstaller.App.Views.Overlays.LocationRow"
+             x:DataType="vm:LocationViewModel">
+  <StackPanel>
+    <Grid Margin="12,11" ColumnDefinitions="Auto,*,Auto">
+      <Viewbox Width="16" Height="16" Margin="0,2,10,0" VerticalAlignment="Top">
+        <Canvas Width="24" Height="24">
+          <!-- Red as long as the chosen location is not allowed -->
+          <Path x:Name="LocationIcon" Data="{StaticResource IconFolder}" Classes="IconPath" StrokeThickness="1.8"
+                Stroke="{Binding IsBlocked, Converter={x:Static v:Conv.Resource}, ConverterParameter='True=MenuRedBrush;*=CyanBrush'}" />
+        </Canvas>
+      </Viewbox>
+      <StackPanel Grid.Column="1">
+        <TextBlock Text="{x:Static t:Strings.Location_Title}" FontSize="13" />
+        <TextBlock x:Name="LocationPath" Text="{Binding Path}" FontFamily="{StaticResource MonoFont}" FontSize="12"
+                   TextWrapping="Wrap" Margin="0,3,0,0" />
+        <TextBlock x:Name="LocationSub" st:WpfLineHeight.IsEnabled="False" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0" Foreground="{StaticResource MutedBrush}">
+          <Run Text="{Binding Sub}" /><Run Text="{Binding ShowDefaultLink, Converter={x:Static v:Conv.Text}, ConverterParameter='True= · ;*='}" /><InlineUIContainer BaselineAlignment="TextBottom"><HyperlinkButton
+               x:Name="DefaultLink" Theme="{StaticResource InlineLink}" Content="{x:Static t:Strings.Common_BackToSteamFolder}"
+               AutomationProperties.Name="{x:Static t:Strings.Common_BackToSteamFolder}" IsVisible="{Binding ShowDefaultLink}"
+               Command="{Binding BackToDefaultCommand}" /></InlineUIContainer>
+        </TextBlock>
+      </StackPanel>
+      <Button x:Name="ChangeButton" Grid.Column="2" Theme="{StaticResource GhostButton}" Height="30" FontSize="12" Margin="10,0,0,0"
+              VerticalAlignment="Center" Content="{x:Static t:Strings.Common_Change}" AutomationProperties.Name="{x:Static t:Strings.Common_ChangeLocation}"
+              Command="{Binding ChangeCommand}" />
+    </Grid>
+    <Grid x:Name="LocationMessage" Margin="12,0,12,10" ColumnDefinitions="Auto,*" IsVisible="{Binding HasMessage}">
+      <Path Data="{StaticResource IconStatusError}" Classes="IconPath" StrokeThickness="1.6"
+            Stroke="{StaticResource MenuRedBrush}" Width="16" Height="16" Margin="0,1,8,0" VerticalAlignment="Top" />
+      <TextBlock x:Name="LocationMessageText" Grid.Column="1" Text="{Binding Message}" AutomationProperties.LiveSetting="Polite" FontSize="12.5" TextWrapping="Wrap"
+                 Foreground="{StaticResource MenuRedBrush}" />
+    </Grid>
+  </StackPanel>
+</UserControl>

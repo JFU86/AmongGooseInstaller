@@ -1,0 +1,152 @@
+<!--
+  Dialog building blocks: cards, section titles, checkbox in the dialog, technical details.
+  Styles without a template are classes (Border.Card, TextBlock.CardTitle …), styles with a template are ControlThemes.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- ── Cards ────────────────────────────────────────────────────────────── -->
+  <!--
+    Black area with Opacity 0.28, Margin 4,10,4,-6, BlurEffect 22, behind the card.
+    Effects cost computing time per frame in software rendering.
+  -->
+  <Style Selector="Border.CardShadow">
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Background" Value="Black" />
+    <Setter Property="Opacity" Value="0.28" />
+    <Setter Property="Margin" Value="4,10,4,-6" />
+    <Setter Property="Effect">
+      <BlurEffect Radius="22" />
+    </Setter>
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="Border.Card">
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Background" Value="{StaticResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="18" />
+  </Style>
+  <Style Selector="TextBlock.CardTitle">
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.CardText">
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Margin" Value="0,2,0,0" />
+  </Style>
+
+  <!-- Section title in the settings dialog -->
+  <Style Selector="TextBlock.SettingsSection">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+    <Setter Property="Margin" Value="0,16,0,6" />
+  </Style>
+
+  <Styles.Resources>
+
+    <!-- ── Checkbox in the dialog (e.g. "Mods auch entfernen") ───────────────── -->
+    <ControlTheme x:Key="DialogCheck" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <!-- Avalonia 12 would otherwise clip buttons; the focus ring and glow lie outside, so clipping is off.
+           Content that is too large is clipped by the inner PART_ContentPresenter (layout clip) -->
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Bd" Padding="12,10" CornerRadius="10" BorderThickness="1"
+                    Background="Transparent" BorderBrush="{StaticResource LineStrongBrush}">
+              <Grid ColumnDefinitions="Auto,*">
+                <Border x:Name="Box" Width="18" Height="18" CornerRadius="5" BorderThickness="1.5" Margin="0,1,10,0"
+                        VerticalAlignment="Top" Background="Transparent" BorderBrush="{StaticResource MutedBrush}">
+                  <!-- Intended: 14 × 14, Stretch Uniform, with the stroke thickness subtracted and the
+                       stretched shape (9 × 6.5 → 11.8 × 8.52) centered; Avalonia stretches without the stroke and draws at the top left.
+                       Hence the size of the stretched shape, margin by half the stroke thickness (1.1) -->
+                  <Path x:Name="Tick" Data="{StaticResource IconCheck}" StrokeLineCap="Round" StrokeJoin="Round"
+                        Stroke="White" StrokeThickness="2.2" Width="11.8" Height="8.52" Margin="1.1" Stretch="Uniform"
+                        Opacity="0" IsHitTestVisible="False" />
+                </Border>
+                <ContentPresenter x:Name="PART_ContentPresenter" ClipToBounds="True" Grid.Column="1" VerticalAlignment="Center"
+                                  Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+              </Grid>
+            </Border>
+            <Border x:Name="FocusRing" Classes="FocusRing" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Box">
+        <Setter Property="BorderBrush" Value="{StaticResource CyanBrush}" />
+      </Style>
+      <!-- Red background: the tick deletes -->
+      <Style Selector="^:checked /template/ Border#Bd">
+        <Setter Property="Background" Value="#0FFF4757" />
+        <Setter Property="BorderBrush" Value="#73FF4757" />
+      </Style>
+      <Style Selector="^:checked /template/ Border#Box">
+        <Setter Property="Background" Value="{StaticResource RedBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource RedBrush}" />
+      </Style>
+      <Style Selector="^:checked /template/ Path#Tick">
+        <Setter Property="Opacity" Value="1" />
+      </Style>
+    </ControlTheme>
+
+    <!--
+      ── Technical details (selectable, to pass on) ─────────────────────
+      Built on the Fluent text box (selecting, copying, caret stay its business); focus shows on the cyan border
+      (IsKeyboardFocused → :focus).
+      Selection: 40 % cyan over the text, text stays dimmed.
+    -->
+    <ControlTheme x:Key="DetailsBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+      <Setter Property="IsReadOnly" Value="True" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+      <Setter Property="Background" Value="{StaticResource BgBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource LineStrongBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="MaxHeight" Value="140" />
+      <Setter Property="SelectionBrush" Value="#663FE0D0" />
+      <Setter Property="SelectionForegroundBrush" Value="{StaticResource MutedBrush}" />
+      <Setter Property="CaretBrush" Value="{StaticResource MutedBrush}" />
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <Style Selector="^:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{StaticResource BgBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource LineStrongBrush}" />
+      </Style>
+      <Style Selector="^:focus">
+        <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+      </Style>
+      <Style Selector="^:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{StaticResource BgBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource CyanBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{StaticResource BgBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource LineStrongBrush}" />
+      </Style>
+      <Style Selector="^ /template/ ScrollViewer#PART_ScrollViewer">
+        <Setter Property="Theme" Value="{StaticResource OverlayScroll}" />
+      </Style>
+    </ControlTheme>
+
+  </Styles.Resources>
+</Styles>

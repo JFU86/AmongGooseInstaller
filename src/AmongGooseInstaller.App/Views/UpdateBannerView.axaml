@@ -1,0 +1,46 @@
+<!-- Notice "Neue Launcher-Version verfügbar" above both tabs -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:AmongGooseInstaller.Core.Text;assembly=AmongGooseInstaller.Core"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:design="using:AmongGooseInstaller.App.Design"
+             mc:Ignorable="d"
+             d:DataContext="{x:Static design:DesignData.Main}" d:DesignWidth="644"
+             xmlns:vm="using:AmongGooseInstaller.App.ViewModels"
+             x:Class="AmongGooseInstaller.App.Views.UpdateBannerView"
+             x:DataType="vm:MainViewModel">
+  <Border x:Name="Banner" IsVisible="{Binding UpdateBanner.IsVisible}" Margin="0,0,0,14" Padding="14,12" CornerRadius="14"
+          BorderThickness="1" BorderBrush="#593FE0D0">
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Color="#1A3FE0D0" Offset="0" />
+        <GradientStop Color="#0A3FE0D0" Offset="1" />
+      </LinearGradientBrush>
+    </Border.Background>
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+      <Border Width="36" Height="36" CornerRadius="10" Background="#243FE0D0" BorderBrush="#4D3FE0D0" BorderThickness="1"
+              VerticalAlignment="Center">
+        <Viewbox Width="18" Height="18">
+          <Canvas Width="24" Height="24">
+            <Path Data="{StaticResource IconDownload}" Classes="IconPath" Stroke="{StaticResource CyanBrush}" StrokeThickness="2" />
+          </Canvas>
+        </Viewbox>
+      </Border>
+      <StackPanel Grid.Column="1" Margin="14,0,10,0" VerticalAlignment="Center">
+        <TextBlock x:Name="UpdateTitle" Text="{Binding UpdateBanner.Title}" AutomationProperties.LiveSetting="Polite" FontSize="13.5" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock x:Name="UpdateSub" Text="{Binding UpdateBanner.Sub}" Margin="0,2,0,0" FontSize="12"
+                   Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+      <Button x:Name="UpdateLaterButton" Grid.Column="2" Theme="{StaticResource OutlineButton}" Height="36" Content="{x:Static t:Strings.Update_Later}"
+              Foreground="{StaticResource MutedBrush}" Background="Transparent" BorderBrush="{StaticResource LineStrongBrush}"
+              VerticalAlignment="Center" AutomationProperties.Name="{x:Static t:Strings.Update_LaterName}"
+              IsEnabled="{Binding Busy.CanAct}" Command="{Binding UpdateBanner.LaterCommand}" />
+      <Button x:Name="UpdateNowButton" Grid.Column="3" Theme="{StaticResource PrimarySmallButton}" Height="36" Margin="8,0,0,0"
+              VerticalAlignment="Center" AutomationProperties.Name="{x:Static t:Strings.Update_NowName}"
+              IsEnabled="{Binding Busy.CanAct}" Command="{Binding UpdateBanner.NowCommand}">
+        <TextBlock Text="{x:Static t:Strings.Update_Now}" Margin="14,0" VerticalAlignment="Center" />
+      </Button>
+    </Grid>
+  </Border>
+</UserControl>

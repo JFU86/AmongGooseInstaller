@@ -1,0 +1,139 @@
+<!--
+  Status bar and its animations.
+  Animations in the style with IterationCount="Infinite" run as long as the pseudo-class or class is set.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Steam chip "Steam startet …": dot pulses (1 → 0.25 in 0.9 s, auto-reverse) -->
+  <Style Selector=":is(Visual).pulse">
+    <Style.Animations>
+      <Animation Duration="0:0:0.9" IterationCount="Infinite" PlaybackDirection="Alternate">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="0.25" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- Status icon spins while working (0 → 360° in 1 s) -->
+  <!-- Spinning only on a bare Decorator (a type selector without :is matches exactly this type only). The animator for
+       RotateTransform.Angle immediately gives every element the style could merely match a TransformGroup
+       as a local value; with :is(Visual) that covered every RenderTransform setter of other styles (chevron).
+       The spinning icon is put in a Decorator with the class spin or spin-ccw. -->
+  <Style Selector="Decorator.spin">
+    <Style.Animations>
+      <Animation Duration="0:0:1" IterationCount="Infinite">
+        <KeyFrame Cue="0%">
+          <Setter Property="RotateTransform.Angle" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="RotateTransform.Angle" Value="360" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- Refresh icon spins counterclockwise (0 → −360° in 1 s) -->
+  <Style Selector="Decorator.spin-ccw">
+    <Style.Animations>
+      <Animation Duration="0:0:1" IterationCount="Infinite">
+        <KeyFrame Cue="0%">
+          <Setter Property="RotateTransform.Angle" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="RotateTransform.Angle" Value="-360" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <Styles.Resources>
+
+    <!--
+      Progress bar of the status bar. Class running (work with known progress)
+      lets the shimmer run; :indeterminate shows the wandering bar.
+    -->
+    <ControlTheme x:Key="StatusProgress" TargetType="ProgressBar">
+      <Setter Property="Height" Value="6" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Minimum" Value="0" />
+      <Setter Property="Maximum" Value="100" />
+      <Setter Property="Foreground" Value="{StaticResource CyanBarBrush}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border CornerRadius="3" Background="#1C1F4A" ClipToBounds="True">
+            <Panel x:Name="PART_Track">
+              <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="3"
+                      Background="{TemplateBinding Foreground}" ClipToBounds="True">
+                <Rectangle x:Name="Shimmer" IsVisible="False">
+                  <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="-100%,0%" EndPoint="0%,0%">
+                      <GradientStop Color="#00FFFFFF" Offset="0" />
+                      <GradientStop Color="#73FFFFFF" Offset="0.5" />
+                      <GradientStop Color="#00FFFFFF" Offset="1" />
+                    </LinearGradientBrush>
+                  </Rectangle.Fill>
+                </Rectangle>
+              </Border>
+              <Border x:Name="Indeterminate" Width="150" HorizontalAlignment="Left" CornerRadius="3"
+                      Background="{TemplateBinding Foreground}" IsVisible="False">
+                <Border.RenderTransform>
+                  <TranslateTransform X="-150" />
+                </Border.RenderTransform>
+              </Border>
+            </Panel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+
+      <Style Selector="^:indeterminate /template/ Border#PART_Indicator">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^:indeterminate /template/ Border#Indeterminate">
+        <Setter Property="IsVisible" Value="True" />
+        <Style.Animations>
+          <Animation Duration="0:0:1.2" IterationCount="Infinite" Easing="SineEaseInOut">
+            <KeyFrame Cue="0%">
+              <Setter Property="TranslateTransform.X" Value="-150" />
+            </KeyFrame>
+            <KeyFrame Cue="100%">
+              <Setter Property="TranslateTransform.X" Value="700" />
+            </KeyFrame>
+          </Animation>
+        </Style.Animations>
+      </Style>
+
+      <!-- The gradient moves from −1 to 1 via start and end point -->
+      <Style Selector="^.running /template/ Rectangle#Shimmer">
+        <Setter Property="IsVisible" Value="True" />
+        <Style.Animations>
+          <Animation Duration="0:0:1.3" IterationCount="Infinite">
+            <KeyFrame Cue="0%">
+              <Setter Property="Fill">
+                <LinearGradientBrush StartPoint="-100%,0%" EndPoint="0%,0%">
+                  <GradientStop Color="#00FFFFFF" Offset="0" />
+                  <GradientStop Color="#73FFFFFF" Offset="0.5" />
+                  <GradientStop Color="#00FFFFFF" Offset="1" />
+                </LinearGradientBrush>
+              </Setter>
+            </KeyFrame>
+            <KeyFrame Cue="100%">
+              <Setter Property="Fill">
+                <LinearGradientBrush StartPoint="100%,0%" EndPoint="200%,0%">
+                  <GradientStop Color="#00FFFFFF" Offset="0" />
+                  <GradientStop Color="#73FFFFFF" Offset="0.5" />
+                  <GradientStop Color="#00FFFFFF" Offset="1" />
+                </LinearGradientBrush>
+              </Setter>
+            </KeyFrame>
+          </Animation>
+        </Style.Animations>
+      </Style>
+    </ControlTheme>
+
+  </Styles.Resources>
+</Styles>

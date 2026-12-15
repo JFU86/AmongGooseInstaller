@@ -1,0 +1,217 @@
+<!-- "Installieren" tab -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:st="using:AmongGooseInstaller.App.Styles"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:AmongGooseInstaller.Core.Text;assembly=AmongGooseInstaller.Core"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:design="using:AmongGooseInstaller.App.Design"
+             mc:Ignorable="d"
+             d:DataContext="{x:Static design:DesignData.Install}" d:DesignWidth="644"
+             xmlns:vm="using:AmongGooseInstaller.App.ViewModels"
+             xmlns:v="using:AmongGooseInstaller.App.Views"
+             x:Class="AmongGooseInstaller.App.Views.InstallView"
+             x:DataType="vm:InstallViewModel">
+  <UserControl.Styles>
+    <!-- Frame and message for the storage location: red on error, amber on warning -->
+    <!-- Base values as a style, not local: local values would take precedence over the class styles below in Avalonia -->
+    <Style Selector="Border#LocationBox">
+      <Setter Property="Background" Value="{StaticResource InputBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource LineStrongBrush}" />
+    </Style>
+    <Style Selector="Border#LocationBox.error">
+      <Setter Property="BorderBrush" Value="#8CFF4757" />
+    </Style>
+    <Style Selector="Border#LocationBox.warning">
+      <Setter Property="BorderBrush" Value="#8CF5B942" />
+    </Style>
+    <!-- Folder of the existing copy (replace): display only, without field background -->
+    <Style Selector="Border#LocationBox.fixed">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Grid#LocationMessage Path.IconPath">
+      <Setter Property="Data" Value="{StaticResource IconStatusError}" />
+      <Setter Property="Stroke" Value="{StaticResource MenuRedBrush}" />
+    </Style>
+    <Style Selector="Grid#LocationMessage TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource MenuRedBrush}" />
+    </Style>
+    <Style Selector="Grid#LocationMessage.warning Path">
+      <Setter Property="Data" Value="{StaticResource IconWarn}" />
+      <Setter Property="Stroke" Value="{StaticResource AmberBrush}" />
+    </Style>
+    <Style Selector="Grid#LocationMessage.warning TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource AmberBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <StackPanel x:Name="InstallPage">
+    <!-- Without Among Us from Steam no mods run: installing is blocked then -->
+    <Border x:Name="OriginalMissingHint" IsVisible="{Binding OriginalMissing}" Margin="0,0,0,12" Padding="14,10" CornerRadius="12"
+            BorderThickness="1" BorderBrush="#66F5B942" Background="#0FF5B942">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <Path Data="{StaticResource IconWarn}" Classes="IconPath" Stroke="{StaticResource AmberBrush}"
+              StrokeThickness="1.6" Width="16" Height="16" Margin="0,0,10,0" VerticalAlignment="Center" />
+        <TextBlock x:Name="OriginalMissingText" Grid.Column="1" FontSize="12.5" TextWrapping="Wrap" VerticalAlignment="Center"
+                   Foreground="#F3DFB4" Text="{Binding OriginalMissingText}" />
+        <Button x:Name="OriginalMissingButton" Grid.Column="2" Theme="{StaticResource AmberButton}" Height="30" FontSize="12"
+                Margin="10,0,0,0" Content="{Binding OriginalMissingButtonText}"
+                AutomationProperties.Name="{Binding OriginalMissingButtonText}" Command="{Binding OriginalMissingActionCommand}" />
+      </Grid>
+    </Border>
+
+    <Grid Margin="0,0,0,14">
+      <Border Classes="CardShadow" />
+      <Border Classes="Card">
+        <StackPanel>
+          <Grid ColumnDefinitions="Auto,*">
+            <Border Width="36" Height="36" CornerRadius="10" Background="#1F3FE0D0"
+                    BorderBrush="#403FE0D0" BorderThickness="1" VerticalAlignment="Top">
+              <Viewbox Width="18" Height="18">
+                <Canvas Width="24" Height="24">
+                  <Path Data="{StaticResource IconPackage}" Classes="IconPath" Stroke="{StaticResource CyanBrush}" StrokeThickness="1.8" />
+                </Canvas>
+              </Viewbox>
+            </Border>
+            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+              <TextBlock Text="{x:Static t:Strings.Install_Title}" Classes="CardTitle" />
+              <TextBlock Classes="CardText" Text="{x:Static t:Strings.Install_Lead}" />
+            </StackPanel>
+          </Grid>
+
+          <Grid Margin="0,16,0,0" ColumnDefinitions="*,8,Auto">
+            <ComboBox x:Name="VersionCombo" Theme="{StaticResource VersionCombo}" AutomationProperties.Name="{x:Static t:Strings.Install_Version}"
+                      ItemsSource="{Binding Versions}" SelectedItem="{Binding SelectedVersion}"
+                      IsEnabled="{Binding VersionChoiceEnabled}" />
+            <Button x:Name="RefreshButton" Grid.Column="2" Theme="{StaticResource IconButton}"
+                    IsEnabled="{Binding RefreshEnabled}" Command="{Binding RefreshCommand}"
+                    ToolTip.Tip="{x:Static t:Strings.Install_Refresh}" AutomationProperties.Name="{x:Static t:Strings.Install_Refresh}">
+              <!-- Spins counterclockwise while loading or installing -->
+              <Decorator x:Name="RefreshSpin" Classes.spin-ccw="{Binding IsSpinning}" RenderTransformOrigin="50%,50%">
+                <Viewbox Width="18" Height="18">
+                  <Canvas Width="24" Height="24">
+                    <Path Data="{StaticResource IconRefresh}" Classes="IconPath" />
+                  </Canvas>
+                </Viewbox>
+              </Decorator>
+            </Button>
+          </Grid>
+
+          <!-- Date and notes of the selected version; empty: space stays, no clicks -->
+          <Border x:Name="DetailsPanel" Margin="0,12,0,0" Padding="12,10" MinHeight="40" CornerRadius="10"
+                  Background="#0FF5B942" BorderBrush="#29F5B942" BorderThickness="1" IsHitTestVisible="{Binding HasDetails}"
+                  Opacity="{Binding HasDetails, Converter={x:Static v:Conv.Number}, ConverterParameter='True=1;*=0'}">
+            <Grid ColumnDefinitions="Auto,*">
+              <Path Data="{StaticResource IconCalendar}" Classes="IconPath" Stroke="{StaticResource AmberBrush}" StrokeThickness="1.6"
+                    Width="16" Height="16" VerticalAlignment="Top" Margin="0,1,10,0" />
+              <TextBlock Grid.Column="1" FontSize="12.5" TextWrapping="Wrap" VerticalAlignment="Center">
+                <Run Text="{Binding DetailsDate}" Foreground="{StaticResource AmberBrush}" FontWeight="SemiBold" />
+              </TextBlock>
+            </Grid>
+          </Border>
+
+          <!-- Mod already installed: replace or install additionally -->
+          <StackPanel x:Name="CopyChoicePanel" Margin="0,14,0,0" IsVisible="{Binding ChoiceVisible}">
+            <TextBlock x:Name="CopyChoiceLead" Text="{Binding CopyChoiceLead}" FontSize="12" Foreground="{StaticResource MutedBrush}"
+                       Margin="0,0,0,8" />
+            <RadioButton x:Name="ReplaceOption" GroupName="CopyChoice" Theme="{StaticResource OptionRadio}"
+                         IsChecked="{Binding !IsAddChosen, Mode=OneWay}" IsCheckedChanged="OnReplaceChecked"
+                         AutomationProperties.Name="{Binding ReplaceText}">
+              <StackPanel>
+                <TextBlock x:Name="ReplaceOptionText" Text="{Binding ReplaceText}" FontSize="13" />
+                <TextBlock Text="{x:Static t:Strings.Install_ReplaceSub}" FontSize="12"
+                           Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton x:Name="AddOption" GroupName="CopyChoice" Theme="{StaticResource OptionRadio}" Margin="0,8,0,0"
+                         IsChecked="{Binding IsAddChosen, Mode=OneWay}" IsCheckedChanged="OnAddChecked"
+                         AutomationProperties.Name="{x:Static t:Strings.Install_AddOption}">
+              <StackPanel>
+                <TextBlock Text="{x:Static t:Strings.Install_AddOption}" FontSize="13" />
+                <TextBlock x:Name="AddOptionSub" Text="{Binding AddSub}" FontSize="12" TextWrapping="Wrap"
+                           Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
+              </StackPanel>
+            </RadioButton>
+          </StackPanel>
+
+          <CheckBox x:Name="ShortcutCheck" AutomationProperties.Name="{x:Static t:Strings.Install_Shortcut}" Theme="{StaticResource SwitchBox}"
+                    Margin="0,14,0,0" IsChecked="{Binding ShortcutChecked}">
+            <StackPanel>
+              <TextBlock Text="{x:Static t:Strings.Install_Shortcut}" FontSize="13" />
+              <TextBlock Text="{x:Static t:Strings.Install_ShortcutSub}" FontSize="12"
+                         Foreground="{StaticResource MutedBrush}" Margin="0,1,0,0" />
+            </StackPanel>
+          </CheckBox>
+
+          <ToggleButton x:Name="AdvancedToggle" Theme="{StaticResource AdvancedToggle}" Margin="0,14,0,0"
+                        Content="{x:Static t:Strings.Common_AdvancedOptions}" AutomationProperties.Name="{x:Static t:Strings.Common_AdvancedOptions}"
+                        IsVisible="{Binding Location.IsAvailable}" IsChecked="{Binding AdvancedOpen}" />
+          <!-- Storage location for advanced users: selectable for a new mod and an additional version, display only when replacing -->
+          <StackPanel x:Name="LocationPanel" Margin="0,10,0,0">
+            <StackPanel.IsVisible>
+              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="Location.IsAvailable" />
+                <Binding Path="AdvancedOpen" />
+              </MultiBinding>
+            </StackPanel.IsVisible>
+            <Border x:Name="LocationBox" Padding="12,10" CornerRadius="10" BorderThickness="1"
+                    Classes.fixed="{Binding Location.IsFixed}"
+                    Classes.error="{Binding Location.MessageKind, Converter={x:Static v:Conv.Is}, ConverterParameter='Error'}"
+                    Classes.warning="{Binding Location.MessageKind, Converter={x:Static v:Conv.Is}, ConverterParameter='Warning'}">
+              <Grid ColumnDefinitions="Auto,*,Auto">
+                <Viewbox Width="16" Height="16" Margin="0,2,10,0" VerticalAlignment="Top">
+                  <Canvas Width="24" Height="24">
+                    <Path x:Name="LocationIcon" Data="{StaticResource IconFolder}" Classes="IconPath"
+                          Stroke="{StaticResource CyanBrush}" StrokeThickness="1.8" />
+                  </Canvas>
+                </Viewbox>
+                <StackPanel Grid.Column="1">
+                  <TextBlock x:Name="LocationLabel" Text="{Binding Location.Label}" FontSize="13" />
+                  <TextBlock x:Name="LocationPath" Text="{Binding Location.Path}" FontFamily="{StaticResource MonoFont}" FontSize="12"
+                             TextWrapping="Wrap" Margin="0,3,0,0" />
+                  <TextBlock x:Name="LocationSub" st:WpfLineHeight.IsEnabled="False" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0" IsVisible="{Binding Location.HasSub}"
+                             Foreground="{StaticResource MutedBrush}"><Run Text="{Binding Location.Sub}" /><Run
+                             Text="{Binding Location.ShowDefaultLink, Converter={x:Static v:Conv.Text}, ConverterParameter='True= · ;*='}" /><InlineUIContainer
+                             BaselineAlignment="TextBottom"><HyperlinkButton x:Name="LocationDefaultLink" Theme="{StaticResource InlineLink}"
+                             Content="{x:Static t:Strings.Common_BackToSteamFolder}" AutomationProperties.Name="{x:Static t:Strings.Common_BackToSteamFolder}"
+                             IsVisible="{Binding Location.ShowDefaultLink}" Command="{Binding Location.BackToDefaultCommand}" /></InlineUIContainer></TextBlock>
+                </StackPanel>
+                <Button x:Name="LocationChangeButton" Grid.Column="2" Theme="{StaticResource GhostButton}"
+                        Height="30" FontSize="12" Margin="10,0,0,0" VerticalAlignment="Center"
+                        Content="{x:Static t:Strings.Common_Change}" AutomationProperties.Name="{x:Static t:Strings.Common_ChangeLocation}"
+                        IsVisible="{Binding Location.ShowChange}" Command="{Binding Location.ChangeCommand}" />
+              </Grid>
+            </Border>
+          </StackPanel>
+
+          <!-- Message about the location: visible also when collapsed, otherwise it would be unclear why installing is blocked -->
+          <Grid x:Name="LocationMessage" Margin="0,8,0,0" ColumnDefinitions="Auto,*" IsVisible="{Binding Location.HasMessage}"
+                Classes.warning="{Binding Location.MessageKind, Converter={x:Static v:Conv.Is}, ConverterParameter='Warning'}">
+            <Path x:Name="LocationMessageIcon" Classes="IconPath" StrokeThickness="1.6" Width="16" Height="16" Margin="0,1,8,0"
+                  VerticalAlignment="Top" />
+            <TextBlock x:Name="LocationMessageText" Grid.Column="1" Text="{Binding Location.Message}" AutomationProperties.LiveSetting="Polite" FontSize="12.5" TextWrapping="Wrap" />
+          </Grid>
+
+          <Button x:Name="InstallButton" Theme="{StaticResource PrimaryButton}" Margin="0,14,0,0"
+                  IsEnabled="{Binding InstallEnabled}" Command="{Binding InstallCommand}">
+            <!-- Unambiguous name: button text and selected version, not just "Installieren" like the tab -->
+            <AutomationProperties.Name>
+              <MultiBinding StringFormat="{}{0}: {1}">
+                <Binding Path="InstallButtonText" />
+                <Binding Path="SelectedVersion" Converter="{x:Static v:Conv.VersionName}" />
+              </MultiBinding>
+            </AutomationProperties.Name>
+            <StackPanel Orientation="Horizontal">
+              <Viewbox Width="18" Height="18" Margin="0,0,10,0">
+                <Canvas Width="24" Height="24">
+                  <Path Data="{StaticResource IconDownload}" Classes="IconPath" StrokeThickness="2.2" />
+                </Canvas>
+              </Viewbox>
+              <TextBlock x:Name="InstallButtonText" Text="{Binding InstallButtonText}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </StackPanel>
+</UserControl>

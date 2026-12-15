@@ -1,0 +1,36 @@
+Name|Among Us The Other Roles GMIA 1.4.1|Among Us The Other Roles GMIA|1.4.1|Among Us The Other Roles GMIA 1.4.1
+Name|Among Us The Other Roles 4.8.0|Among Us The Other Roles|4.8.0|Among Us The Other Roles 4.8.0
+Name|TOR v4.9.1|TOR|v4.9.1|TOR v4.9.1
+Name|TOR_V4.9|TOR|V4.9|TOR V4.9
+Name|TOR-4.9|TOR|4.9|TOR 4.9
+Name|1.0|1.0|1.0|1.0 1.0
+Name|Mod|Mod|Mod|Mod Mod
+Name|Mod: "Test" <1.0>|Mod_ _Test_ _1.0_|Mod: "Test" <1.0>|Mod_ _Test_ _1.0_ Mod: "Test" <1.0>
+Name|Mod.|Mod|Mod.|Mod Mod.
+Name|Mod 1.0 |Mod|1.0|Mod 1.0
+Name|  |Mod|  |Mod   
+Name|<null>|Mod||Mod 
+Name|Mod...|Mod|Mod...|Mod Mod...
+Name|A/B 2|A_B|2|A_B 2
+Name|Mod 4.8.0-beta|Mod 4.8.0-beta|Mod 4.8.0-beta|Mod 4.8.0-beta Mod 4.8.0-beta
+Name|Mod	1.2|Mod|1.2|Mod 1.2
+Folder|Ordner_ __
+Folder|X
+Launcher|1.3.0|AmongUsModInstaller.exe|7038AD04|Text mit "Zitat" und \ Pfad \n neu
+Launcher|2.0.0|a.exe|<null>|<null>
+Launcher|<null>|<null>|<null>|<null>
+Launcher|1.4|<null>|<null>|x
+Drive|<null>|<null>|
+Drive||<null>|
+Drive|  |<null>|
+Drive|1AbCdEfGhIjKlMnOp|1AbCdEfGhIjKlMnOp|https://drive.usercontent.google.com/download?id=1AbCdEfGhIjKlMnOp&export=download&confirm=t
+Drive|short|<null>|
+Drive|https://drive.google.com/file/d/1AbCdEfGhIjKlMnOp/view?usp=sharing|1AbCdEfGhIjKlMnOp|https://drive.usercontent.google.com/download?id=1AbCdEfGhIjKlMnOp&export=download&confirm=t
+Drive|https://drive.google.com/open?id=1AbCdEfGhIjKlMnOp|1AbCdEfGhIjKlMnOp|https://drive.usercontent.google.com/download?id=1AbCdEfGhIjKlMnOp&export=download&confirm=t
+Drive|https://x/uc?export=download&id=1AbCdEfGhIjKlMnOp&confirm=t|1AbCdEfGhIjKlMnOp|https://drive.usercontent.google.com/download?id=1AbCdEfGhIjKlMnOp&export=download&confirm=t
+Drive| 1AbCdEfGhIjKlMnOp |1AbCdEfGhIjKlMnOp|https://drive.usercontent.google.com/download?id=1AbCdEfGhIjKlMnOp&export=download&confirm=t
+Drive|1AbCdEfGh!|<null>|
+Drive|https://drive.google.com/file/d/short/view|<null>|
+DriveUrl|https://drive.usercontent.google.com/download?id=a%20b%2Fc&export=download&confirm=t
+Newest|d,a,f,b,c,e
+Vdf|C:\Windows,C:\Windows\System32

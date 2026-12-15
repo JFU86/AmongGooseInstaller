@@ -1,0 +1,181 @@
+<!-- Header with title bar, starry sky, planet, lettering and Steam chip -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:AmongGooseInstaller.Core.Text;assembly=AmongGooseInstaller.Core"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:design="using:AmongGooseInstaller.App.Design"
+             mc:Ignorable="d"
+             d:DataContext="{x:Static design:DesignData.Main}" d:DesignWidth="680"
+             xmlns:vm="using:AmongGooseInstaller.App.ViewModels"
+             xmlns:v="using:AmongGooseInstaller.App.Views"
+             x:Class="AmongGooseInstaller.App.Views.HeaderView"
+             x:DataType="vm:MainViewModel">
+  <UserControl.Styles>
+    <!-- Steam chip: amber = not started/installed, green = running, cyan = starting -->
+    <Style Selector="Border#SteamChip">
+      <Setter Property="BorderBrush" Value="#59F5B942" />
+      <Setter Property="Background" Value="#1AF5B942" />
+    </Style>
+    <Style Selector="Border#SteamChip Ellipse#SteamDot">
+      <Setter Property="Fill" Value="#F5B942" />
+      <Setter Property="Effect">
+        <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="0.9" Color="#F5B942" />
+      </Setter>
+    </Style>
+    <Style Selector="Border#SteamChip TextBlock#SteamChipText">
+      <Setter Property="Foreground" Value="#F5B942" />
+    </Style>
+    <Style Selector="Border#SteamChip.ready">
+      <Setter Property="BorderBrush" Value="#593DDC84" />
+      <Setter Property="Background" Value="#1A3DDC84" />
+    </Style>
+    <Style Selector="Border#SteamChip.ready Ellipse#SteamDot">
+      <Setter Property="Fill" Value="#3DDC84" />
+      <Setter Property="Effect">
+        <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="0.9" Color="#3DDC84" />
+      </Setter>
+    </Style>
+    <Style Selector="Border#SteamChip.ready TextBlock#SteamChipText">
+      <Setter Property="Foreground" Value="#3DDC84" />
+    </Style>
+    <Style Selector="Border#SteamChip.starting">
+      <Setter Property="BorderBrush" Value="#593FE0D0" />
+      <Setter Property="Background" Value="#1A3FE0D0" />
+    </Style>
+    <Style Selector="Border#SteamChip.starting Ellipse#SteamDot">
+      <Setter Property="Fill" Value="#3FE0D0" />
+      <Setter Property="Effect">
+        <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="0.9" Color="#3FE0D0" />
+      </Setter>
+    </Style>
+    <Style Selector="Border#SteamChip.starting TextBlock#SteamChipText">
+      <Setter Property="Foreground" Value="#3FE0D0" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel x:Name="Hero" ClipToBounds="True">
+    <Rectangle>
+      <Rectangle.Fill>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Color="#14163A" Offset="0" />
+          <GradientStop Color="#0B0C1E" Offset="1" />
+        </LinearGradientBrush>
+      </Rectangle.Fill>
+    </Rectangle>
+    <Rectangle>
+      <Rectangle.Fill>
+        <RadialGradientBrush Center="10%,0%" GradientOrigin="10%,0%" RadiusX="90%" RadiusY="80%">
+          <GradientStop Color="#33FF4757" Offset="0" />
+          <GradientStop Color="#00FF4757" Offset="0.6" />
+        </RadialGradientBrush>
+      </Rectangle.Fill>
+    </Rectangle>
+    <Rectangle>
+      <Rectangle.Fill>
+        <RadialGradientBrush Center="85%,10%" GradientOrigin="85%,10%" RadiusX="120%" RadiusY="90%">
+          <GradientStop Color="#293FE0D0" Offset="0" />
+          <GradientStop Color="#003FE0D0" Offset="0.55" />
+        </RadialGradientBrush>
+      </Rectangle.Fill>
+    </Rectangle>
+
+    <!-- 55 stars with seed 42, drawn on first load (HeaderView.axaml.cs) -->
+    <Canvas x:Name="StarCanvas" IsHitTestVisible="False" />
+
+    <DockPanel>
+      <!-- Title bar: drags the window; the buttons in it are not part of the drag area -->
+      <DockPanel x:Name="TitleBar" DockPanel.Dock="Top" Height="36" Background="Transparent"
+                 WindowDecorationProperties.ElementRole="TitleBar">
+        <!-- Minimize and Close are reachable by Tab -->
+        <Button x:Name="CloseButton" DockPanel.Dock="Right" Theme="{StaticResource CloseCaptionButton}" Focusable="True"
+                AutomationProperties.Name="{x:Static t:Strings.Header_Close}" ToolTip.Tip="{x:Static t:Strings.Header_Close}">
+          <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{Binding $parent[Button].Foreground}"
+                StrokeThickness="1" Width="10" Height="10" />
+        </Button>
+        <Button x:Name="MinimizeButton" DockPanel.Dock="Right" Theme="{StaticResource CaptionButton}" Focusable="True"
+                AutomationProperties.Name="{x:Static t:Strings.Header_Minimize}" ToolTip.Tip="{x:Static t:Strings.Header_Minimize}">
+          <Path Data="M0,5 H10" Stroke="{Binding $parent[Button].Foreground}"
+                StrokeThickness="1" Width="10" Height="10" />
+        </Button>
+        <Button x:Name="SettingsButton" DockPanel.Dock="Right" Theme="{StaticResource SettingsCaptionButton}"
+                AutomationProperties.Name="{x:Static t:Strings.Settings_Title}" ToolTip.Tip="{x:Static t:Strings.Settings_Title}"
+                IsEnabled="{Binding Busy.CanAct}" Command="{Binding Header.OpenSettingsCommand}">
+          <Viewbox Width="16" Height="16">
+            <Canvas Width="24" Height="24">
+              <Path Data="{StaticResource IconGear}" Classes="IconPath" StrokeThickness="1.8"
+                    Stroke="{Binding $parent[Button].Foreground}" />
+            </Canvas>
+          </Viewbox>
+        </Button>
+        <StackPanel Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+          <Image Source="/Assets/logo-64.png" Width="20" Height="20" RenderOptions.BitmapInterpolationMode="HighQuality" />
+          <TextBlock Text="{x:Static vm:MainViewModel.WindowTitle}" Margin="10,0,0,0" FontSize="12"
+                     Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+      </DockPanel>
+
+      <!-- Lettering, author and Steam status (top right, centered on the lettering) -->
+      <Grid Margin="26,8,26,18" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+        <!-- Small planet with ring: ring behind, sphere, shadow, front half of the ring -->
+        <Canvas Grid.Column="2" Grid.RowSpan="2" Width="60" Height="60" Margin="18,-10,8,-10"
+                VerticalAlignment="Center" Opacity="0.95" IsHitTestVisible="False">
+          <Ellipse Canvas.Left="-12" Canvas.Top="26.5" Width="84" Height="7" Stroke="#333FE0D0" StrokeThickness="1.5"
+                   RenderTransformOrigin="50%,50%">
+            <Ellipse.RenderTransform><RotateTransform Angle="-14" /></Ellipse.RenderTransform>
+          </Ellipse>
+          <Ellipse Width="60" Height="60">
+            <Ellipse.Fill>
+              <RadialGradientBrush Center="35%,30%" GradientOrigin="35%,30%" RadiusX="80%" RadiusY="80%">
+                <GradientStop Color="#3B3F86" Offset="0" />
+                <GradientStop Color="#1E2058" Offset="0.5" />
+                <GradientStop Color="#10112E" Offset="1" />
+              </RadialGradientBrush>
+            </Ellipse.Fill>
+          </Ellipse>
+          <Ellipse Width="60" Height="60">
+            <Ellipse.Fill>
+              <RadialGradientBrush Center="30%,25%" GradientOrigin="30%,25%" RadiusX="95%" RadiusY="95%">
+                <GradientStop Color="#00000000" Offset="0.55" />
+                <GradientStop Color="#8C000000" Offset="1" />
+              </RadialGradientBrush>
+            </Ellipse.Fill>
+          </Ellipse>
+          <Ellipse Canvas.Left="-12" Canvas.Top="26.5" Width="84" Height="7" Stroke="#8C3FE0D0" StrokeThickness="1.5"
+                   RenderTransformOrigin="50%,50%">
+            <Ellipse.Clip><RectangleGeometry Rect="-2,3.5,88,6" /></Ellipse.Clip>
+            <Ellipse.RenderTransform><RotateTransform Angle="-14" /></Ellipse.RenderTransform>
+          </Ellipse>
+        </Canvas>
+
+        <TextBlock Text="AMONG US" FontSize="31" FontWeight="ExtraBold" Foreground="{StaticResource TextBrush}"
+                   VerticalAlignment="Center">
+          <TextBlock.Effect>
+            <DropShadowDirectionEffect Color="#3FE0D0" BlurRadius="16" ShadowDepth="0" Opacity="0.35" />
+          </TextBlock.Effect>
+        </TextBlock>
+        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" FontSize="12.5" Margin="0,6,0,0" Foreground="{StaticResource MutedBrush}">
+          <Run Text="The Other Roles · Installer &amp; Launcher" /><Run Text="{Binding Header.VersionText}" /><Run Text="{x:Static t:Strings.Header_By}" /><Run
+               Text="Ayur" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+        </TextBlock>
+
+        <!-- Steam chip: color per state (styles above), dot pulses while Steam is starting -->
+        <Border x:Name="SteamChip" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
+                Margin="12,0,0,0" CornerRadius="14" BorderThickness="1" Padding="9,5,11,5"
+                Classes.ready="{Binding Header.SteamChipKind, Converter={x:Static v:Conv.Is}, ConverterParameter='Ready'}"
+                Classes.starting="{Binding Header.IsSteamStarting}"
+                AutomationProperties.LiveSetting="Polite"
+                AutomationProperties.Name="{Binding Header.SteamChipText}">
+          <StackPanel Orientation="Horizontal">
+            <Ellipse x:Name="SteamDot" Width="8" Height="8" Margin="0,0,7,0" VerticalAlignment="Center"
+                     Classes.pulse="{Binding Header.IsSteamStarting}" />
+            <TextBlock x:Name="SteamChipText" Text="{Binding Header.SteamChipText}" FontSize="12" FontWeight="SemiBold"
+                       VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </DockPanel>
+
+    <Border Height="1" VerticalAlignment="Bottom" Background="{StaticResource LineBrush}" />
+  </Panel>
+</UserControl>

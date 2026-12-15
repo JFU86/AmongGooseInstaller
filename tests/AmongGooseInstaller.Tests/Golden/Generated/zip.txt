@@ -1,0 +1,6 @@
+zip-oem.zip|sub\backslash.txt
+zip-oem.zip|\u017D-oem \u0081 \u00E1.txt
+zip-ansi.zip|ordner\normal.txt
+zip-ansi.zip|\u00C4-ansi \u00FC \u00DF.txt
+zip-utf8.zip|x\y.txt
+zip-utf8.zip|\u00DC-utf8 \u20AC.txt

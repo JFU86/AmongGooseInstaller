@@ -1,0 +1,88 @@
+Check|<null>|Das ist kein gültiger Ordner.
+Check||Das ist kein gültiger Ordner.
+Check|   |Das ist kein gültiger Ordner.
+Check|Mods|Das ist kein gültiger Ordner.
+Check|Mods\Unter|Das ist kein gültiger Ordner.
+Check|\Mods|<null>
+Check|C:\a<b|Das ist kein gültiger Ordner.
+Check|C:\a>b|Das ist kein gültiger Ordner.
+Check|C:\a|b|Das ist kein gültiger Ordner.
+Check|C:\a"b|Das ist kein gültiger Ordner.
+Check|C:\a*b|Das ist kein gültiger Ordner.
+Check|C:\a?b|Das ist kein gültiger Ordner.
+Check|C:\a:b|Das ist kein gültiger Ordner.
+Check|C:\a	b|Das ist kein gültiger Ordner.
+Check|C:\ab|Das ist kein gültiger Ordner.
+Check|\\server\share\Mods|Dieser Ordner liegt nicht auf deinem PC. Wähle einen Ordner auf diesem PC.
+Check|\\?\C:\Mods|Dieser Ordner liegt nicht auf deinem PC. Wähle einen Ordner auf diesem PC.
+Check|C:\|Das ist ein ganzes Laufwerk. Wähle oder erstelle einen Ordner darin.
+Check|C:\Windows|Diesen Ordner schützt Windows. Wähle einen anderen Ordner.
+Check|C:\Windows\System32\Mods|Diesen Ordner schützt Windows. Wähle einen anderen Ordner.
+Check|c:\windows\Temp|Diesen Ordner schützt Windows. Wähle einen anderen Ordner.
+Check|C:\Program Files\Mods|Diesen Ordner schützt Windows. Wähle einen anderen Ordner, etwa auf einem anderen Laufwerk.
+Check|C:\Program Files (x86)\Mods|Diesen Ordner schützt Windows. Wähle einen anderen Ordner, etwa auf einem anderen Laufwerk.
+Check|C:\Mods\..\Windows\x|Diesen Ordner schützt Windows. Wähle einen anderen Ordner.
+Check|C:/Windows/x|Diesen Ordner schützt Windows. Wähle einen anderen Ordner.
+Check|<OUT>\Mods\ |<null>
+Check|<OUT>\Mods.|<null>
+Check|<OUT>\Mods\.\.|<null>
+Check|<OUT>/x/y|<null>
+Check|<OUT>\a<b|Das ist kein gültiger Ordner.
+Check|<OUT>\a:b|Das ist kein gültiger Ordner.
+Check|<OUT>\a?b|Das ist kein gültiger Ordner.
+Long|200|<null>
+LongMod|200|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+LongSame|200|True
+Long|240|<null>
+LongMod|240|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+LongSame|240|True
+Long|247|<null>
+LongMod|247|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+LongSame|247|True
+Long|248|<null>
+LongMod|248|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+LongSame|248|True
+Long|249|<null>
+LongMod|249|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+LongSame|249|True
+Long|255|<null>
+LongMod|255|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+LongSame|255|True
+Long|258|<null>
+LongMod|258|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+LongSame|258|True
+Long|259|<null>
+LongMod|259|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+LongSame|259|True
+Long|260|<null>
+LongMod|260|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+LongSame|260|True
+Long|261|<null>
+LongMod|261|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+LongSame|261|True
+Long|270|<null>
+LongMod|270|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+LongSame|270|True
+Long|300|<null>
+LongMod|300|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+LongSame|300|True
+Long|400|Das ist kein gültiger Ordner.
+LongMod|400|Das ist kein gültiger Ordner.
+LongSame|400|False
+Segment|250|<null>
+Segment|254|<null>
+Segment|255|WIRFT PathTooLongException
+Segment|256|Das ist kein gültiger Ordner.
+Segment|257|Das ist kein gültiger Ordner.
+Segment|260|Das ist kein gültiger Ordner.
+Total|500|<null>
+Total|900|<null>
+Total|4900|<null>
+Total|31900|<null>
+Total|32900|Das ist kein gültiger Ordner.
+Game|Dieser Ordner gehört schon zu einem Among Us. Wähle einen anderen Ordner.
+Original|Hier liegt dein originales Among Us. Wähle einen anderen Ordner.
+Fine|<null>
+Deep|Der Ordner liegt zu tief. Wähle einen weiter oben, etwa direkt auf dem Laufwerk.
+Same|True|True|False|False|True
+SamePath|True|False|False|True

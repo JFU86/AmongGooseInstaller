@@ -1,0 +1,7 @@
+{
+  "version": "1.1.0",
+  "file": "AmongUsModInstaller.exe",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "notes": "",
+  "drive": "<Drive ID of the EXE, line exe= in drive-ids.txt>"
+}

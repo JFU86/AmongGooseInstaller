@@ -1,0 +1,7 @@
+format12|12
+format8|8
+mixed|null
+zero|null
+none|null
+spaces|7
+broken|null

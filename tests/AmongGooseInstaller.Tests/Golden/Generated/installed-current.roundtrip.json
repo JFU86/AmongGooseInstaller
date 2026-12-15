@@ -1,0 +1,22 @@
+﻿{
+  "mods": [
+    {
+      "folder": "Among Us The Other Roles",
+      "name": "Among Us The Other Roles 4.8.0",
+      "date": "2025-02-23",
+      "installedAt": "2026-12-13 19:32:44",
+      "mod": "Among Us The Other Roles",
+      "selected": "false",
+      "root": ""
+    },
+    {
+      "folder": "Mod Ä Spezial",
+      "name": "Mod \"Ä\" Spezial v2.0",
+      "date": "2026-12-01",
+      "installedAt": "2026-12-13 19:32:44",
+      "mod": "Mod Ä Spezial",
+      "selected": "false",
+      "root": "C:\\Users\\Spieler\\Mods"
+    }
+  ]
+}

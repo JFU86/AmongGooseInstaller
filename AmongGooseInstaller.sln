@@ -1,0 +1,65 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.4.11626.88
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AmongGooseInstaller.Core", "src\AmongGooseInstaller.Core\AmongGooseInstaller.Core.csproj", "{E8FE862C-E8C6-4735-9939-9ED79B517F4C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AmongGooseInstaller.App", "src\AmongGooseInstaller.App\AmongGooseInstaller.App.csproj", "{9015DC27-6A2B-4FA9-BF9E-19891D766762}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AmongGooseInstaller.Tests", "tests\AmongGooseInstaller.Tests\AmongGooseInstaller.Tests.csproj", "{769B0B08-4D4B-4472-B2D8-0FE008F595F8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E8FE862C-E8C6-4735-9939-9ED79B517F4C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8FE862C-E8C6-4735-9939-9ED79B517F4C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8FE862C-E8C6-4735-9939-9ED79B517F4C}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{E8FE862C-E8C6-4735-9939-9ED79B517F4C}.Debug|x64.Build.0 = Debug|Any CPU
+		{E8FE862C-E8C6-4735-9939-9ED79B517F4C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E8FE862C-E8C6-4735-9939-9ED79B517F4C}.Debug|x86.Build.0 = Debug|Any CPU
+		{E8FE862C-E8C6-4735-9939-9ED79B517F4C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8FE862C-E8C6-4735-9939-9ED79B517F4C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E8FE862C-E8C6-4735-9939-9ED79B517F4C}.Release|x64.ActiveCfg = Release|Any CPU
+		{E8FE862C-E8C6-4735-9939-9ED79B517F4C}.Release|x64.Build.0 = Release|Any CPU
+		{E8FE862C-E8C6-4735-9939-9ED79B517F4C}.Release|x86.ActiveCfg = Release|Any CPU
+		{E8FE862C-E8C6-4735-9939-9ED79B517F4C}.Release|x86.Build.0 = Release|Any CPU
+		{9015DC27-6A2B-4FA9-BF9E-19891D766762}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9015DC27-6A2B-4FA9-BF9E-19891D766762}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9015DC27-6A2B-4FA9-BF9E-19891D766762}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9015DC27-6A2B-4FA9-BF9E-19891D766762}.Debug|x64.Build.0 = Debug|Any CPU
+		{9015DC27-6A2B-4FA9-BF9E-19891D766762}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9015DC27-6A2B-4FA9-BF9E-19891D766762}.Debug|x86.Build.0 = Debug|Any CPU
+		{9015DC27-6A2B-4FA9-BF9E-19891D766762}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9015DC27-6A2B-4FA9-BF9E-19891D766762}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9015DC27-6A2B-4FA9-BF9E-19891D766762}.Release|x64.ActiveCfg = Release|Any CPU
+		{9015DC27-6A2B-4FA9-BF9E-19891D766762}.Release|x64.Build.0 = Release|Any CPU
+		{9015DC27-6A2B-4FA9-BF9E-19891D766762}.Release|x86.ActiveCfg = Release|Any CPU
+		{9015DC27-6A2B-4FA9-BF9E-19891D766762}.Release|x86.Build.0 = Release|Any CPU
+		{769B0B08-4D4B-4472-B2D8-0FE008F595F8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{769B0B08-4D4B-4472-B2D8-0FE008F595F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{769B0B08-4D4B-4472-B2D8-0FE008F595F8}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{769B0B08-4D4B-4472-B2D8-0FE008F595F8}.Debug|x64.Build.0 = Debug|Any CPU
+		{769B0B08-4D4B-4472-B2D8-0FE008F595F8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{769B0B08-4D4B-4472-B2D8-0FE008F595F8}.Debug|x86.Build.0 = Debug|Any CPU
+		{769B0B08-4D4B-4472-B2D8-0FE008F595F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{769B0B08-4D4B-4472-B2D8-0FE008F595F8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{769B0B08-4D4B-4472-B2D8-0FE008F595F8}.Release|x64.ActiveCfg = Release|Any CPU
+		{769B0B08-4D4B-4472-B2D8-0FE008F595F8}.Release|x64.Build.0 = Release|Any CPU
+		{769B0B08-4D4B-4472-B2D8-0FE008F595F8}.Release|x86.ActiveCfg = Release|Any CPU
+		{769B0B08-4D4B-4472-B2D8-0FE008F595F8}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BAADF269-E8F5-4727-8DDF-95600F235F70}
+	EndGlobalSection
+EndGlobal

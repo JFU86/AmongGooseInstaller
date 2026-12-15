@@ -1,0 +1,71 @@
+<!--
+  Scrolling: narrow bar lying over the content (the content does not get narrower).
+  The bar does not fade out as long as there is something to scroll (unlike Fluent).
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+
+    <ControlTheme x:Key="ScrollPageButton" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="IsTabStop" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="Transparent" />
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="ScrollThumb" TargetType="Thumb">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="IsTabStop" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="Bd" CornerRadius="3" Background="#6A70C0" />
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="#8A90DA" />
+      </Style>
+      <!-- While dragging -->
+      <Style Selector="^:pressed /template/ Border#Bd">
+        <Setter Property="Background" Value="#6A70C0" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="SlimScrollBar" TargetType="ScrollBar">
+      <Setter Property="Width" Value="6" />
+      <Setter Property="MinWidth" Value="6" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <!-- PART_PageUpButton/PART_PageDownButton: Avalonia scrolls page-wise like ScrollBar.PageUp-/PageDownCommand -->
+          <Track x:Name="PART_Track" Orientation="{TemplateBinding Orientation}" IsDirectionReversed="True"
+                 Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}">
+            <Track.DecreaseButton>
+              <RepeatButton x:Name="PART_PageUpButton" Theme="{StaticResource ScrollPageButton}" />
+            </Track.DecreaseButton>
+            <Track.IncreaseButton>
+              <RepeatButton x:Name="PART_PageDownButton" Theme="{StaticResource ScrollPageButton}" />
+            </Track.IncreaseButton>
+            <Thumb Theme="{StaticResource ScrollThumb}" MinHeight="24" />
+          </Track>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="OverlayScroll" TargetType="ScrollViewer">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <ScrollContentPresenter x:Name="PART_ContentPresenter" Margin="{TemplateBinding Padding}"
+                                    Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            <ScrollBar x:Name="PART_VerticalScrollBar" Theme="{StaticResource SlimScrollBar}" HorizontalAlignment="Right"
+                       Orientation="Vertical" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+  </Styles.Resources>
+</Styles>

@@ -1,0 +1,155 @@
+<!--
+  Dialogs. Lies above Willkommen and Einstellungen.
+  DataContext: DialogViewModel (null = closed).
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:AmongGooseInstaller.Core.Text;assembly=AmongGooseInstaller.Core"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:design="using:AmongGooseInstaller.App.Design"
+             mc:Ignorable="d"
+             d:DataContext="{x:Static design:DesignData.Dialog}" d:DesignWidth="680" d:DesignHeight="720"
+             xmlns:vm="using:AmongGooseInstaller.App.ViewModels"
+             xmlns:v="using:AmongGooseInstaller.App.Views"
+             x:Class="AmongGooseInstaller.App.Views.Overlays.DialogOverlay"
+             x:DataType="vm:DialogViewModel">
+  <UserControl.Resources>
+    <!-- Row in the dialog -->
+    <DataTemplate x:Key="DialogLineTemplate" x:DataType="vm:DialogLine">
+      <Border Padding="12,10" Margin="0,0,0,8" CornerRadius="10" BorderThickness="1" Background="#0AFFFFFF"
+              BorderBrush="{StaticResource LineBrush}">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <Viewbox Width="16" Height="16" VerticalAlignment="Top" Margin="0,1,10,0">
+            <Canvas Width="{Binding Icon, Converter={x:Static v:Conv.Number}, ConverterParameter='Warn,Shield,Check=16;*=24'}"
+                    Height="{Binding Icon, Converter={x:Static v:Conv.Number}, ConverterParameter='Warn,Shield,Check=16;*=24'}">
+              <Path Classes="IconPath"
+                    Data="{Binding Icon, Converter={x:Static v:Conv.Resource}, ConverterParameter='Icon{0}'}"
+                    Stroke="{Binding Color, Converter={x:Static v:Conv.Resource}, ConverterParameter='Cyan=CyanBrush;Amber=AmberBrush;Green=GreenBrush;*=RedBrush'}"
+                    StrokeThickness="{Binding Icon, Converter={x:Static v:Conv.Number}, ConverterParameter='Warn,Shield,Check=1.4;*=1.8'}" />
+            </Canvas>
+          </Viewbox>
+          <TextBlock Grid.Column="1" Text="{Binding Text}" FontSize="13" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="2" Text="{Binding Side}" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource AmberBrush}"
+                     Margin="12,0,0,0" VerticalAlignment="Top"
+                     IsVisible="{Binding Side, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <!-- Base color amber; danger = red (card, badge, icon) -->
+    <Style Selector="Border#DialogCard">
+      <Setter Property="BorderBrush" Value="#66F5B942" />
+    </Style>
+    <Style Selector="Border#DialogCard.danger">
+      <Setter Property="BorderBrush" Value="#59FF4757" />
+    </Style>
+    <Style Selector="Border#DialogBadge">
+      <Setter Property="Background" Value="#1FF5B942" />
+      <Setter Property="BorderBrush" Value="#4DF5B942" />
+    </Style>
+    <Style Selector="Border#DialogCard.danger Border#DialogBadge">
+      <Setter Property="Background" Value="#1FFF4757" />
+      <Setter Property="BorderBrush" Value="#40FF4757" />
+    </Style>
+    <Style Selector="Path#DialogBadgeIcon.IconPath">
+      <Setter Property="Stroke" Value="{StaticResource AmberBrush}" />
+    </Style>
+    <Style Selector="Border#DialogCard.danger Path#DialogBadgeIcon">
+      <Setter Property="Stroke" Value="{StaticResource RedBrush}" />
+    </Style>
+    <!-- Label of the main button: with border, without it for the red button -->
+    <Style Selector="TextBlock#DialogPrimaryText">
+      <Setter Property="Margin" Value="14,0" />
+    </Style>
+    <Style Selector="TextBlock#DialogPrimaryText.danger">
+      <Setter Property="Margin" Value="0" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel x:Name="Backdrop" Background="#B8050612">
+    <Border x:Name="DialogCard" KeyboardNavigation.TabNavigation="Cycle" MaxWidth="500" Margin="16" Padding="22"
+            VerticalAlignment="Center" HorizontalAlignment="Center" CornerRadius="16" BorderThickness="1"
+            BoxShadow="{StaticResource DialogShadow}" Classes.danger="{Binding Danger}">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Color="#1C1F48" Offset="0" />
+          <GradientStop Color="#15183A" Offset="1" />
+        </LinearGradientBrush>
+      </Border.Background>
+      <!-- Grid instead of DockPanel: buttons come after the content in the tree, so tab and reading order are right -->
+      <Grid RowDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="Auto,*">
+          <Border x:Name="DialogBadge" Width="38" Height="38" CornerRadius="10" BorderThickness="1" VerticalAlignment="Top">
+            <Viewbox Width="18" Height="18">
+              <!-- Icons on the 16 grid (warning, shield, tick) fill the badge like those on the 24 grid (factor 1.5) -->
+              <Canvas Width="{Binding Badge, Converter={x:Static v:Conv.Number}, ConverterParameter='Warn,Shield,Check=16;*=24'}"
+                      Height="{Binding Badge, Converter={x:Static v:Conv.Number}, ConverterParameter='Warn,Shield,Check=16;*=24'}">
+                <Path x:Name="DialogBadgeIcon" Classes="IconPath" StrokeThickness="1.8"
+                      Data="{Binding Badge, Converter={x:Static v:Conv.Resource}, ConverterParameter='Icon{0}'}" />
+              </Canvas>
+            </Viewbox>
+          </Border>
+          <TextBlock x:Name="DialogTitle" Grid.Column="1" Margin="12,0,0,0" FontSize="17" FontWeight="SemiBold"
+                     TextWrapping="Wrap" VerticalAlignment="Center" Text="{Binding Title}" />
+        </Grid>
+        <ScrollViewer Grid.Row="1" Theme="{StaticResource OverlayScroll}" Margin="0,0,-14,0" Focusable="False"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="0,0,14,0">
+            <TextBlock x:Name="DialogLead" Margin="0,12,0,0" FontSize="13" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"
+                       Text="{Binding Lead}" IsVisible="{Binding HasLead}" />
+            <ItemsControl x:Name="DialogItems" Margin="0,14,0,0" ItemsSource="{Binding Lines}" Focusable="False"
+                          ItemTemplate="{StaticResource DialogLineTemplate}" />
+            <CheckBox x:Name="DialogCheck" Theme="{StaticResource DialogCheck}" Margin="0,0,0,8" IsVisible="{Binding HasCheck}"
+                      IsChecked="{Binding IsChecked}" AutomationProperties.Name="{Binding CheckText}">
+              <StackPanel>
+                <TextBlock x:Name="DialogCheckText" Text="{Binding CheckText}" FontSize="13" />
+                <TextBlock x:Name="DialogCheckSub" Text="{Binding CheckSub}" FontSize="12" TextWrapping="Wrap"
+                           Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"
+                           IsVisible="{Binding CheckSub, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              </StackPanel>
+            </CheckBox>
+            <ItemsControl x:Name="DialogItemsAfter" ItemsSource="{Binding LinesAfter}" Focusable="False"
+                          ItemTemplate="{StaticResource DialogLineTemplate}" />
+            <Border x:Name="DialogKeep" Margin="0,4,0,0" Padding="12,10" CornerRadius="10" BorderThickness="1"
+                    Background="#123DDC84" BorderBrush="#383DDC84" IsVisible="{Binding HasKeep}">
+              <Grid ColumnDefinitions="Auto,*">
+                <Path Data="{StaticResource IconShield}" Classes="IconPath" Stroke="{StaticResource GreenBrush}"
+                      StrokeThickness="1.8" Width="16" Height="16" VerticalAlignment="Top" Margin="0,2,10,0" />
+                <TextBlock x:Name="DialogKeepText" Grid.Column="1" FontSize="12.5" TextWrapping="Wrap" Foreground="#BFEAD1"
+                           Text="{Binding Keep}" />
+              </Grid>
+            </Border>
+            <TextBlock x:Name="DialogWarn" Margin="0,12,0,0" FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource AmberBrush}"
+                       Text="{Binding Warn}" IsVisible="{Binding HasWarn}" />
+            <Button x:Name="DialogDetailsLink" Theme="{StaticResource LinkButton}" Margin="0,10,0,0" HorizontalAlignment="Left"
+                    Content="{Binding DetailsLinkText}" IsVisible="{Binding HasDetails}" Command="{Binding ToggleDetailsCommand}"
+                    AutomationProperties.Name="{Binding DetailsLinkText}" />
+            <TextBox x:Name="DialogDetailsBox" Theme="{StaticResource DetailsBox}" Margin="0,6,0,0"
+                     Text="{Binding Details, Mode=OneWay}" IsVisible="{Binding DetailsOpen}"
+                     AutomationProperties.Name="{x:Static t:Strings.Common_Details}" v:LocalizedTextMenu.IsEnabled="True" />
+          </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+          <Button x:Name="DialogCancel" Theme="{StaticResource GhostButton}" Height="42" Content="{Binding CancelText}"
+                  IsVisible="{Binding HasCancel}" Command="{Binding CancelButtonCommand}"
+                  AutomationProperties.Name="{Binding CancelText}" />
+          <!-- Problem-report dialog: "Problembericht kopieren" reports "✔ Kopiert" as an announcement (SecondaryText/SecondaryName, live setting in DialogOverlay.axaml.cs) -->
+          <Button x:Name="DialogSecondary" Theme="{StaticResource OutlineButton}" Height="42" Margin="8,0,0,0"
+                  Foreground="{StaticResource MutedBrush}" Background="Transparent" BorderBrush="{StaticResource LineStrongBrush}"
+                  Content="{Binding SecondaryText}" IsVisible="{Binding HasSecondary}" Command="{Binding SecondaryCommand}"
+                  AutomationProperties.Name="{Binding SecondaryName}" />
+          <Button x:Name="DialogPrimary" Height="42" Margin="8,0,0,0" Command="{Binding PrimaryCommand}"
+                  Theme="{Binding PrimaryDanger, Converter={x:Static v:Conv.Resource}, ConverterParameter='True=SolidDangerButton;*=PrimarySmallButton'}"
+                  AutomationProperties.Name="{Binding PrimaryText}">
+            <TextBlock x:Name="DialogPrimaryText" Text="{Binding PrimaryText}" VerticalAlignment="Center"
+                       Classes.danger="{Binding PrimaryDanger}" />
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Panel>
+
+</UserControl>

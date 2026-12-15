@@ -1,0 +1,6 @@
+{
+  "version": "1.3.0",
+  "file": "AmongUsModInstaller.exe",
+  "sha256": "7038ad04314efea5133d613352059e743d472874bd6bb73e3a4f76dbfe310cc5",
+  "notes": "Among Us (Original) startet jetzt direkt im Launcher über Steam. Mods lassen sich in mehreren Versionen nebeneinander installieren und per Auswahl starten. Der Speicherort neuer Mods ist im Reiter Installieren wählbar. Unter den Mods führt „Öffnen“ zu Shadow Saloon im Browser. Das Zahnrad oben rechts öffnet die Einstellungen, dort auch die Willkommen-Seite und „Problem melden“. Downloads zeigen Größe, Tempo und Restzeit und lassen sich abbrechen. Ein zweiter Start holt das offene Fenster nach vorn. Auf kleinen Bildschirmen scrollt der Inhalt. Die Mods zeigen ihre Among-Us-Version. Beim ersten Start begrüßt dich der Launcher, erklärt kurz alles und richtet sich auf Wunsch fest ein (Startmenü, Desktop, Windows-Programmliste, dort auch wieder deinstallierbar). Meldungen in einfacher Sprache, Technisches unter „Details anzeigen“. Breiteres Fenster und bessere Kontraste."
+}

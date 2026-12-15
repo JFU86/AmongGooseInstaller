@@ -1,0 +1,197 @@
+<!-- Welcome at the first start and via Settings -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:AmongGooseInstaller.Core.Text;assembly=AmongGooseInstaller.Core"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:design="using:AmongGooseInstaller.App.Design"
+             mc:Ignorable="d"
+             d:DataContext="{x:Static design:DesignData.Welcome}" d:DesignWidth="680" d:DesignHeight="900"
+             xmlns:vm="using:AmongGooseInstaller.App.ViewModels"
+             xmlns:o="using:AmongGooseInstaller.App.Views.Overlays"
+             xmlns:sys="using:System"
+             x:Class="AmongGooseInstaller.App.Views.Overlays.WelcomeOverlay"
+             x:DataType="vm:WelcomeViewModel">
+  <UserControl.Styles>
+    <!-- Summary: green = recommendation, teal = own choice (class custom) -->
+    <Style Selector="Border#WelcomeSummary">
+      <Setter Property="Background" Value="#0F3DDC84" />
+      <Setter Property="BorderBrush" Value="#383DDC84" />
+    </Style>
+    <Style Selector="Border#WelcomeSummary TextBlock#WelcomeSummaryHead">
+      <Setter Property="Foreground" Value="#BFEAD1" />
+    </Style>
+    <Style Selector="Border#WelcomeSummary TextBlock.SummaryText">
+      <Setter Property="Foreground" Value="#D5EFE0" />
+    </Style>
+    <Style Selector="Border#WelcomeSummary Path.SummaryCheck">
+      <Setter Property="Stroke" Value="#3DDC84" />
+    </Style>
+    <Style Selector="Border#WelcomeSummary.custom">
+      <Setter Property="Background" Value="#0F3FE0D0" />
+      <Setter Property="BorderBrush" Value="#593FE0D0" />
+    </Style>
+    <Style Selector="Border#WelcomeSummary.custom TextBlock#WelcomeSummaryHead">
+      <Setter Property="Foreground" Value="#CDEEEA" />
+    </Style>
+    <Style Selector="Border#WelcomeSummary.custom TextBlock.SummaryText">
+      <Setter Property="Foreground" Value="#CDEEEA" />
+    </Style>
+    <Style Selector="Border#WelcomeSummary.custom Path.SummaryCheck">
+      <Setter Property="Stroke" Value="#3FE0D0" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel x:Name="Backdrop" Background="#B8050612">
+    <Border x:Name="WelcomeCard" KeyboardNavigation.TabNavigation="Cycle" MaxWidth="600" Margin="16" Padding="24,22"
+            VerticalAlignment="Center" HorizontalAlignment="Center" CornerRadius="16" BorderThickness="1" BorderBrush="#733FE0D0"
+            BoxShadow="{StaticResource DialogShadow}">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Color="#1C1F48" Offset="0" />
+          <GradientStop Color="#15183A" Offset="1" />
+        </LinearGradientBrush>
+      </Border.Background>
+      <!-- Grid instead of DockPanel: buttons come after the content in the tree, so tab and reading order are right -->
+      <Grid RowDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="Auto,*">
+          <Border Width="38" Height="38" CornerRadius="10" BorderThickness="1" VerticalAlignment="Top"
+                  Background="#1F3FE0D0" BorderBrush="#4D3FE0D0">
+            <Image Source="/Assets/logo-64.png" Width="24" Height="24" RenderOptions.BitmapInterpolationMode="HighQuality" />
+          </Border>
+          <TextBlock x:Name="WelcomeTitle" Grid.Column="1" Margin="12,0,0,0" FontSize="17" FontWeight="SemiBold"
+                     TextWrapping="Wrap" VerticalAlignment="Center" Text="{Binding Title}" />
+        </Grid>
+        <ScrollViewer Grid.Row="1" Theme="{StaticResource OverlayScroll}" Margin="0,0,-14,0" Focusable="False"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="0,0,14,0">
+            <TextBlock Margin="0,12,0,0" FontSize="13" TextWrapping="Wrap" Foreground="#C4C6E6"
+                       Text="{x:Static t:Strings.Welcome_Intro}" />
+
+            <!-- What the launcher does -->
+            <UniformGrid Columns="3" Margin="-4,10,-4,0">
+              <Border Margin="4" Padding="10,9" CornerRadius="10" BorderThickness="1" Background="{StaticResource InputBrush}"
+                      BorderBrush="{StaticResource LineStrongBrush}">
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                    <Viewbox Width="14" Height="14" Margin="0,0,6,0">
+                      <Canvas Width="24" Height="24">
+                        <Path Data="{StaticResource IconDownload}" Classes="IconPath" Stroke="{StaticResource CyanBrush}" StrokeThickness="2" />
+                      </Canvas>
+                    </Viewbox>
+                    <TextBlock Text="{x:Static t:Strings.Common_Install}" FontSize="12.5" FontWeight="SemiBold" />
+                  </StackPanel>
+                  <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"
+                             Text="{x:Static t:Strings.Welcome_Install_Sub}" />
+                </StackPanel>
+              </Border>
+              <Border Margin="4" Padding="10,9" CornerRadius="10" BorderThickness="1" Background="{StaticResource InputBrush}"
+                      BorderBrush="{StaticResource LineStrongBrush}">
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                    <Viewbox Width="13" Height="13" Margin="0,0,6,0">
+                      <Canvas Width="24" Height="24">
+                        <Path Data="{StaticResource IconPlay}" Fill="{StaticResource CyanBrush}" />
+                      </Canvas>
+                    </Viewbox>
+                    <TextBlock Text="{x:Static t:Strings.Common_Start}" FontSize="12.5" FontWeight="SemiBold" />
+                  </StackPanel>
+                  <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"
+                             Text="{x:Static t:Strings.Welcome_Start_Sub}" />
+                </StackPanel>
+              </Border>
+              <Border Margin="4" Padding="10,9" CornerRadius="10" BorderThickness="1" Background="{StaticResource InputBrush}"
+                      BorderBrush="{StaticResource LineStrongBrush}">
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                    <Viewbox Width="14" Height="14" Margin="0,0,6,0">
+                      <Canvas Width="16" Height="16">
+                        <Path Data="{StaticResource IconShield}" Classes="IconPath" Stroke="{StaticResource CyanBrush}" StrokeThickness="1.4" />
+                      </Canvas>
+                    </Viewbox>
+                    <TextBlock Text="{x:Static t:Strings.Welcome_Profile_Title}" FontSize="12.5" FontWeight="SemiBold" />
+                  </StackPanel>
+                  <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"
+                             Text="{x:Static t:Strings.Welcome_Profile_Sub}" />
+                </StackPanel>
+              </Border>
+            </UniformGrid>
+
+            <!-- Collapsed: what happens with the settings -->
+            <Border x:Name="WelcomeSummary" Margin="0,12,0,0" Padding="14,12" CornerRadius="12" BorderThickness="1"
+                    Classes.custom="{Binding IsCustom}" IsVisible="{Binding !AdvancedOpen}">
+              <StackPanel>
+                <TextBlock x:Name="WelcomeSummaryHead" Text="{Binding SummaryHead}" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,2" />
+                <ItemsControl x:Name="WelcomeSummaryLines" ItemsSource="{Binding SummaryLines}" Focusable="False">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="sys:String">
+                      <Grid Margin="0,6,0,0" ColumnDefinitions="Auto,*">
+                        <Path Classes="IconPath SummaryCheck" Data="{StaticResource IconCheck}" StrokeThickness="1.8"
+                              Width="16" Height="16" Margin="0,1,9,0" VerticalAlignment="Top" />
+                        <TextBlock Grid.Column="1" Classes="SummaryText" Text="{Binding}" FontSize="12.5" TextWrapping="Wrap" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button x:Name="WelcomeResetLink" Theme="{StaticResource LinkButton}" Margin="0,8,0,0" HorizontalAlignment="Left"
+                        Content="{x:Static t:Strings.Welcome_Reset}" IsVisible="{Binding IsCustom}"
+                        Command="{Binding ResetCommand}" AutomationProperties.Name="{x:Static t:Strings.Welcome_Reset}" />
+              </StackPanel>
+            </Border>
+
+            <ToggleButton x:Name="WelcomeAdvanced" Theme="{StaticResource AdvancedToggle}" Margin="0,12,0,0"
+                          IsChecked="{Binding AdvancedOpen}" AutomationProperties.Name="{x:Static t:Strings.Common_AdvancedOptionsFull}">
+              <TextBlock>
+                <Run Text="{x:Static t:Strings.Common_AdvancedOptions}" /><Run Text="{x:Static t:Strings.Common_ForAdvanced}" FontSize="12" FontWeight="Normal"
+                     Foreground="{StaticResource MutedBrush}" />
+              </TextBlock>
+            </ToggleButton>
+
+            <!-- Expanded: the four settings -->
+            <Border x:Name="WelcomeSettings" Margin="0,8,0,0" CornerRadius="12" BorderThickness="1" IsVisible="{Binding AdvancedOpen}"
+                    Background="{StaticResource InputBrush}" BorderBrush="{StaticResource LineStrongBrush}">
+              <StackPanel>
+                <CheckBox x:Name="WelcomeSetupCheck" AutomationProperties.Name="{x:Static t:Strings.Common_SetupLauncher}" Theme="{StaticResource SwitchBox}"
+                          Margin="12,11" IsChecked="{Binding SetupChecked}" IsEnabled="{Binding SetupEnabled}">
+                  <StackPanel>
+                    <TextBlock Text="{x:Static t:Strings.Common_SetupLauncher}" FontSize="13" />
+                    <TextBlock x:Name="WelcomeSetupSub" Text="{Binding SetupSub}" FontSize="12" TextWrapping="Wrap"
+                               Foreground="{StaticResource MutedBrush}" Margin="0,1,0,0" />
+                  </StackPanel>
+                </CheckBox>
+                <Border Height="1" Background="{StaticResource LineBrush}" />
+                <CheckBox x:Name="WelcomeDesktopCheck" AutomationProperties.Name="{x:Static t:Strings.Common_DesktopIcon}" Theme="{StaticResource SwitchBox}"
+                          Margin="56,11,12,11" IsChecked="{Binding DesktopChecked}" IsEnabled="{Binding DesktopEnabled}">
+                  <StackPanel>
+                    <TextBlock Text="{x:Static t:Strings.Common_DesktopIcon}" FontSize="13" />
+                    <TextBlock Text="{x:Static t:Strings.Common_DesktopIconSub}" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1,0,0" />
+                  </StackPanel>
+                </CheckBox>
+                <Border Height="1" Background="{StaticResource LineBrush}" />
+                <o:LocationRow x:Name="WelcomeLocation" DataContext="{Binding Location}" />
+                <Border Height="1" Background="{StaticResource LineBrush}" />
+                <CheckBox x:Name="WelcomeModShortcutCheck" AutomationProperties.Name="{x:Static t:Strings.Common_ModShortcut}"
+                          Theme="{StaticResource SwitchBox}" Margin="12,11" IsChecked="{Binding ModShortcutChecked}">
+                  <StackPanel>
+                    <TextBlock Text="{x:Static t:Strings.Common_ModShortcut}" FontSize="13" />
+                    <TextBlock Text="{x:Static t:Strings.Welcome_ModShortcut_Sub}" FontSize="12"
+                               TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,1,0,0" />
+                  </StackPanel>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+        <Grid Grid.Row="2" Margin="0,16,0,0" ColumnDefinitions="*,Auto">
+          <TextBlock x:Name="WelcomeHint" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"
+                     Foreground="{StaticResource MutedBrush}" IsVisible="{Binding AdvancedOpen}"
+                     Text="{x:Static t:Strings.Welcome_Hint}" />
+          <Button x:Name="WelcomeGo" Grid.Column="1" Theme="{StaticResource PrimarySmallButton}" Height="42"
+                  IsEnabled="{Binding GoEnabled}" Command="{Binding GoCommand}" AutomationProperties.Name="{x:Static t:Strings.Welcome_Go}">
+            <TextBlock Text="{x:Static t:Strings.Welcome_Go}" Margin="14,0" VerticalAlignment="Center" />
+          </Button>
+        </Grid>
+      </Grid>
+    </Border>
+  </Panel>
+</UserControl>

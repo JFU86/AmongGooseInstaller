@@ -1,0 +1,81 @@
+<!--
+  Colors, fonts, icons and shadows.
+  The UiFont font is set by App.axaml.cs (Segoe UI on Windows, Inter otherwise).
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- ── Colors ─────────────────────────────────────────────────────────── -->
+  <SolidColorBrush x:Key="BgBrush"          Color="#0B0C1E" />
+  <SolidColorBrush x:Key="InputBrush"       Color="#121433" />
+  <SolidColorBrush x:Key="LineBrush"        Color="#12FFFFFF" />
+  <SolidColorBrush x:Key="LineStrongBrush"  Color="#1FFFFFFF" />
+  <SolidColorBrush x:Key="TextBrush"        Color="#ECEDFA" />
+  <SolidColorBrush x:Key="MutedBrush"       Color="#9497BF" />
+  <SolidColorBrush x:Key="FaintBrush"       Color="#63668F" />
+  <SolidColorBrush x:Key="RedBrush"         Color="#FF4757" />
+  <SolidColorBrush x:Key="CyanBrush"        Color="#3FE0D0" />
+  <SolidColorBrush x:Key="CyanBorderBrush"  Color="#8C3FE0D0" />
+  <SolidColorBrush x:Key="AmberBrush"       Color="#F5B942" />
+  <SolidColorBrush x:Key="GreenBrush"       Color="#3DDC84" />
+  <!-- Red for text and icons in the menu: bright enough also on the highlighted entry (4.9 : 1) -->
+  <SolidColorBrush x:Key="MenuRedBrush"     Color="#FF8A93" />
+  <!-- Secondary text in the menu: readable also on the highlighted entry (5.1 : 1) -->
+  <SolidColorBrush x:Key="MenuSubBrush"     Color="#ABAED6" />
+  <!-- Border of select boxes (contrast 1.4.11) -->
+  <SolidColorBrush x:Key="FieldBorderBrush" Color="#7478A8" />
+
+  <!-- Avalonia: points without % would be absolute pixels, hence 0%/100% instead of 0/1 -->
+  <LinearGradientBrush x:Key="CardBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Color="#171A3D" Offset="0" />
+    <GradientStop Color="#15183A" Offset="1" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="CyanBarBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+    <GradientStop Color="#12A89C" Offset="0" />
+    <GradientStop Color="#3FE0D0" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="GreenBarBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+    <GradientStop Color="#22A866" Offset="0" />
+    <GradientStop Color="#3DDC84" Offset="1" />
+  </LinearGradientBrush>
+
+  <!-- UiFont: see App.axaml.cs. Monospace for paths and details; on Linux the default font applies -->
+  <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
+  <!-- Base font size: the system message font size (12 px with Segoe UI 9 pt). Avalonia/Fluent would otherwise use 14 px; the main window sets FontSize to this value -->
+  <x:Double x:Key="UiFontSize">12</x:Double>
+
+  <!-- ── Shadows (as BoxShadow) ─────────────────────── -->
+  <!-- Dialog cards: BlurRadius 40, ShadowDepth 12 (direction 315°), Opacity 0.6 -->
+  <BoxShadows x:Key="DialogShadow">8.5 8.5 40 0 #99000000</BoxShadows>
+
+  <!-- ── Icons (paths on the 24 or 16 grid) ─────────────────────── -->
+  <StreamGeometry x:Key="IconDownload">M12,3 V15 M7,10.5 L12,15.5 L17,10.5 M4.5,20 H19.5</StreamGeometry>
+  <StreamGeometry x:Key="IconRefresh">M4,12 A8,8 0 1 0 6.4,6.3 M4,4 V8.5 H8.5</StreamGeometry>
+  <StreamGeometry x:Key="IconPackage">M12,2.8 L20,7 V17 L12,21.2 L4,17 V7 Z M4,7 L12,11.2 L20,7 M12,11.2 V21.2</StreamGeometry>
+  <StreamGeometry x:Key="IconWrench">M14.7,6.3 A1,1 0 0 0 14.7,7.7 L16.3,9.3 A1,1 0 0 0 17.7,9.3 L21.47,5.53 A6,6 0 0 1 13.53,13.47 L6.62,20.38 A2.12,2.12 0 0 1 3.62,17.38 L10.53,10.47 A6,6 0 0 1 18.47,2.53 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconRepair">M4,12 A8,8 0 0 1 18,6.7 M20,12 A8,8 0 0 1 6,17.3 M18,3 V7 H14 M6,21 V17 H10</StreamGeometry>
+  <StreamGeometry x:Key="IconChevron">M4,6 L8,10 L12,6</StreamGeometry>
+  <StreamGeometry x:Key="IconCheck">M3.5,8.5 L6.5,11.5 L12.5,5</StreamGeometry>
+  <StreamGeometry x:Key="IconCalendar">M4,3 H12 A2,2 0 0 1 14,5 V12 A2,2 0 0 1 12,14 H4 A2,2 0 0 1 2,12 V5 A2,2 0 0 1 4,3 Z M2,6.5 H14 M5.5,1.8 V4.2 M10.5,1.8 V4.2</StreamGeometry>
+  <StreamGeometry x:Key="IconStatusInfo">M14.2,8 A6.2,6.2 0 1 1 1.8,8 A6.2,6.2 0 1 1 14.2,8 Z M8,7.2 V11.2 M8,4.8 V4.9</StreamGeometry>
+  <StreamGeometry x:Key="IconStatusOk">M14.2,8 A6.2,6.2 0 1 1 1.8,8 A6.2,6.2 0 1 1 14.2,8 Z M5.2,8.3 L7.2,10.3 L10.8,6.3</StreamGeometry>
+  <StreamGeometry x:Key="IconStatusError">M14.2,8 A6.2,6.2 0 1 1 1.8,8 A6.2,6.2 0 1 1 14.2,8 Z M5.8,5.8 L10.2,10.2 M10.2,5.8 L5.8,10.2</StreamGeometry>
+  <StreamGeometry x:Key="IconStatusBusy">M8,1.8 A6.2,6.2 0 1 1 1.8,8</StreamGeometry>
+
+  <!-- ── Launcher: icons ─────────────────────────────────────────────────── -->
+  <StreamGeometry x:Key="IconPlay">M7,4.5 V19.5 A1,1 0 0 0 8.5,20.36 L21,12.86 A1,1 0 0 0 21,11.14 L8.5,3.64 A1,1 0 0 0 7,4.5 Z</StreamGeometry>
+
+  <!-- ── Icons for uninstaller and dialogs ────────────────────────────────── -->
+  <StreamGeometry x:Key="IconTrash">M4,7 H20 M10,11 V17 M14,11 V17 M6,7 L7,19 A2,2 0 0 0 9,21 H15 A2,2 0 0 0 17,19 L18,7 M9,7 V4 H15 V7</StreamGeometry>
+  <StreamGeometry x:Key="IconFolder">M3,7 A2,2 0 0 1 5,5 H9 L11,7 H19 A2,2 0 0 1 21,9 V17 A2,2 0 0 1 19,19 H5 A2,2 0 0 1 3,17 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconLink">M10,14 A4,4 0 0 0 15.7,14 L18.7,11 A4,4 0 0 0 13,5.3 L12,6.3 M14,10 A4,4 0 0 0 8.3,10 L5.3,13 A4,4 0 0 0 11,18.7 L12,17.7</StreamGeometry>
+  <StreamGeometry x:Key="IconFile">M5,4 H15 L19,8 V20 H5 Z M14,4 V9 H19 M9,14 H15 M9,17 H15</StreamGeometry>
+  <StreamGeometry x:Key="IconWarn">M8,1.8 L14.6,13.4 H1.4 Z M8,6.4 V9.6 M8,11.4 V11.5</StreamGeometry>
+  <StreamGeometry x:Key="IconShield">M8,1.8 L2.8,3.9 V7.6 C2.8,10.8 5,13 8,14.2 C11,13 13.2,10.8 13.2,7.6 V3.9 Z M5.6,8 L7.3,9.7 L10.5,6.3</StreamGeometry>
+
+  <!-- Gear (settings), 24 grid -->
+  <StreamGeometry x:Key="IconGear">M12.22,2 H11.78 A2,2 0 0 0 9.78,4 V4.18 A2,2 0 0 1 8.78,5.91 L8.35,6.16 A2,2 0 0 1 6.35,6.16 L6.2,6.08 A2,2 0 0 0 3.47,6.81 L3.25,7.19 A2,2 0 0 0 3.98,9.92 L4.13,10.02 A2,2 0 0 1 5.13,11.74 V12.25 A2,2 0 0 1 4.13,13.99 L3.98,14.08 A2,2 0 0 0 3.25,16.81 L3.47,17.19 A2,2 0 0 0 6.2,17.92 L6.35,17.84 A2,2 0 0 1 8.35,17.84 L8.78,18.09 A2,2 0 0 1 9.78,19.82 V20 A2,2 0 0 0 11.78,22 H12.22 A2,2 0 0 0 14.22,20 V19.82 A2,2 0 0 1 15.22,18.09 L15.65,17.84 A2,2 0 0 1 17.65,17.84 L17.8,17.92 A2,2 0 0 0 20.53,17.19 L20.75,16.8 A2,2 0 0 0 20.02,14.07 L19.87,13.99 A2,2 0 0 1 18.87,12.25 V11.75 A2,2 0 0 1 19.87,10.01 L20.02,9.92 A2,2 0 0 0 20.75,7.19 L20.53,6.81 A2,2 0 0 0 17.8,6.08 L17.65,6.16 A2,2 0 0 1 15.65,6.16 L15.22,5.91 A2,2 0 0 1 14.22,4.18 V4 A2,2 0 0 0 12.22,2 Z M15,12 A3,3 0 1 1 9,12 A3,3 0 1 1 15,12 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconMore">M3,12 A2,2 0 1 0 7,12 A2,2 0 1 0 3,12 Z M10,12 A2,2 0 1 0 14,12 A2,2 0 1 0 10,12 Z M17,12 A2,2 0 1 0 21,12 A2,2 0 1 0 17,12 Z</StreamGeometry>
+
+</ResourceDictionary>

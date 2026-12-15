@@ -1,0 +1,2 @@
+A 1.0|A 1.0|<null>|<null>|<null>|true|<null>|A 1.0|1.0
+B|B "x" 2|<null>|<null>|<null>|false|D:\Mods|B|2
