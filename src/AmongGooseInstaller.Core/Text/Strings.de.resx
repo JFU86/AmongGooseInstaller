@@ -490,6 +490,12 @@ Nur für dein Benutzerkonto, ohne Admin-Rechte.</value>
   <data name="Mod_Version_Name" xml:space="preserve">
     <value>Version wählen: {0}</value>
   </data>
+  <data name="Mod_Guide_Tip" xml:space="preserve">
+    <value>Anleitung im Browser öffnen</value>
+  </data>
+  <data name="Mod_Guide_Name" xml:space="preserve">
+    <value>Anleitung im Browser öffnen: {0}</value>
+  </data>
   <data name="Mod_More_Tip" xml:space="preserve">
     <value>Weitere Aktionen</value>
   </data>

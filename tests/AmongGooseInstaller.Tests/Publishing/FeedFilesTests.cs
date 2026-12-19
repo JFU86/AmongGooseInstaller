@@ -71,6 +71,26 @@ public class FeedFilesTests
         Assert.Equal(["Shadow Saloon"], catalog.Links.Select(l => l.Name));
     }
 
+    /// <summary>The addresses of the guides in the feed and the template lead to files that exist in <c>guides/</c>.</summary>
+    [Theory]
+    [InlineData("feed/mods.json")]
+    [InlineData("publishing/mods.example.json")]
+    public void Every_Mod_Has_A_Guide_That_Lies_In_The_Repo(string list)
+    {
+        const string pages = "https://jfu86.github.io/AmongGooseInstaller/";
+        using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(RepoRoot(), list)));
+
+        string[] guides = doc.RootElement.GetProperty("entries").EnumerateArray()
+            .Where(e => e.GetProperty("kind").GetString() == "mod").Select(e => e.GetProperty("guide").GetString()!).ToArray();
+
+        Assert.Equal(2, guides.Length);
+        Assert.All(guides, g =>
+        {
+            Assert.StartsWith(pages + "guides/", g, StringComparison.Ordinal);
+            Assert.True(File.Exists(Path.Combine(RepoRoot(), g[pages.Length..])), g);
+        });
+    }
+
     [Fact]
     public void The_Feed_Launcher_Is_1_3_0_So_That_2_x_Finds_No_Update_Before_The_Release()
     {

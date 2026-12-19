@@ -315,6 +315,23 @@ public class MainWindowViewTests
     }
 
     [AvaloniaFact]
+    public void The_Book_Button_Opens_The_Guide_And_Is_Missing_Without_One()
+    {
+        BindingErrors.Start();
+        using var s = new ViewScene().WithRows().WithVersions().Show();
+        var rows = ViewScene.All<ModRowView>(s.Window).ToList();
+
+        // Original and Town Of Us have no guide; TOR (update) and GMIA (two versions) are the rows with the most buttons
+        Assert.Equal([false, true, true, false], rows.Select(r => ViewScene.FindIn<Button>(r, "GuideButton").IsEffectivelyVisible));
+        var button = ViewScene.FindIn<Button>(rows[2], "GuideButton");
+        Assert.Equal("Anleitung im Browser öffnen: Among Us The Other Roles GMIA", ViewScene.NameOf(button));
+        s.Click(button);
+        Assert.Equal(["https://example.org/gmia.html"], s.Test.Shell.Opened);
+        ViewShots.Save(s.Window, "25-play-guide", "Rows with a guide");
+        BindingErrors.AssertNone();
+    }
+
+    [AvaloniaFact]
     public void Mod_Menu_And_Version_Menu_Show_Their_Entries()
     {
         BindingErrors.Start();

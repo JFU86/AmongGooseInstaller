@@ -65,6 +65,7 @@ public sealed partial class ModRowViewModel : ObservableObject
     public bool HasSubText => Entry.HasSubText;
     public string? SubText => Entry.SubText;
     public string? SubLinkText => Entry.SubLinkText;
+    public bool HasGuide => Entry.GuideUri != null;
 
     /// <summary>Buttons of the row other than the menu are locked during work.</summary>
     public bool CanAct => _busy.CanAct;
@@ -125,6 +126,13 @@ public sealed partial class ModRowViewModel : ObservableObject
     private void SubLink()
     {
         if (Entry.SubLinkUri != null) _owner.OpenUri(Entry.SubLinkUri);
+    }
+
+    /// <summary>Guide of the mod in the browser (also during work).</summary>
+    [RelayCommand]
+    private void OpenGuide()
+    {
+        if (Entry.GuideUri != null) _owner.OpenUri(Entry.GuideUri);
     }
 
     [RelayCommand]

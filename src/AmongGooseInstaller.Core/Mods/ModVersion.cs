@@ -15,6 +15,7 @@ public sealed partial class ModVersion
     public string? Sha256 { get; set; }  // optional: checksum of the ZIP (64 hex characters); if missing, no check is made
     public string? AmongUs { get; set; } // optional: Among Us version the mod runs on, e.g. "2026.12.1"
     public string? Icon { get; set; }    // optional: key of a built-in image of the mod ("tor", "gmia"), the same on all versions
+    public string? Guide { get; set; }   // optional: https address of a guide for the mod, the same on all versions
 
     /// <summary>Display version: the appended version part of the name ("1.4.1"), otherwise the whole name.</summary>
     public string VersionLabel

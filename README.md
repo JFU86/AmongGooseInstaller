@@ -80,7 +80,8 @@ ID in `mods.json`.
 **`mods.json`** (schema 1, in the repo at `feed\mods.json`, template `publishing\mods.example.json`) has a list `entries`; each entry is a mod
 or a link:
 - `"kind": "mod"`: `folder` (required), `icon` (`tor` or `gmia`; if missing, the assignment by folder name applies; images
-  never come from the network) and `versions`, newest version first. Per version `version` and `drive` (required,
+  never come from the network), `guide` (optional, absolute `https://` address of a guide for the mod; the row then shows a
+  book button that opens it in the browser; an unusable address only hides the button) and `versions`, newest version first. Per version `version` and `drive` (required,
   file ID or share link of the ZIP) and optionally `sha256` (SHA-256 of the ZIP, 64 hex characters), `amongUs` (the
   Among Us version the mod belongs to) and `date`. There is no text per version.
 - `"kind": "link"`: `name` and `url` (required, absolute `https://` address) and optionally `text_de` and `text_en` (line under the
@@ -105,6 +106,11 @@ allowed, unknown fields and other `kind` values are skipped, `schema` is read bu
 A version is rejected if `version` does not consist only of digits and dots (`4.8.1`), occurs twice in the same mod,
 `drive` is not a usable file ID or share link, or `sha256` does not have 64 hex characters.
 A link is skipped if `url` is not an absolute `https://` address or its `name` (ignoring case) is already taken.
+
+**Guides:** `guides\tor.html` and `guides\gmia.html` are German guides for the mods (one file each, images included). They are
+served by GitHub Pages (repo settings → Pages → "Deploy from a branch", branch `main`, folder `/ (root)`) under
+`https://jfu86.github.io/AmongGooseInstaller/guides/`; the addresses are in `mods.json`. They are generated outside the repo,
+so do not edit them by hand. Their graphics come from The Other Roles and The Other Roles GMIA (GPL-3.0).
 
 ### 2. Building the project
 
@@ -286,6 +292,8 @@ begins. The user folder appears as `%USERPROFILE%`.
     visible and startable, only the "Install" tab is locked with a hint.
   - If Steam is missing entirely: chip "Steam not installed", button **Download Steam**.
 - The mods follow the original **by name**, the same before and after `mods.json` has loaded, so no row jumps.
+- A mod with a guide (`guide` in `mods.json`) has a **book button** in its row, also while it is not installed. It opens the
+  guide in the browser. Without the list (no internet) the button is missing.
 - Each mod appears as one row: **Installed**, **Update available** or **Not installed**.
   For an installed version the hint shows its version number and the Among Us version it
   is based on (read from the mod's game files), e.g. "Version 4.8.0 · Among Us 2024.11.26".

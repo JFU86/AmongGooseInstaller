@@ -46,6 +46,9 @@ public sealed class ModEntry
     public string DisplayName { get; private init; } = "";
     public ModVersion? Latest { get; private init; }        // null if the mod is not in the list
 
+    /// <summary>Address of the guide from <c>mods.json</c> or null; also there for a mod that is not installed.</summary>
+    public string? GuideUri => Latest?.Guide;
+
     /// <summary>Installed copies, newest version first.</summary>
     public List<InstalledMod> Copies { get; } = [];
     public InstalledMod? Selected { get; private set; }

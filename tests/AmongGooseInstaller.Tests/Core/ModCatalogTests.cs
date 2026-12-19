@@ -89,6 +89,20 @@ public class ModCatalogTests
         Assert.Equal("Seite", Assert.Single(catalog.Links).Name);
     }
 
+    [Theory]
+    [InlineData("\" https://example.org/guide.html \"", "https://example.org/guide.html")]
+    [InlineData("\"http://example.org/guide.html\"", null)]
+    [InlineData("\"guide.html\"", null)]
+    [InlineData("5", null)]
+    [InlineData("null", null)]
+    public void A_Guide_Applies_To_All_Versions_And_An_Unusable_One_Only_Drops_The_Guide(string value, string? expected)
+    {
+        var catalog = ModCatalog.Parse(File(Mod(Tor, Version("4.8.1") + "," + Version("4.8.0"), ",\"guide\":" + value)));
+
+        Assert.Empty(catalog.Rejected);
+        Assert.Equal([expected, expected], catalog.Versions.Select(v => v.Guide));
+    }
+
     [Fact]
     public void Old_Notes_Field_Is_Ignored()
     {

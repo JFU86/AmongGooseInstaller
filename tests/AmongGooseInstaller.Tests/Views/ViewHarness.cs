@@ -68,9 +68,9 @@ internal sealed class ViewScene : IDisposable
 {
     private const string Tor = "Among Us The Other Roles", Gmia = "Among Us The Other Roles GMIA", Tou = "Among Us Town Of Us";
     public static readonly ModVersion Tor480 = new() { Name = Tor + " 4.8.0", Folder = Tor, Drive = "scene-tor-480-zip", Date = "2026-10-02" };
-    public static readonly ModVersion Tor481 = new() { Name = Tor + " 4.8.1", Folder = Tor, Drive = "scene-tor-481-zip", Date = "2026-12-01", AmongUs = "2026.12.1" };
+    public static readonly ModVersion Tor481 = new() { Name = Tor + " 4.8.1", Folder = Tor, Drive = "scene-tor-481-zip", Date = "2026-12-01", AmongUs = "2026.12.1", Guide = "https://example.org/tor.html" };
     public static readonly ModVersion Gmia140 = new() { Name = Gmia + " 1.4.0", Folder = Gmia, Drive = "scene-gmia-140-zip", Date = "2026-05-01" };
-    public static readonly ModVersion Gmia141 = new() { Name = Gmia + " 1.4.1", Folder = Gmia, Drive = "scene-gmia-141-zip", Date = "2026-07-11" };
+    public static readonly ModVersion Gmia141 = new() { Name = Gmia + " 1.4.1", Folder = Gmia, Drive = "scene-gmia-141-zip", Date = "2026-07-11", Guide = "https://example.org/gmia.html" };
     public static readonly ModVersion Tou520 = new() { Name = Tou + " 5.2.0", Folder = Tou, Drive = "scene-tou-520-zip", Date = "2026-11-20" };
     public static IReadOnlyList<ModVersion> Versions => [Tor481, Tor480, Gmia141, Gmia140, Tou520];
 
