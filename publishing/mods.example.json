@@ -5,7 +5,8 @@
       "kind": "mod",
       "folder": "Among Us The Other Roles",
       "icon": "tor",
-      "guide": "https://jfu86.github.io/AmongGooseInstaller/guides/tor.html",
+      "guide_de": "https://jfu86.github.io/AmongGooseInstaller/guides/tor-de.html",
+      "guide_en": "https://jfu86.github.io/AmongGooseInstaller/guides/tor-en.html",
       "versions": [
         {
           "version": "4.8.1",
@@ -26,7 +27,8 @@
       "kind": "mod",
       "folder": "Among Us The Other Roles GMIA",
       "icon": "gmia",
-      "guide": "https://jfu86.github.io/AmongGooseInstaller/guides/gmia.html",
+      "guide_de": "https://jfu86.github.io/AmongGooseInstaller/guides/gmia-de.html",
+      "guide_en": "https://jfu86.github.io/AmongGooseInstaller/guides/gmia-en.html",
       "versions": [
         {
           "version": "1.4.1",

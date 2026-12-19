@@ -75,15 +75,17 @@ public class FeedFilesTests
     [Theory]
     [InlineData("feed/mods.json")]
     [InlineData("publishing/mods.example.json")]
-    public void Every_Mod_Has_A_Guide_That_Lies_In_The_Repo(string list)
+    public void Every_Mod_Has_A_German_And_An_English_Guide_That_Lie_In_The_Repo(string list)
     {
         const string pages = "https://jfu86.github.io/AmongGooseInstaller/";
         using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(RepoRoot(), list)));
 
         string[] guides = doc.RootElement.GetProperty("entries").EnumerateArray()
-            .Where(e => e.GetProperty("kind").GetString() == "mod").Select(e => e.GetProperty("guide").GetString()!).ToArray();
+            .Where(e => e.GetProperty("kind").GetString() == "mod")
+            .SelectMany(e => new[] { e.GetProperty("guide_de").GetString()!, e.GetProperty("guide_en").GetString()! }).ToArray();
 
-        Assert.Equal(2, guides.Length);
+        Assert.Equal(4, guides.Distinct().Count());
+        Assert.Equal(["-de.html", "-en.html", "-de.html", "-en.html"], guides.Select(g => g[^8..]));
         Assert.All(guides, g =>
         {
             Assert.StartsWith(pages + "guides/", g, StringComparison.Ordinal);

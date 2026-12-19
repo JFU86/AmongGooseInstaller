@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using AmongGooseInstaller.Core.Text;
 
 namespace AmongGooseInstaller.Core.Mods;
 
@@ -15,7 +16,10 @@ public sealed partial class ModVersion
     public string? Sha256 { get; set; }  // optional: checksum of the ZIP (64 hex characters); if missing, no check is made
     public string? AmongUs { get; set; } // optional: Among Us version the mod runs on, e.g. "2026.12.1"
     public string? Icon { get; set; }    // optional: key of a built-in image of the mod ("tor", "gmia"), the same on all versions
-    public string? Guide { get; set; }   // optional: https address of a guide for the mod, the same on all versions
+    public string? GuideDe { get; set; } // optional: https address of the German guide for the mod, the same on all versions
+    public string? GuideEn { get; set; } // optional: https address of the English guide, likewise
+    /// <summary>Address of the guide in the language in use; if that one is missing, the other one; null without a guide.</summary>
+    public string? LocalizedGuide => UiLanguage.IsGerman ? GuideDe ?? GuideEn : GuideEn ?? GuideDe;
 
     /// <summary>Display version: the appended version part of the name ("1.4.1"), otherwise the whole name.</summary>
     public string VersionLabel

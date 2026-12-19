@@ -127,7 +127,7 @@
                   AutomationProperties.Name="{Binding DisplayName, StringFormat={x:Static t:Strings.Mod_Version_Name}}">
             <TextBlock Text="{Binding SelectedLabel}" VerticalAlignment="Center" />
           </Button>
-          <!-- Guide of the mod (mods.json, "guide"), also for a mod that is not installed -->
+          <!-- Guide of the mod (mods.json, "guide_de" and "guide_en"), also for a mod that is not installed -->
           <Button x:Name="GuideButton" Theme="{StaticResource MoreButton}" Margin="8,0,0,0"
                   ToolTip.Tip="{x:Static t:Strings.Mod_Guide_Tip}" IsVisible="{Binding HasGuide}" Command="{Binding OpenGuideCommand}"
                   AutomationProperties.Name="{Binding DisplayName, StringFormat={x:Static t:Strings.Mod_Guide_Name}}">

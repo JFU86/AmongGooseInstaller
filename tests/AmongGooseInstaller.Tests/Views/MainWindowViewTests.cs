@@ -326,7 +326,7 @@ public class MainWindowViewTests
         var button = ViewScene.FindIn<Button>(rows[2], "GuideButton");
         Assert.Equal("Anleitung im Browser öffnen: Among Us The Other Roles GMIA", ViewScene.NameOf(button));
         s.Click(button);
-        Assert.Equal(["https://example.org/gmia.html"], s.Test.Shell.Opened);
+        Assert.Equal(["https://example.org/gmia-de.html"], s.Test.Shell.Opened);
         ViewShots.Save(s.Window, "25-play-guide", "Rows with a guide");
         BindingErrors.AssertNone();
     }

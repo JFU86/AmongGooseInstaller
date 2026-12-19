@@ -97,10 +97,11 @@ public class ModCatalogTests
     [InlineData("null", null)]
     public void A_Guide_Applies_To_All_Versions_And_An_Unusable_One_Only_Drops_The_Guide(string value, string? expected)
     {
-        var catalog = ModCatalog.Parse(File(Mod(Tor, Version("4.8.1") + "," + Version("4.8.0"), ",\"guide\":" + value)));
+        var catalog = ModCatalog.Parse(File(Mod(Tor, Version("4.8.1") + "," + Version("4.8.0"), ",\"guide_de\":" + value + ",\"guide_en\":" + value)));
 
         Assert.Empty(catalog.Rejected);
-        Assert.Equal([expected, expected], catalog.Versions.Select(v => v.Guide));
+        Assert.Equal([expected, expected], catalog.Versions.Select(v => v.GuideDe));
+        Assert.Equal([expected, expected], catalog.Versions.Select(v => v.GuideEn));
     }
 
     [Fact]

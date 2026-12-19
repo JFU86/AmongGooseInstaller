@@ -491,7 +491,7 @@ Only for your user account, no admin rights needed.</value>
     <value>Choose version: {0}</value>
   </data>
   <data name="Mod_Guide_Tip" xml:space="preserve">
-    <value>Open the guide in the browser (in German)</value>
+    <value>Open the guide in the browser</value>
   </data>
   <data name="Mod_Guide_Name" xml:space="preserve">
     <value>Open the guide in the browser: {0}</value>

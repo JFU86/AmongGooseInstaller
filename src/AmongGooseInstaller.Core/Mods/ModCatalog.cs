@@ -148,8 +148,7 @@ public sealed partial class ModCatalog
         string? icon = TryText(entry, "icon", out error);
         if (error != null) { rejected.Add(string.Format(Strings.ModCatalog_Rejected, where, error)); return; }
         // Optional addition: an unusable address only hides the guide instead of dropping the whole mod
-        string? guide = TryText(entry, "guide", out _);
-        guide = IsHttps(guide) ? guide!.Trim() : null;
+        string? guideDe = ReadGuide(entry, "guide_de"), guideEn = ReadGuide(entry, "guide_en");
 
         if (!TryGet(entry, "versions", out JsonElement versionList) || versionList.ValueKind != JsonValueKind.Array)
         {
@@ -164,7 +163,7 @@ public sealed partial class ModCatalog
         {
             index++;
             string at = string.Format(Strings.ModCatalog_Where_Version, where, index.ToString(System.Globalization.CultureInfo.InvariantCulture));
-            ModVersion? version = ReadVersion(item, folder!, icon, guide, seen, out string? problem);
+            ModVersion? version = ReadVersion(item, folder!, icon, guideDe, guideEn, seen, out string? problem);
             if (version == null) rejected.Add(string.Format(Strings.ModCatalog_Rejected, at, problem));
             else versions.Add(version);
         }
@@ -178,7 +177,13 @@ public sealed partial class ModCatalog
         mods.Add(new CatalogMod(folder!, string.IsNullOrWhiteSpace(icon) ? null : icon.Trim(), versions));
     }
 
-    private static ModVersion? ReadVersion(JsonElement item, string folder, string? icon, string? guide, HashSet<string> seen, out string? problem)
+    private static string? ReadGuide(JsonElement entry, string field)
+    {
+        string? uri = TryText(entry, field, out _);
+        return IsHttps(uri) ? uri!.Trim() : null;
+    }
+
+    private static ModVersion? ReadVersion(JsonElement item, string folder, string? icon, string? guideDe, string? guideEn, HashSet<string> seen, out string? problem)
     {
         problem = null;
         if (item.ValueKind != JsonValueKind.Object) { problem = Strings.ModCatalog_Problem_NotObject; return null; }
@@ -219,7 +224,8 @@ public sealed partial class ModCatalog
             AmongUs = string.IsNullOrWhiteSpace(amongUs) ? null : amongUs.Trim(),
             Date = date,
             Icon = string.IsNullOrWhiteSpace(icon) ? null : icon.Trim(),
-            Guide = guide,
+            GuideDe = guideDe,
+            GuideEn = guideEn,
         };
         return result;
     }

@@ -143,6 +143,27 @@ public class LanguageTests
     }
 
     [Fact]
+    public void Guide_Follows_The_Language_And_Falls_Back_To_The_Other()
+    {
+        ModVersion both = new() { Name = "A 1", Folder = "A", Drive = "x", GuideDe = "de", GuideEn = "en" };
+        ModVersion german = new() { Name = "A 1", Folder = "A", Drive = "x", GuideDe = "de" };
+        ModVersion english = new() { Name = "A 1", Folder = "A", Drive = "x", GuideEn = "en" };
+        ModVersion none = new() { Name = "A 1", Folder = "A", Drive = "x" };
+        ModVersion[] all = [both, german, english, none];
+        try
+        {
+            UiLanguage.Apply("de");
+            Assert.Equal(["de", "de", "en", null], all.Select(v => v.LocalizedGuide));
+            UiLanguage.Apply("en");
+            Assert.Equal(["en", "de", "en", null], all.Select(v => v.LocalizedGuide));
+        }
+        finally
+        {
+            UiLanguage.Apply(UiLanguage.German);
+        }
+    }
+
+    [Fact]
     public void Link_Shows_The_Line_Of_The_Language_And_Falls_Back_To_The_Other()
     {
         const string json = """
