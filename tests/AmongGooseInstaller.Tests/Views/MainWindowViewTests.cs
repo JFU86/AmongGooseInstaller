@@ -369,6 +369,8 @@ public class MainWindowViewTests
         var copyNames = menu.Items.OfType<MenuItem>().Take(2).Select(i => AutomationProperties.GetName(i)).ToList();
         Assert.All(copyNames, n => Assert.Matches(@"^\S.*, installiert \d{4}-\d{2}-\d{2}(, gewählt)?$", n));
         Assert.Single(copyNames, n => n!.EndsWith(", gewählt", StringComparison.Ordinal));
+        // Each copy entry hands its copy to the command (without it the click selects nothing)
+        Assert.Equal(((ModRowViewModel)rows[2].DataContext!).CopyItems.Select(c => (object)c.Copy), menu.Items.OfType<MenuItem>().Take(2).Select(i => i.CommandParameter));
         ShotOfMenu(menu, "32-menu-versions", "Version menu");
         menu.Close();
         ViewScene.Pump();

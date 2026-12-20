@@ -152,7 +152,7 @@ public partial class ModRowView : UserControl
                     Text = copy.When, FontSize = 12, VerticalAlignment = VerticalAlignment.Center,
                     Foreground = Brush("MenuSubBrush"),
                 });
-            var item = new MenuItem { Header = header, Command = copy.SelectCommand, Theme = ItemTheme() };
+            var item = new MenuItem { Header = header, Command = copy.SelectCommand, CommandParameter = copy.Copy, Theme = ItemTheme() };
             AutomationProperties_SetName(item, CopyItemName(copy));
             if (copy.IsSelected) item.Icon = Icon("IconCheck", "CyanBrush");
             menu.Items.Add(item);

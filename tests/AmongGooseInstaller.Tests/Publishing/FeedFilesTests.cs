@@ -94,14 +94,19 @@ public class FeedFilesTests
     }
 
     [Fact]
-    public void The_Feed_Launcher_Is_1_3_0_So_That_2_x_Finds_No_Update_Before_The_Release()
+    public void The_Windows_And_Linux_Feed_Launchers_Name_Their_File_And_The_Same_Version()
     {
-        LauncherManifest manifest = LauncherUpdate.Parse(Feed("launcher.json"));
+        LauncherManifest windows = LauncherUpdate.Parse(Feed("launcher.json"));
+        LauncherManifest linux = LauncherUpdate.Parse(Feed("launcher-linux.json"));
 
-        Assert.Equal("1.3.0", manifest.Version);
-        Assert.Equal("AmongUsModInstaller.exe", manifest.File);
-        Assert.False(string.IsNullOrWhiteSpace(manifest.Sha256));
-        Assert.True(Version.Parse(manifest.Version!) < new Version(2, 0, 0));
+        Assert.Equal("AmongUsModInstaller.exe", windows.File);
+        Assert.Equal("AmongUsModInstaller", linux.File);
+        Assert.All(new[] { windows, linux }, m =>
+        {
+            Assert.Matches("^[0-9a-f]{64}$", m.Sha256);
+            Assert.True(Version.Parse(m.Version!) >= new Version(2, 0, 0));
+        });
+        Assert.Equal(windows.Version, linux.Version);
     }
 
     [Fact]
