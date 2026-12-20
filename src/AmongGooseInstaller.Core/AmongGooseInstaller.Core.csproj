@@ -25,7 +25,7 @@
   <!--
     The Drive ID of the launcher EXE is in publishing\drive-ids.txt (single source, checked in). The build writes it into
     the generated constant DriveIds; if the file or the ID is missing, it aborts. The line is "exe=<ID>"; lines starting
-    with # are comments. mods.json and launcher.json lie on GitHub (FeedSource), not on Drive.
+    with # are comments. The line "linux=<ID>" (Linux file) may be missing. mods.json and launcher.json lie on GitHub (FeedSource), not on Drive.
   -->
   <Target Name="LauncherDriveIds" BeforeTargets="CoreCompile">
     <PropertyGroup>
@@ -36,6 +36,7 @@
     <PropertyGroup Condition="Exists('$(_DriveIdsFile)')">
       <_DriveIdsText>$([System.IO.File]::ReadAllText('$(_DriveIdsFile)'))</_DriveIdsText>
       <_DriveIdExe>$([System.Text.RegularExpressions.Regex]::Match('$(_DriveIdsText)', '(?m)^exe=([A-Za-z0-9_-]{10,})[ \t]*\r?$').Groups[1].Value)</_DriveIdExe>
+      <_DriveIdLinux>$([System.Text.RegularExpressions.Regex]::Match('$(_DriveIdsText)', '(?m)^linux=([A-Za-z0-9_-]{10,})[ \t]*\r?$').Groups[1].Value)</_DriveIdLinux>
     </PropertyGroup>
     <PropertyGroup>
       <_DriveIdsSource>$(IntermediateOutputPath)DriveIds.g.cs</_DriveIdsSource>
@@ -47,6 +48,7 @@
       <_DriveIdsLine Include="internal static class DriveIds" />
       <_DriveIdsLine Include="{" />
       <_DriveIdsLine Include="    public const string LauncherExe = &quot;$(_DriveIdExe)&quot;%3B" />
+      <_DriveIdsLine Include="    public const string LauncherLinux = &quot;$(_DriveIdLinux)&quot;%3B" />
       <_DriveIdsLine Include="}" />
       <Compile Include="$(_DriveIdsSource)" />
       <FileWrites Include="$(_DriveIdsSource)" />

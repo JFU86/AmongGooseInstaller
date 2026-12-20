@@ -30,10 +30,41 @@ public static partial class ModFiles
     /// <summary>
     /// Unpack ZIP (built-in means - System.IO.Compression), names without a UTF-8 flag in <see cref="LegacyEntryNameEncoding"/>. On Windows
     /// .NET replaces characters invalid in entry names (<c>&lt; &gt; : " | ? *</c>, control characters) with "_"
-    /// instead of aborting the installation.
+    /// instead of aborting the installation; elsewhere <see cref="ExtractWithWindowsNames"/> does the same.
     /// </summary>
-    public static void ExtractZip(string zipPath, string targetDir) =>
-        ZipFile.ExtractToDirectory(zipPath, targetDir, LegacyEntryNameEncoding);
+    public static void ExtractZip(string zipPath, string targetDir)
+    {
+        if (OperatingSystem.IsWindows()) ZipFile.ExtractToDirectory(zipPath, targetDir, LegacyEntryNameEncoding);
+        else ExtractWithWindowsNames(zipPath, targetDir);
+    }
+
+    /// <summary>
+    /// For Linux: the game runs under Proton and expects the names Windows would give. "\" separates folders
+    /// (some Windows tools write it into archives), forbidden characters become "_". Entries outside the target folder are refused.
+    /// </summary>
+    internal static void ExtractWithWindowsNames(string zipPath, string targetDir)
+    {
+        string root = Path.GetFullPath(targetDir);
+        Directory.CreateDirectory(root);
+        using var archive = ZipFile.Open(zipPath, ZipArchiveMode.Read, LegacyEntryNameEncoding);
+        foreach (var entry in archive.Entries)
+        {
+            string name = entry.FullName.Replace('\\', '/');
+            string[] parts = [.. name.Split('/', StringSplitOptions.RemoveEmptyEntries).Select(WindowsName)];
+            if (parts.Contains("..")) throw new IOException("ZIP entry outside the target folder: " + entry.FullName);
+            string path = Path.Combine([root, .. parts]);
+            if (name.EndsWith('/') || parts.Length == 0)
+            {
+                Directory.CreateDirectory(path);
+                continue;
+            }
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            entry.ExtractToFile(path, overwrite: false);
+        }
+    }
+
+    private static string WindowsName(string name) =>
+        string.Concat(name.Select(c => ModVersion.InvalidFileNameChars.Contains(c) ? '_' : c));
 
     /// <summary>
     /// If the archive contains only a single folder at the top (and no files) and the

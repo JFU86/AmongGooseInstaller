@@ -10,9 +10,29 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <!-- Without it new CultureInfo("de") throws under InvariantGlobalization; the German texts are picked by culture name -->
     <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
-    <PublishAot>true</PublishAot>
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
+
+  <!--
+    Windows: Native AOT. It can only be built on the target system, so Linux is published without it: a single file with
+    .NET inside, built on Windows by publishing\publish.cmd.
+  -->
+  <PropertyGroup>
+    <LauncherForLinux Condition="$(RuntimeIdentifier.StartsWith('linux'))">true</LauncherForLinux>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(LauncherForLinux)' != 'true'">
+    <PublishAot>true</PublishAot>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(LauncherForLinux)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(LauncherForLinux)' == 'true'">
+    <!-- Icon for the .desktop files (LinuxShortcuts) -->
+    <EmbeddedResource Include="Assets\logo-64.png" LogicalName="launcher.png" />
+  </ItemGroup>
 
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
@@ -39,6 +59,7 @@
   <!--
     After publishing, copy the EXE into the release folder and write the matching launcher.json
     (publishing\write-launcher-json.ps1, version from the version resource, SHA-256 of the published file).
+    For Linux the file AmongUsModInstaller and launcher-linux.json.
     Only when LauncherReleaseDir is set (publish.cmd); any other publish leaves release\ alone.
     A test EXE (LauncherTestRoot) must never go there.
     CheckLauncherReleaseDir checks the protection rules before restore and build, so that a wrong call aborts
@@ -53,11 +74,13 @@
   <Target Name="WriteLauncherJson" AfterTargets="Publish" DependsOnTargets="CheckLauncherReleaseDir"
           Condition="'$(LauncherReleaseDir)' != ''">
     <PropertyGroup>
-      <_LauncherPublishedExe>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(PublishDir)', '$(TargetName).exe'))))</_LauncherPublishedExe>
+      <_LauncherExtension Condition="'$(LauncherForLinux)' != 'true'">.exe</_LauncherExtension>
+      <_LauncherSwitch Condition="'$(LauncherForLinux)' == 'true'"> -Linux</_LauncherSwitch>
+      <_LauncherPublishedExe>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(PublishDir)', '$(TargetName)$(_LauncherExtension)'))))</_LauncherPublishedExe>
       <_LauncherReleaseDir>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(LauncherReleaseDir)'))).TrimEnd('\'))</_LauncherReleaseDir>
       <_LauncherJsonScript>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\publishing\write-launcher-json.ps1'))</_LauncherJsonScript>
     </PropertyGroup>
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_LauncherJsonScript)&quot; -Exe &quot;$(_LauncherPublishedExe)&quot; -Version &quot;$(Version)&quot; -Out &quot;$(_LauncherReleaseDir)&quot;"
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_LauncherJsonScript)&quot; -Exe &quot;$(_LauncherPublishedExe)&quot; -Version &quot;$(Version)&quot; -Out &quot;$(_LauncherReleaseDir)&quot;$(_LauncherSwitch)"
           StdOutEncoding="utf-8" StandardOutputImportance="high" />
   </Target>
 </Project>

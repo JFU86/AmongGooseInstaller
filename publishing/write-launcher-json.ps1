@@ -17,6 +17,11 @@
     - If the .exe contains the name of the test variable AMONGUSMODLAUNCHER_ROOT (UTF-16), it is a test EXE
       (-p:LauncherTestRoot=true) and is never published.
 
+  With -Linux the same for the Linux file: AmongUsModInstaller and launcher-linux.json, Drive ID from the
+  line "linux=". The file has no version resource, so -Version is required. Without the line "linux=" (before the first
+  upload) only the file is copied. The search for the test variable finds nothing in the compressed file; the target
+  CheckLauncherReleaseDir keeps test builds out.
+
   There is no update text: "notes" stays empty.
 
   Format of launcher.json, kept compatible with older launchers (UTF-8 without BOM, CRLF, order version, file, sha256, notes, escaping
@@ -33,14 +38,17 @@ param(
     [Parameter(Mandatory = $true)][string]$Exe,
     [string]$Version,
     # Target for .exe and launcher.json; if omitted, the release\ folder in the repository
-    [string]$Out
+    [string]$Out,
+    [switch]$Linux
 )
 
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = New-Object Text.UTF8Encoding($false)
 
 if (-not $Out) { $Out = Join-Path (Split-Path $PSScriptRoot -Parent) 'release' }
-$jsonFile  = Join-Path $Out 'launcher.json'
+$jsonName  = if ($Linux) { 'launcher-linux.json' } else { 'launcher.json' }
+$idName    = if ($Linux) { 'linux' } else { 'exe' }
+$jsonFile  = Join-Path $Out $jsonName
 $idsFile   = Join-Path $PSScriptRoot 'drive-ids.txt'
 
 function Esc([string]$s) { $s.Replace('\', '\\').Replace('"', '\"') }
@@ -49,12 +57,12 @@ if (-not (Test-Path -LiteralPath $Exe -PathType Leaf)) { throw "The .exe $Exe do
 
 # Drive ID of the EXE from drive-ids.txt (line "exe=<ID>"): without it the launcher cannot load the new EXE
 if (-not (Test-Path -LiteralPath $idsFile -PathType Leaf)) { throw "publishing\drive-ids.txt is missing: it names the Drive ID of the EXE (line exe=<ID>)." }
-$idMatch = [regex]::Match([IO.File]::ReadAllText($idsFile, [Text.Encoding]::UTF8), '(?m)^exe=([A-Za-z0-9_-]{10,})[ \t]*\r?$')
-if (-not $idMatch.Success) { throw "publishing\drive-ids.txt has no usable line exe=<ID> (Drive ID of the EXE)." }
+$idMatch = [regex]::Match([IO.File]::ReadAllText($idsFile, [Text.Encoding]::UTF8), ('(?m)^' + $idName + '=([A-Za-z0-9_-]{10,})[ \t]*\r?$'))
+if (-not $idMatch.Success -and -not $Linux) { throw "publishing\drive-ids.txt has no usable line exe=<ID> (Drive ID of the EXE)." }
 $driveId = $idMatch.Groups[1].Value
 
 # Version from the version resource, three parts like LauncherSetup.InstalledVersion (build at least 0)
-$fileVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo($Exe).FileVersion
+$fileVersion = if ($Linux) { $Version } else { [Diagnostics.FileVersionInfo]::GetVersionInfo($Exe).FileVersion }
 $parsed = $null
 if (-not [Version]::TryParse($fileVersion, [ref]$parsed)) {
     throw "The .exe $Exe has no readable version resource (FileVersion '$fileVersion')."
@@ -74,7 +82,7 @@ if (Test-Path -LiteralPath $jsonFile) {
     $existingVersion = $null
     if ($existing.Success -and [Version]::TryParse($existing.Groups[1].Value.Trim(), [ref]$existingVersion) -and
         $existingVersion -gt [Version]$Version) {
-        throw ("$Out already holds a launcher.json with version $($existing.Groups[1].Value.Trim()), newer than $Version. " +
+        throw ("$Out already holds a $jsonName with version $($existing.Groups[1].Value.Trim()), newer than $Version. " +
                "The script does not downgrade and changes nothing. If the folder belongs to an earlier release, " +
                "back it up first and remove the files by hand.")
     }
@@ -93,9 +101,14 @@ $notes = ''
 [void][IO.Directory]::CreateDirectory($Out)
 # Fixed file name without version number: the download link stays the same on every update (Drive: fixed ID)
 # (the version is in launcher.json, authenticity is secured by the SHA-256 checksum).
-$fileName = 'AmongUsModInstaller.exe'
+$fileName = if ($Linux) { 'AmongUsModInstaller' } else { 'AmongUsModInstaller.exe' }
 $target = Join-Path $Out $fileName
 [IO.File]::Copy($Exe, $target, $true)
+
+if (-not $idMatch.Success) {
+    [Console]::WriteLine("$fileName is in $Out. $jsonName was not written: upload the file to Drive once, enter its ID as linux=<ID> in publishing\drive-ids.txt and publish again.")
+    return
+}
 
 # Checksum of the copied file, read as a stream (the AOT EXE is over 30 MB), hex in lower case
 $sha = [Security.Cryptography.SHA256]::Create()
@@ -112,4 +125,4 @@ $json = "{`r`n" +
         "}`r`n"
 [IO.File]::WriteAllText($jsonFile, $json, (New-Object Text.UTF8Encoding($false)))
 
-[Console]::WriteLine("launcher.json (version $Version) and $fileName are in $Out")
+[Console]::WriteLine("$jsonName (version $Version) and $fileName are in $Out")

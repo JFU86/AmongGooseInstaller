@@ -12,7 +12,7 @@ namespace AmongGooseInstaller.Core.Mods;
 /// </summary>
 public sealed class ModUninstaller(SteamLibrary steam, InstallState state, IShortcuts shortcuts, IPlatformPaths paths)
 {
-    public string ShortcutPath(string folderName) => Path.Combine(paths.DesktopDirectory, folderName + ".lnk");
+    public string ShortcutPath(string folderName) => Path.Combine(paths.DesktopDirectory, folderName + paths.ShortcutExtension);
 
     /// <summary>Total size of all files in the folder in bytes (for the confirmation dialog).</summary>
     public static long GetSize(string dir) => ModFiles.GetSize(dir);

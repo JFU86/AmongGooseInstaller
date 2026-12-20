@@ -181,7 +181,7 @@
                   <StackPanel Grid.Column="1">
                     <TextBlock Text="{x:Static t:Strings.Settings_Uninstall_Title}" FontSize="13" />
                     <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"
-                               Text="{x:Static t:Strings.Settings_Uninstall_Sub}" />
+                               Text="{x:Static vm:SettingsViewModel.UninstallSub}" />
                   </StackPanel>
                   <Button x:Name="SettingsUninstallButton" Grid.Column="2" Theme="{StaticResource GhostButton}" Height="30" FontSize="12"
                           Margin="10,0,0,0" Foreground="{StaticResource MenuRedBrush}" BorderBrush="#73FF4757"

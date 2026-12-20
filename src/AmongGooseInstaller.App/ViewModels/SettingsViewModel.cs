@@ -57,8 +57,11 @@ public sealed partial class SettingsViewModel : ObservableObject
     public string SetupTitle => IsSetUp ? Strings.Settings_SetupTitleDone : Strings.Settings_SetupTitleNot;
 
     public string SetupSub => IsSetUp
-        ? Strings.Settings_SetupSubDone
+        ? OperatingSystem.IsWindows() ? Strings.Settings_SetupSubDone : Strings.Settings_SetupSubDone_Linux
         : Strings.Settings_SetupSubNot;
+
+    public static string UninstallSub =>
+        OperatingSystem.IsWindows() ? Strings.Settings_Uninstall_Sub : Strings.Settings_Uninstall_Sub_Linux;
 
     /// <summary>"Einrichten …" only without setup; desktop icon and "Deinstallieren …" only with it.</summary>
     public bool ShowSetupButton => !IsSetUp;

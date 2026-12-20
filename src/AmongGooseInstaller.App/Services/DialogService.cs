@@ -143,7 +143,8 @@ public sealed partial class DialogService : ObservableObject
         Lines =
         [
             new(DialogIcon.Link, Strings.Dialog_Setup_LineLinks, DialogColor.Cyan),
-            new(DialogIcon.File, Strings.Dialog_Setup_LineList, DialogColor.Cyan),
+            // Only Windows has a list of programs
+            .. OperatingSystem.IsWindows() ? [new(DialogIcon.File, Strings.Dialog_Setup_LineList, DialogColor.Cyan)] : Array.Empty<DialogLine>(),
         ],
         Keep = Strings.Dialog_Setup_Keep,
         CancelText = Strings.Dialog_NotNow,
@@ -201,7 +202,7 @@ public sealed partial class DialogService : ObservableObject
             [
                 new(DialogIcon.Package, Strings.Dialog_UninstallLauncher_LineLauncher),
                 new(DialogIcon.Link, Strings.Dialog_UninstallLauncher_LineLinks),
-                new(DialogIcon.File, Strings.Dialog_UninstallLauncher_LineList),
+                .. OperatingSystem.IsWindows() ? [new(DialogIcon.File, Strings.Dialog_UninstallLauncher_LineList)] : Array.Empty<DialogLine>(),
             ],
             Keep = Strings.Dialog_Removal_Keep,
             Warn = Strings.Dialog_Removal_Warn,

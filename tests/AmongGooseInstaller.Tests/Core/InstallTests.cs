@@ -353,6 +353,44 @@ public class InstallTests
     }
 
     [Fact]
+    public void Linux_Extraction_Gives_The_Names_Of_Windows()
+    {
+        using var temp = new TempFolder();
+        string zip = Path.Combine(temp.Path, "a.zip");
+        using (var archive = ZipFile.Open(zip, ZipArchiveMode.Create))
+        {
+            archive.CreateEntry("Leer/");
+            foreach (string name in new[] { "Among Us.exe", "BepInEx\\core\\a<b>:c?.dll", "Ordner/b..c.txt" })
+            {
+                using var w = new StreamWriter(archive.CreateEntry(name).Open());
+                w.Write(name);
+            }
+        }
+
+        string target = Path.Combine(temp.Path, "out");
+        ModFiles.ExtractWithWindowsNames(zip, target);
+
+        Assert.True(File.Exists(Path.Combine(target, "Among Us.exe")));
+        Assert.True(Directory.Exists(Path.Combine(target, "Leer")));
+        Assert.Equal("BepInEx\\core\\a<b>:c?.dll", File.ReadAllText(Path.Combine(target, "BepInEx", "core", "a_b__c_.dll")));
+        Assert.True(File.Exists(Path.Combine(target, "Ordner", "b..c.txt")));
+    }
+
+    [Theory]
+    [InlineData("../evil.txt")]
+    [InlineData("a\\..\\..\\evil.txt")]
+    public void Linux_Extraction_Refuses_Entries_Outside_The_Target(string name)
+    {
+        using var temp = new TempFolder();
+        string zip = Path.Combine(temp.Path, "a.zip");
+        using (var archive = ZipFile.Open(zip, ZipArchiveMode.Create))
+        using (var w = new StreamWriter(archive.CreateEntry(name).Open())) w.Write("x");
+
+        Assert.Throws<IOException>(() => ModFiles.ExtractWithWindowsNames(zip, Path.Combine(temp.Path, "out")));
+        Assert.False(File.Exists(Path.Combine(temp.Path, "evil.txt")));
+    }
+
+    [Fact]
     public void Uninstall_Removes_Folder_Shortcut_And_State()
     {
         var (core, server) = Setup(_ => Reply.Ok(ModZip("1")));

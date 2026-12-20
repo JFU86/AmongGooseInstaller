@@ -28,7 +28,6 @@ public sealed class LauncherManifest
 public sealed class LauncherUpdate(IPlatformPaths paths, ISelfReplace selfReplace, Version? current = null)
 {
     public const string ApplyArgument = "--apply-update";
-    public const string UpdateFileName = "AmongUsModInstaller.update.exe";
 
     private static string Broken => Strings.Update_Broken;
 
@@ -39,7 +38,8 @@ public sealed class LauncherUpdate(IPlatformPaths paths, ISelfReplace selfReplac
     private string ExePath => paths.ExecutablePath;
 
     /// <summary>Path the update is downloaded to (next to the running .exe).</summary>
-    public string UpdatePath => Path.Combine(Path.GetDirectoryName(ExePath)!, UpdateFileName);
+    public string UpdatePath => Path.Combine(Path.GetDirectoryName(ExePath)!,
+        paths.ExecutableName.EndsWith(".exe", StringComparison.Ordinal) ? "AmongUsModInstaller.update.exe" : "AmongUsModInstaller.update");
 
     // ── Own version ───────────────────────────────────────────────────────
 
@@ -52,10 +52,10 @@ public sealed class LauncherUpdate(IPlatformPaths paths, ISelfReplace selfReplac
 
     // ── Check ─────────────────────────────────────────────────────────────
 
-    /// <summary>Downloads launcher.json; returns the entry if it is newer than the running version, otherwise null.</summary>
+    /// <summary>Downloads launcher.json (Linux: launcher-linux.json); returns the entry if it is newer than the running version, otherwise null.</summary>
     public async Task<LauncherManifest?> CheckForUpdateAsync(FileDownload download, CancellationToken cancel = default)
     {
-        string json = await download.DownloadFeedStringAsync(FeedSource.LauncherJson, cancel).ConfigureAwait(false);
+        string json = await download.DownloadFeedStringAsync(FeedSource.OwnLauncherJson, cancel).ConfigureAwait(false);
         return Evaluate(json);
     }
 

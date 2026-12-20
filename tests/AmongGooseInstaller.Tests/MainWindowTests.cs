@@ -13,9 +13,13 @@ namespace AmongGooseInstaller.Tests;
 
 public static class HeadlessApp
 {
-    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App.App>()
-        .UseSkia()
-        .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+    public static AppBuilder BuildAvaloniaApp()
+    {
+        var builder = AppBuilder.Configure<App.App>()
+            .UseSkia()
+            .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+        return OperatingSystem.IsWindows() ? builder : builder.WithInterFont();   // as in Program
+    }
 }
 
 public class MainWindowTests
@@ -29,7 +33,7 @@ public class MainWindowTests
         Assert.Equal("Among Goose – Mod Launcher", window.Title);
         Assert.Equal("Schließen", Avalonia.Automation.AutomationProperties.GetName(window.Header.CloseButton));
         Assert.Equal("Minimieren", Avalonia.Automation.AutomationProperties.GetName(window.Header.MinimizeButton));
-        Assert.Equal(WindowDecorations.BorderOnly, window.WindowDecorations);
+        Assert.Equal(OperatingSystem.IsWindows() ? WindowDecorations.BorderOnly : WindowDecorations.None, window.WindowDecorations);
     }
 
     [AvaloniaFact]

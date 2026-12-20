@@ -41,7 +41,7 @@ public static class PlainError
         if (ex is InvalidDataException)
             return Strings.PlainError_Incomplete;
         if (ex is UnauthorizedAccessException)
-            return Strings.PlainError_AccessDenied;
+            return OperatingSystem.IsWindows() ? Strings.PlainError_AccessDenied : Strings.PlainError_AccessDenied_Linux;
         if (ex is IOException io)
         {
             int code = io.HResult & 0xFFFF;

@@ -3,5 +3,7 @@
 # The build embeds exe into the EXE (src\AmongGooseInstaller.Core, target LauncherDriveIds);
 # write-launcher-json.ps1 writes exe as the field "drive" into launcher.json; --check-sources checks it.
 # Never delete the EXE and never upload it anew, only use "Upload new version" (README).
+# The Linux file gets its own line linux=ID after its first upload; write-launcher-json.ps1 -Linux writes it into launcher-linux.json.
 # This file must not contain an apostrophe or a percent sign (the build reads it as MSBuild text).
 exe=1IjOPMzQjM76p0psdFYfu-vK87zFYtFBg
+linux=1eh8Wg1MFtgsJanx0HXrliiJe3uzNaj23

@@ -28,7 +28,7 @@ public class FeedFilesTests
         Assert.Equal("https://raw.githubusercontent.com/JFU86/AmongGooseInstaller/main/feed", FeedSource.Base);
         Assert.Equal("https://raw.githubusercontent.com/JFU86/AmongGooseInstaller/main/feed/mods.json", FeedSource.Url(FeedSource.Base, FeedSource.ModsJson));
         Assert.Equal("http://x/feed/launcher.json", FeedSource.Url("http://x/feed/", FeedSource.LauncherJson));
-        Assert.Equal(["mods.json", "launcher.json"], FeedSource.AllFiles());
+        Assert.Equal(["mods.json", OperatingSystem.IsWindows() ? "launcher.json" : "launcher-linux.json"], FeedSource.AllFiles());
     }
 
     /// <summary>Remembers the addresses and answers like GitHub with <c>text/plain</c>.</summary>
@@ -105,12 +105,12 @@ public class FeedFilesTests
     }
 
     [Fact]
-    public void Drive_Ids_Keeps_Only_The_Exe()
+    public void Drive_Ids_Keeps_Only_The_Launcher_Files()
     {
         string[] lines = File.ReadAllLines(Path.Combine(RepoRoot(), "publishing", "drive-ids.txt"), Encoding.UTF8)
             .Where(l => l.Length > 0 && !l.StartsWith('#')).ToArray();
 
-        Assert.Single(lines);
         Assert.StartsWith("exe=", lines[0], StringComparison.Ordinal);
+        Assert.All(lines.Skip(1), l => Assert.StartsWith("linux=", l, StringComparison.Ordinal));
     }
 }

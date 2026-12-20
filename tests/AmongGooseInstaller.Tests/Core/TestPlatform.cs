@@ -1,6 +1,7 @@
 using AmongGooseInstaller.Core;
 using AmongGooseInstaller.Core.Net;
 using AmongGooseInstaller.Core.Platform;
+using AmongGooseInstaller.Core.Platform.Linux;
 using AmongGooseInstaller.Core.Platform.Windows;
 
 namespace AmongGooseInstaller.Tests.Core;
@@ -146,15 +147,18 @@ internal sealed class TestCore : IDisposable
 {
     private readonly TempFolder _temp = new();
 
+    /// <summary>Shortcuts of the system the tests run on.</summary>
+    public static IShortcuts RealShortcuts(IPlatformPaths paths) =>
+        OperatingSystem.IsWindows() ? new WindowsShortcuts() : new LinuxShortcuts(Path.Combine(paths.DataDirectory, "icons"));
+
     public TestCore(HttpMessageHandler? handler = null, DownloadTimings? timings = null, string? driveBase = null,
                     string? feedBase = null)
     {
         Paths = new TestPaths(_temp.Path).Create();
-        if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException();
         Platform = new PlatformServices
         {
             Paths = Paths,
-            Shortcuts = new WindowsShortcuts(),
+            Shortcuts = RealShortcuts(Paths),
             Steam = Steam,
             Registration = Registration,
             Game = Game,

@@ -78,7 +78,7 @@ All notable changes to the Among Goose Mod Launcher (until 2.0.0 "Among Us Mod L
   --after-upload` it additionally checks after uploading the path of the self-update (version, `file`, `sha256`, `drive`,
   checksum of the `.exe`) and the `mods.json` together with its ZIPs with checksum.
 - **Release by double-click:** `publishing\publish.cmd` builds the release and puts `.exe` and `launcher.json` into
-  `release\`.
+  `release\`, together with the files for Linux.
 - **Keyboard and screen reader:** Status line, Steam chip, update hint and messages about the storage location are
   read out as soon as they change; all buttons have unambiguous names (for example "Start: {Mod}");
   Minimize and Close are reachable by Tab and show a hint; after

@@ -33,6 +33,12 @@ public partial class MainWindow : Window
     {
         MoveDrag = BeginMoveDrag;
         InitializeComponent();
+        if (!OperatingSystem.IsWindows())
+        {
+            // With BorderOnly and an extended client area Avalonia draws its own light frame on X11; the own border is enough
+            ExtendClientAreaToDecorationsHint = false;
+            WindowDecorations = WindowDecorations.None;
+        }
         Header.CloseButton.Click += (_, _) => Close();
         Header.MinimizeButton.Click += (_, _) => WindowState = WindowState.Minimized;
         Header.TitleBar.PointerPressed += OnTitleBarPressed;

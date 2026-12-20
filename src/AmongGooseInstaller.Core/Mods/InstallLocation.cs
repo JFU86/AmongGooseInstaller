@@ -74,7 +74,7 @@ public sealed class InstallLocation(LauncherData data, IPlatformPaths paths, Ste
     /// <summary>Free space on the drive of the location in bytes, -1 if unknown.</summary>
     public static long FreeBytes(string root)
     {
-        try { return new DriveInfo(Path.GetPathRoot(Path.GetFullPath(root))!).AvailableFreeSpace; }
+        try { return DriveOf(Path.GetFullPath(root)).AvailableFreeSpace; }
         catch { return -1; }
     }
 
@@ -100,7 +100,7 @@ public sealed class InstallLocation(LauncherData data, IPlatformPaths paths, Ste
             return Strings.InstallLocation_NotLocal;
         try
         {
-            var drive = new DriveInfo(Path.GetPathRoot(full)!);
+            var drive = DriveOf(full);
             if (drive.DriveType == DriveType.Network) return Strings.InstallLocation_DriveNotLocal;
             if (drive.DriveType == DriveType.CDRom) return Strings.InstallLocation_DriveReadOnly;
             if (!drive.IsReady) return string.Format(Strings.InstallLocation_DriveNotReady, drive.Name.TrimEnd(Path.DirectorySeparatorChar));
@@ -148,6 +148,15 @@ public sealed class InstallLocation(LauncherData data, IPlatformPaths paths, Ste
     {
         try { return Path.GetPathRoot(path) ?? ""; }
         catch (ArgumentException) { return ""; }
+    }
+
+    /// <summary>Drive of a full path. On Linux every folder can be its own mount, so the nearest existing one counts.</summary>
+    private static DriveInfo DriveOf(string full)
+    {
+        if (OperatingSystem.IsWindows()) return new DriveInfo(Path.GetPathRoot(full)!);
+        var dir = new DirectoryInfo(full);
+        while (!dir.Exists && dir.Parent != null) dir = dir.Parent;
+        return new DriveInfo(dir.FullName);
     }
 
     /// <summary>Full path without a trailing separator, except for a drive root ("D:\").</summary>

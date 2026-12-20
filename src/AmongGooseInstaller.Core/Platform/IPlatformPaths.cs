@@ -40,6 +40,12 @@ public interface IPlatformPaths
     /// <summary>Running program file.</summary>
     string ExecutablePath { get; }
 
+    /// <summary>File name of the set-up launcher.</summary>
+    string ExecutableName => "AmongUsModInstaller.exe";
+
+    /// <summary>Extension of shortcuts.</summary>
+    string ShortcutExtension => ".lnk";
+
     /// <summary>Windows folder (<c>C:\Windows</c>), nothing may go there; empty where it does not exist.</summary>
     string WindowsDirectory { get; }
 

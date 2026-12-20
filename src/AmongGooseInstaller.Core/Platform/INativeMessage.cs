@@ -1,3 +1,4 @@
+using AmongGooseInstaller.Core.Platform.Linux;
 using AmongGooseInstaller.Core.Platform.Windows;
 
 namespace AmongGooseInstaller.Core.Platform;
@@ -14,11 +15,5 @@ public interface INativeMessage
 public static class NativeMessage
 {
     public static INativeMessage CreateDefault() =>
-        OperatingSystem.IsWindows() ? new WindowsNativeMessage() : new SilentNativeMessage();
-
-    /// <summary>Linux will get zenity/kdialog later; until then only the log.</summary>
-    private sealed class SilentNativeMessage : INativeMessage
-    {
-        public void ShowError(string title, string text) { }
-    }
+        OperatingSystem.IsWindows() ? new WindowsNativeMessage() : new LinuxNativeMessage();
 }

@@ -5,15 +5,16 @@
     software. The source of the files is the native libraries resolved by NuGet for the chosen RuntimeIdentifier,
     not fixed package paths; after a package update the embedded file therefore always matches the managed side.
     Without a RuntimeIdentifier (plain dotnet build) the list stays empty and .NET loads the DLLs as usual.
+    Linux (LauncherForLinux) needs none of this: there .NET itself unpacks the libraries from the single file.
   -->
   <Target Name="LauncherEmbedNativeLibraries" AfterTargets="ResolvePackageAssets" BeforeTargets="CoreCompile">
     <ItemGroup>
       <_LauncherNative Include="@(NativeCopyLocalItems)"
-                       Condition="'$(RuntimeIdentifier)' != '' and ('%(Filename)' == 'libSkiaSharp' or '%(Filename)' == 'libHarfBuzzSharp') and ('%(Extension)' == '.dll' or '%(Extension)' == '.so')" />
+                       Condition="'$(RuntimeIdentifier)' != '' and '$(LauncherForLinux)' != 'true' and ('%(Filename)' == 'libSkiaSharp' or '%(Filename)' == 'libHarfBuzzSharp') and ('%(Extension)' == '.dll' or '%(Extension)' == '.so')" />
     </ItemGroup>
 
     <!-- Without this guard the embedding would silently stay empty after a rename in the package -->
-    <Error Condition="'$(RuntimeIdentifier)' != '' and '@(_LauncherNative->Count())' != '2'"
+    <Error Condition="'$(RuntimeIdentifier)' != '' and '$(LauncherForLinux)' != 'true' and '@(_LauncherNative->Count())' != '2'"
            Text="NativeBundle: For $(RuntimeIdentifier) @(_LauncherNative->Count()) native libraries were found instead of 2 (libSkiaSharp, libHarfBuzzSharp)." />
 
     <GetFileHash Files="@(_LauncherNative)" Algorithm="SHA256" HashEncoding="hex" Condition="'@(_LauncherNative)' != ''">
@@ -51,7 +52,7 @@
   </Target>
 
   <!-- Do not place embedded DLLs and ANGLE next to the EXE -->
-  <Target Name="LauncherDropNativeLibraries" AfterTargets="ComputeResolvedFilesToPublishList">
+  <Target Name="LauncherDropNativeLibraries" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(LauncherForLinux)' != 'true'">
     <ItemGroup>
       <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
                              Condition="'%(Filename)' == 'libSkiaSharp' or '%(Filename)' == 'libHarfBuzzSharp' or '%(Filename)' == 'av_libglesv2'" />

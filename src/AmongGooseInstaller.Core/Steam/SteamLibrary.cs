@@ -133,7 +133,8 @@ public sealed class SteamLibrary(ISteamLocator locator, InstallState state, IPla
     private string FindCommonPath()
     {
         if (locator.InstallPath == null)
-            throw new PlainException(Strings.Steam_NotFound, Strings.Steam_NotFound_NoRegistry);
+            throw new PlainException(Strings.Steam_NotFound,
+                OperatingSystem.IsWindows() ? Strings.Steam_NotFound_NoRegistry : Strings.Steam_NotFound_NoFolder_Linux);
 
         List<string> libs = Libraries();
         foreach (string lib in libs)
@@ -193,7 +194,7 @@ public sealed class SteamLibrary(ISteamLocator locator, InstallState state, IPla
         string? exe = steamPath == null ? null : Path.Combine(steamPath, locator.ExecutableName);
         if (exe == null || !File.Exists(exe))
             throw new PlainException(Strings.Steam_NotFound,
-                string.Format(Strings.Steam_NotFound_ExeMissing, exe ?? Strings.Steam_NoSteamPath));
+                string.Format(OperatingSystem.IsWindows() ? Strings.Steam_NotFound_ExeMissing : Strings.Steam_NotFound_FileMissing_Linux, exe ?? Strings.Steam_NoSteamPath));
 
         locator.Start(exe, steamPath!);
 

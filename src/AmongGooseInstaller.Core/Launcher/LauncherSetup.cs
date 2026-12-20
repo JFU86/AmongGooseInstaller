@@ -21,7 +21,6 @@ public sealed class LauncherSetup(PlatformServices platform, LauncherData data, 
     public const string AfterSetupArgument = "--after-setup";
     public const string UninstallArgument = "--uninstall";
     public const string CleanupArgument = "--cleanup-install";
-    public const string ExeName = "AmongUsModInstaller.exe";
 
     private const int MaxDeclines = 3;   // how often the launcher asks; after that only a notice
 
@@ -41,17 +40,17 @@ public sealed class LauncherSetup(PlatformServices platform, LauncherData data, 
 
     public string InstallDir => Paths.InstallDirectory;
 
-    public string InstalledExe => Path.Combine(InstallDir, ExeName);
+    public string InstalledExe => Path.Combine(InstallDir, Paths.ExecutableName);
 
     public string CurrentExe => Paths.ExecutablePath;
 
-    private string StartMenuLink => Path.Combine(Paths.StartMenuDirectory, AppName + ".lnk");
+    private string StartMenuLink => Path.Combine(Paths.StartMenuDirectory, AppName + Paths.ShortcutExtension);
 
-    private string DesktopLink => Path.Combine(Paths.DesktopDirectory, AppName + ".lnk");
+    private string DesktopLink => Path.Combine(Paths.DesktopDirectory, AppName + Paths.ShortcutExtension);
 
-    private string LegacyStartMenuLink => Path.Combine(Paths.StartMenuDirectory, LegacyAppName + ".lnk");
+    private string LegacyStartMenuLink => Path.Combine(Paths.StartMenuDirectory, LegacyAppName + Paths.ShortcutExtension);
 
-    private string LegacyDesktopLink => Path.Combine(Paths.DesktopDirectory, LegacyAppName + ".lnk");
+    private string LegacyDesktopLink => Path.Combine(Paths.DesktopDirectory, LegacyAppName + Paths.ShortcutExtension);
 
     // ── State ─────────────────────────────────────────────────────────────
 
@@ -74,6 +73,8 @@ public sealed class LauncherSetup(PlatformServices platform, LauncherData data, 
             try
             {
                 string? text = FileVersionInfo.GetVersionInfo(InstalledExe).FileVersion;
+                // A Linux program file carries no version resource, there the entry names the version
+                if (!OperatingSystem.IsWindows()) text = platform.Registration.Read()?.GetValueOrDefault("DisplayVersion");
                 if (!Version.TryParse(text, out var v)) return null;
                 return new Version(v.Major, v.Minor, Math.Max(0, v.Build));
             }
@@ -348,7 +349,7 @@ public sealed class LauncherSetup(PlatformServices platform, LauncherData data, 
     {
         string desktop = Paths.DesktopDirectory;
         if (!Directory.Exists(desktop)) return;
-        foreach (string lnk in Directory.GetFiles(desktop, "*.lnk"))
+        foreach (string lnk in Directory.GetFiles(desktop, "*" + Paths.ShortcutExtension))
         {
             try
             {

@@ -1,3 +1,4 @@
+using AmongGooseInstaller.Core.Platform.Linux;
 using AmongGooseInstaller.Core.Platform.Windows;
 
 namespace AmongGooseInstaller.Core.Platform;
@@ -17,13 +18,27 @@ public sealed class PlatformServices
     public required ISystemInfo SystemInfo { get; init; }
 
     /// <summary>
-    /// Windows side. With the test redirection the Apps entry writes under
+    /// Services of the running system. On Windows with the test redirection the Apps entry writes under
     /// <c>HKCU\Software\AmongUsModLauncherTest\Uninstall</c> instead of the real key.
     /// </summary>
     public static PlatformServices CreateDefault(IPlatformPaths paths)
     {
         if (!OperatingSystem.IsWindows())
-            throw new PlatformNotSupportedException("The Linux side of the platform layer follows in part B (L1).");
+        {
+            return new PlatformServices
+            {
+                Paths = paths,
+                Shortcuts = new LinuxShortcuts(Path.Combine(paths.DataDirectory, "icons")),
+                Steam = new LinuxSteamLocator(paths.UserProfileDirectory),
+                Registration = new LinuxAppRegistration(paths.DataDirectory),
+                Game = new LinuxGameLauncher(paths.UserProfileDirectory),
+                SelfReplace = new LinuxSelfReplace(),
+                Shell = new LinuxShell(paths.UserProfileDirectory),
+                WindowEffects = new LinuxWindowEffects(),
+                NativeMessage = new LinuxNativeMessage(),
+                SystemInfo = new LinuxSystemInfo(),
+            };
+        }
         return new PlatformServices
         {
             Paths = paths,

@@ -1,3 +1,4 @@
+using AmongGooseInstaller.Core.Platform.Linux;
 using AmongGooseInstaller.Core.Platform.Windows;
 
 namespace AmongGooseInstaller.Core.Platform;
@@ -23,6 +24,6 @@ public static class PlatformPaths
         if (string.IsNullOrWhiteSpace(testRoot)) testRoot = null;
 #endif
         if (OperatingSystem.IsWindows()) return new WindowsPlatformPaths(testRoot);
-        throw new PlatformNotSupportedException("The Linux side of the platform layer follows in part B (L1).");
+        return new LinuxPlatformPaths(testRoot);
     }
 }

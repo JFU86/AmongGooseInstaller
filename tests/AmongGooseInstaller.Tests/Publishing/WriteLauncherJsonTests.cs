@@ -181,6 +181,41 @@ public class WriteLauncherJsonTests
             .Evaluate(Encoding.UTF8.GetString(bytes)));
     }
 
+    [Theory]
+    [InlineData("exe=1234567890abc\r\n", false)]                           // before the first upload: only the file
+    [InlineData("exe=1234567890abc\r\nlinux=linux-id-12345\r\n", true)]
+    public void Linux_Gets_Its_Own_File_Json_And_Id(string ids, bool withJson)
+    {
+        SkipWithoutPowerShell();
+        using var temp = new TempFolder();
+        string publishing = Path.Combine(temp.Path, "publishing");
+        Directory.CreateDirectory(publishing);
+        string script = Path.Combine(publishing, "write-launcher-json.ps1");
+        File.Copy(Path.Combine(RepoRoot(), "publishing", "write-launcher-json.ps1"), script);
+        File.WriteAllText(Path.Combine(publishing, "drive-ids.txt"), ids);
+        string input = Path.Combine(temp.Path, "AmongUsModInstaller");
+        File.WriteAllText(input, "linux file");   // no version resource
+        string outDir = Path.Combine(temp.Path, "release");
+
+        var info = new ProcessStartInfo("powershell.exe") { UseShellExecute = false, CreateNoWindow = true };
+        foreach (var arg in new[] { "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script, "-Exe", input, "-Out", outDir, "-Version", "2.1.0", "-Linux" })
+            info.ArgumentList.Add(arg);
+        using var p = Process.Start(info)!;
+        Assert.True(p.WaitForExit(60_000), "PowerShell hangs");
+
+        Assert.Equal(0, p.ExitCode);
+        Assert.Equal("linux file", File.ReadAllText(Path.Combine(outDir, "AmongUsModInstaller")));
+        Assert.False(File.Exists(Path.Combine(outDir, "launcher.json")));
+        string json = Path.Combine(outDir, "launcher-linux.json");
+        Assert.Equal(withJson, File.Exists(json));
+        if (!withJson) return;
+        var manifest = LauncherUpdate.Parse(File.ReadAllText(json));
+        Assert.Equal("2.1.0", manifest.Version);
+        Assert.Equal("AmongUsModInstaller", manifest.File);
+        Assert.Equal("linux-id-12345", manifest.Drive);
+        Assert.Equal(LauncherUpdate.Sha256Of(input), manifest.Sha256);
+    }
+
     [Fact]
     public void Version_comes_from_the_version_resource()
     {

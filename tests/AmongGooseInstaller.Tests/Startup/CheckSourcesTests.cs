@@ -35,7 +35,7 @@ public class CheckSourcesTests
         Reply Text(string? s) => s == null ? Reply.Error(404, "Not Found") : Reply.Ok(Encoding.UTF8.GetBytes(s), "application/octet-stream");
         Reply Bytes(byte[]? b) => b == null ? Reply.Error(404, "Not Found") : Reply.Ok(b, "application/octet-stream");
         if (Flow.IsFeed(r, FeedSource.ModsJson)) return Text(d.Mods);
-        if (Flow.IsFeed(r, FeedSource.LauncherJson)) return Text(d.Launcher);
+        if (Flow.IsFeed(r, FeedSource.OwnLauncherJson)) return Text(d.Launcher);
         if (Flow.IsFile(r, Flow.UpdateExeId)) return Bytes(d.Exe);
         if (Flow.IsFile(r, "flow-zip-a"))
             return d.ZipPage ? Reply.Ok(Encoding.UTF8.GetBytes("<html>Virenscan</html>"), "text/html; charset=utf-8") : Bytes(d.Zip);
@@ -67,7 +67,7 @@ public class CheckSourcesTests
 
         Assert.Equal(0, code);
         Assert.Contains("OK     mods.json auf GitHub: erreichbar", text, StringComparison.Ordinal);
-        Assert.Contains("OK     launcher.json auf GitHub: erreichbar", text, StringComparison.Ordinal);
+        Assert.Contains("OK     " + FeedSource.OwnLauncherJson + " auf GitHub: erreichbar", text, StringComparison.Ordinal);
         Assert.Contains("OK     exe: erreichbar", text, StringComparison.Ordinal);
         Assert.Contains("Ergebnis: alles gut", text, StringComparison.Ordinal);
         Assert.DoesNotContain("Version 2.0.0", text, StringComparison.Ordinal);   // stage 2 does not run along
@@ -79,7 +79,7 @@ public class CheckSourcesTests
         var (code, text) = await Run(new Drive("{}", null, [1]), afterUpload: false);
 
         Assert.Equal(1, code);
-        Assert.Contains("FEHLER launcher.json auf GitHub: ", text, StringComparison.Ordinal);
+        Assert.Contains("FEHLER " + FeedSource.OwnLauncherJson + " auf GitHub: ", text, StringComparison.Ordinal);
         Assert.Contains("Antwort 404 (Not Found)", text, StringComparison.Ordinal);
         Assert.Contains("Ergebnis: 1 Befund", text, StringComparison.Ordinal);
     }

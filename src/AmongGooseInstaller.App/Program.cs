@@ -147,6 +147,7 @@ internal static class Program
         var builder = AppBuilder.Configure<App>()
             .UsePlatformDetect()
             .With(new Win32PlatformOptions { RenderingMode = [Win32RenderingMode.Software] })
+            .With(new X11PlatformOptions { RenderingMode = [X11RenderingMode.Software] })
             // Draw changed regions individually instead of merged into one large rectangle (Steam pulse on top, shimmer
             // at the bottom); with 60 frames/s (Platform\RenderRate.cs) the CPU load drops from about 50 % to 8 % of one core
             .With(new CompositionOptions { UseRegionDirtyRectClipping = true })

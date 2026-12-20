@@ -361,7 +361,7 @@ public sealed class ModInstaller
     private void CreateDesktopShortcut(string installPath, string modFolderName)
     {
         string exePath = FindGameExe(installPath);
-        string linkPath = Path.Combine(_core.Paths.DesktopDirectory, modFolderName + ".lnk");
+        string linkPath = Path.Combine(_core.Paths.DesktopDirectory, modFolderName + _core.Paths.ShortcutExtension);
         string launcher = _core.Paths.ExecutablePath;
         _core.Platform.Shortcuts.Create(linkPath, new ShortcutInfo(
             Target: launcher,

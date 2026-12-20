@@ -124,7 +124,7 @@ internal static class CheckSources
         LauncherManifest manifest;
         try
         {
-            manifest = LauncherUpdate.Parse(await download.DownloadFeedStringAsync(FeedSource.LauncherJson, cancel).ConfigureAwait(false));
+            manifest = LauncherUpdate.Parse(await download.DownloadFeedStringAsync(FeedSource.OwnLauncherJson, cancel).ConfigureAwait(false));
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {

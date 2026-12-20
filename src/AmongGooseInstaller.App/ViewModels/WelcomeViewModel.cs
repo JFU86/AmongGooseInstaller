@@ -12,7 +12,8 @@ namespace AmongGooseInstaller.App.ViewModels;
 /// </summary>
 public sealed partial class WelcomeViewModel : ObservableObject
 {
-    public static string SetupSubDefault => Strings.Welcome_SetupSubDefault;
+    public static string SetupSubDefault =>
+        OperatingSystem.IsWindows() ? Strings.Welcome_SetupSubDefault : Strings.Welcome_SetupSubDefault_Linux;
 
     private readonly LauncherContext _ctx;
     private readonly LocationService _location;

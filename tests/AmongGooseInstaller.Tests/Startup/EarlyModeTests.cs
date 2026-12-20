@@ -262,7 +262,7 @@ public class EarlyModeTests
         var platform = new PlatformServices
         {
             Paths = paths,
-            Shortcuts = new WindowsShortcuts(),
+            Shortcuts = TestCore.RealShortcuts(paths),
             Steam = new FakeSteam(),
             Registration = new FakeRegistration(),
             Game = new FakeGame(),

@@ -55,6 +55,7 @@ check.
 
 ```
 AmongUsModInstaller.exe    <- the launcher .exe
+AmongUsModInstaller        <- the launcher for Linux
 <one ZIP per mod version>  <- its file ID is in mods.json
 ```
 
@@ -138,6 +139,14 @@ The `$env:PATH` line is needed because the AOT linker looks for `vswhere.exe` fr
 that folder. Steam and the mod folders it finds there stay the real ones. It is never published
 (`write-launcher-json.ps1` refuses it). The `.exe` for the players comes only from `publishing\publish.cmd`
 (see "Publishing a new launcher version").
+
+**Linux (experimental):** `publishing\publish.cmd` also builds a single file for `linux-x64` to `release\AmongUsModInstaller`,
+directly on Windows. It is published without Native AOT, because AOT can only be built on the target system; .NET is inside
+the file. On Linux make it executable once (`chmod +x AmongUsModInstaller`). Mods start through the Proton version Among Us
+last ran with, in the prefix of the real game, so Among Us must have been started once through Steam. Steam from Flatpak or
+Snap is recognized, but mods cannot be started with it yet. The self-update works as on
+Windows, with its own file `launcher-linux.json` (see "Publishing a new launcher version"). The tests in
+`LinuxPlatformTests` that need a real Linux are skipped on Windows.
 
 When building, Avalonia sends usage data about the build machine (not at the launcher's runtime). It is switched off
 only with the environment variable `AVALONIA_TELEMETRY_OPTOUT=1` and without an Avalonia license; the extension "Avalonia for
@@ -446,7 +455,8 @@ This is how you publish an update:
 2. Write a section `## <Version>` in `CHANGELOG.md`
 3. Commit everything
 4. Close the launcher and double-click `publishing\publish.cmd`. It builds the release with `dotnet publish` and
-   replaces in `release\` exactly two files: `AmongUsModInstaller.exe` (deliberately without a version number in the
+   replaces in `release\` the files for Windows and Linux (Linux: see the end of this section). For Windows these are
+   exactly two: `AmongUsModInstaller.exe` (deliberately without a version number in the
    name, so that the download link stays the same) and the matching `launcher.json` (version from the `.exe`,
    SHA-256 checksum in lowercase, empty `notes`, Drive ID of the `.exe` from `drive-ids.txt` in the
    field `drive` after `notes`). It uploads nothing. Before uploading you can check the sources with
@@ -480,6 +490,13 @@ This is how you publish an update:
       be read, names no rejected entries, and every version with `sha256` is reachable as a ZIP (only the header and
       first bytes, no full download). The output is also in `%TEMP%\AmongUsModLauncher-check-sources.log`. It
       uploads nothing.
+**Linux** has the same steps with its own files: `publishing\publish.cmd` writes `AmongUsModInstaller` (without extension)
+and `launcher-linux.json` to `release\`. The file goes to Drive under its own ID, the JSON to `feed\launcher-linux.json`.
+Only the first time: run `publish.cmd` (for Linux it writes just the file), upload it to the Drive folder, enter its ID as the
+line `linux=<ID>` in `publishing\drive-ids.txt` and run `publish.cmd` again; upload that build as a new version of the
+same file. As long as `feed\launcher-linux.json` is missing, launchers on Linux find no update.
+`--check-sources` run on Linux checks the Linux file.
+
 `publishing\launcher.example.json` shows the format (`version`, `file`, `sha256`, `notes` and `drive` with the Drive ID
 of the `.exe`; `notes` stays empty because there is no update text, `drive` comes last).
 
@@ -529,15 +546,15 @@ is called the same online, offline and in dialogs ("Start: {Mod}", Reinstall, Un
 |---|---|
 | `AmongGooseInstaller.sln` | Solution with Core, App and Tests |
 | `src\Directory.Build.props` / `.targets` | Shared settings: version (`<Version>`), publisher, .NET 10, warnings as errors, release without `.pdb`, test redirection `LAUNCHER_TEST_ROOT` |
-| `src\AmongGooseInstaller.Core\` | Logic without a user interface: `Data\` (data folder, `installed.json`, `launcher.log`, remembered defaults), `Mods\` (install, uninstall, storage location, `mods.json`), `Net\` (download: text files from GitHub, large files from Google Drive, no second source), `Profiles\` (profile per format, game version, repair), `Launcher\` (self-update, set-up, only one launcher at a time, start arguments, problem report), `Steam\`, `Icons\` (icon of `Among Us.exe`), `Startup\` (`NativeLoader`), `Text\` (the two text tables `Strings.resx`/`Strings.de.resx`, language choice `UiLanguage`, number format `PlayerFormat`, messages in everyday language), `Platform\` (interfaces, including `Windows\`) |
+| `src\AmongGooseInstaller.Core\` | Logic without a user interface: `Data\` (data folder, `installed.json`, `launcher.log`, remembered defaults), `Mods\` (install, uninstall, storage location, `mods.json`), `Net\` (download: text files from GitHub, large files from Google Drive, no second source), `Profiles\` (profile per format, game version, repair), `Launcher\` (self-update, set-up, only one launcher at a time, start arguments, problem report), `Steam\`, `Icons\` (icon of `Among Us.exe`), `Startup\` (`NativeLoader`), `Text\` (the two text tables `Strings.resx`/`Strings.de.resx`, language choice `UiLanguage`, number format `PlayerFormat`, messages in everyday language), `Platform\` (interfaces, including `Windows\` and `Linux\`) |
 | `src\AmongGooseInstaller.App\` | User interface (Avalonia, `AssemblyName` `AmongUsModInstaller`, Native AOT): `Program.cs` (start, update and cleanup mode), `Startup\` (including `--check-sources`), `Services\` (procedures, `LauncherContext`), `ViewModels\`, `Views\` (main window, tabs, overlays), `Styles\` (colors, icons, styles), `Platform\`, `Design\` (sample data for the preview; the Avalonia extension for Visual Studio is currently not installed because its community license requires telemetry, the sample data stays) |
 | `src\AmongGooseInstaller.App\Assets\` | `launcher.ico`, `logo-64.png`, `saloon.png` (Shadow Saloon sign for the link in the "Play" tab) and `ModIcons\` (tile icons of the known mods) |
 | `tests\AmongGooseInstaller.Tests\` | xUnit with Avalonia.Headless: Core (golden files, test server), procedures, views, styles, start, publishing |
-| `publishing\` | `drive-ids.txt` (Drive ID of the `.exe`, checked in, not a secret), `publish.cmd` (release by double-click), `write-launcher-json.ps1` (writes `.exe` and `launcher.json` to `release\`, caller: `dotnet publish` with `-p:LauncherReleaseDir=<folder>` from `publish.cmd` (target `WriteLauncherJson` in the App project); never downgrades and takes no test EXE.), templates `launcher.example.json` and `mods.example.json` |
+| `publishing\` | `drive-ids.txt` (Drive ID of the `.exe`, checked in, not a secret), `publish.cmd` (release for Windows and Linux by double-click), `write-launcher-json.ps1` (writes `.exe` and `launcher.json` to `release\`, caller: `dotnet publish` with `-p:LauncherReleaseDir=<folder>` from `publish.cmd` (target `WriteLauncherJson` in the App project); never downgrades and takes no test EXE.), templates `launcher.example.json` and `mods.example.json` |
 | `feed\` | `mods.json` and `launcher.json`, which the launcher loads from GitHub (`raw.githubusercontent.com/JFU86/AmongGooseInstaller/main/feed/…`) |
 | `CHANGELOG.md` | Changes per version |
-| `bin\avalonia\` | Output of `publish.cmd` (`win-x64\`) and of the test `.exe` (`win-x64-testroot\`), not in the repository |
-| `release\` | Output of `publish.cmd` (`.exe` and `launcher.json`, only these two files), not in the repository; exactly these files are uploaded |
+| `bin\avalonia\` | Output of `publish.cmd` (`win-x64\`, `linux-x64\`) and of the test `.exe` (`win-x64-testroot\`), not in the repository |
+| `release\` | Output of `publish.cmd`: `.exe` and `launcher.json` for Windows, `AmongUsModInstaller` and `launcher-linux.json` for Linux, only these files, not in the repository; exactly these files are uploaded |
 
 ---
 

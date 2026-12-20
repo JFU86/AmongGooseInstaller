@@ -26,7 +26,7 @@ public sealed class ProblemReport(LauncherCore core, IScreenInfo? screen)
         sb.AppendLine(Strings.Report_Title);
         sb.AppendLine(string.Format(Strings.Report_Created, UtcNow().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)));
         sb.AppendLine("Launcher: " + core.Update.CurrentText + " · " + Safe(Setup));
-        sb.AppendLine("Windows: " + Safe(() => core.Platform.SystemInfo.OperatingSystem) + " · " + Safe(Screen));
+        sb.AppendLine((OperatingSystem.IsWindows() ? "Windows: " : "Linux: ") + Safe(() => core.Platform.SystemInfo.OperatingSystem) + " · " + Safe(Screen));
         sb.AppendLine("Steam: " + Safe(Steam));
         sb.AppendLine(string.Format(Strings.Report_Original, Safe(Original)));
         sb.AppendLine("Mods:");

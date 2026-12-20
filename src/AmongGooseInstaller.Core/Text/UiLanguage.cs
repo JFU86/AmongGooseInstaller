@@ -31,7 +31,7 @@ public static partial class UiLanguage
     /// <summary>Language of the first start: German if the Windows display language is German, otherwise English.</summary>
     public static string Detect()
     {
-        if (!OperatingSystem.IsWindows()) return English;
+        if (!OperatingSystem.IsWindows()) return FromLocale(Environment.GetEnvironmentVariable);
         try
         {
             // LANGID: the low ten bits are the primary language (0x07 = German)
@@ -41,6 +41,13 @@ public static partial class UiLanguage
         {
             return English;
         }
+    }
+
+    /// <summary>Language from the locale variables, e.g. LANG=de_DE.UTF-8; the first one set decides.</summary>
+    internal static string FromLocale(Func<string, string?> variable)
+    {
+        string? locale = new[] { "LC_ALL", "LC_MESSAGES", "LANG" }.Select(variable).FirstOrDefault(v => !string.IsNullOrEmpty(v));
+        return locale != null && locale.StartsWith("de", StringComparison.OrdinalIgnoreCase) ? German : English;
     }
 
     /// <summary>The stored language if there is one, otherwise the detected one.</summary>

@@ -14,9 +14,9 @@ public static class DriveSource
     /// </summary>
     public const string DownloadBase = "https://drive.usercontent.google.com/download";
 
-    /// <summary>The Drive ID of the launcher EXE from <c>publishing\drive-ids.txt</c> (for <c>--check-sources</c>).</summary>
+    /// <summary>The Drive ID of the launcher for this system from <c>publishing\drive-ids.txt</c> (for <c>--check-sources</c>).</summary>
     public static IReadOnlyList<(string Name, string Id)> AllIds() =>
-    [
-        ("AmongUsModInstaller.exe", DriveIds.LauncherExe),
-    ];
+        OperatingSystem.IsWindows() ? [("AmongUsModInstaller.exe", DriveIds.LauncherExe)]
+        : DriveIds.LauncherLinux.Length > 0 ? [("AmongUsModInstaller", DriveIds.LauncherLinux)]
+        : [];
 }

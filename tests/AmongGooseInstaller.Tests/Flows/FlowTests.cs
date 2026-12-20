@@ -234,7 +234,7 @@ public class FlowTests
     {
         byte[] exe = Encoding.ASCII.GetBytes("neuer Launcher");
         string hash = Convert.ToHexStringLower(SHA256.HashData(exe));
-        using var flow = new Flow(r => Flow.IsFeed(r, FeedSource.LauncherJson)
+        using var flow = new Flow(r => Flow.IsFeed(r, FeedSource.OwnLauncherJson)
             ? Reply.Ok(Encoding.UTF8.GetBytes($"{{\"version\":\"2.1.0\",\"file\":\"Neu.exe\",\"sha256\":\"{hash}\",\"notes\":\"Schneller\",\"drive\":\"{Flow.UpdateExeId}\"}}"), "application/octet-stream")
             : Flow.IsFile(r, Flow.UpdateExeId) ? Reply.Ok(exe) : Reply.Error(404, "Not Found"));
 

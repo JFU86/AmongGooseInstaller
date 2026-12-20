@@ -17,6 +17,8 @@ namespace AmongGooseInstaller.Core.Launcher;
 public sealed class SingleInstance
 {
     public const string DefaultMutexName = @"Local\AmongUsModLauncher.Instance";
+    /// <summary>On Linux every terminal is its own session, so the name must hold across sessions.</summary>
+    private const string LinuxMutexName = @"Global\AmongUsModLauncher.Instance";
     public const string LaunchPrefix = "launch:";
     public const string UninstallCommand = "uninstall";
 
@@ -40,7 +42,7 @@ public sealed class SingleInstance
 
     /// <summary>Mutex name for these paths.</summary>
     public static string MutexNameFor(IPlatformPaths paths) =>
-        DefaultMutexName + (paths.TestRoot == null ? "" : TestSuffix);
+        (OperatingSystem.IsWindows() ? DefaultMutexName : LinuxMutexName) + (paths.TestRoot == null ? "" : TestSuffix);
 
     /// <summary>Pipe name for these paths.</summary>
     public static string PipeNameFor(IPlatformPaths paths) =>
@@ -61,6 +63,7 @@ public sealed class SingleInstance
     /// <summary>Pipe name (as in earlier launcher versions): AmongUsModLauncher-&lt;session&gt;-&lt;user&gt;.</summary>
     public static string DefaultPipeName(string userName)
     {
+        if (!OperatingSystem.IsWindows()) return "AmongUsModLauncher-" + userName;
         using var self = Process.GetCurrentProcess();
         return "AmongUsModLauncher-" + self.SessionId.ToString(System.Globalization.CultureInfo.InvariantCulture) + "-" + userName;
     }
