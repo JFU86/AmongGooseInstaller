@@ -30,6 +30,13 @@
       "guide_en": "https://jfu86.github.io/AmongGooseInstaller/guides/gmia-en.html",
       "versions": [
         {
+          "version": "1.4.2",
+          "drive": "1bFexXbAnAPZ96WV4vcbiiDkZXCntB0Dr",
+          "sha256": "d9620016e14dd70d5cac5286e8c7da1673720ecdcc9fe9a80bb6b01328563106",
+          "amongUs": "2026.9.29",
+          "date": "2026-12-20"
+        },
+        {
           "version": "1.4.1",
           "drive": "1QAhQBKGd21nQtp5r4ZNiRdUbklxMD6LF",
           "date": "2026-07-11"
