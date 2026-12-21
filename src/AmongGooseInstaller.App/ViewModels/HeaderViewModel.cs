@@ -36,9 +36,12 @@ public sealed partial class HeaderViewModel : ObservableObject
     /// <summary>Dot in the chip blinks (0.9 s there and back).</summary>
     public bool IsSteamStarting => SteamChipKind == SteamChipKind.Starting;
 
-    /// <summary>" · v2.0.0" after the title, set on load.</summary>
+    /// <summary>" · v2.0.0 · Windows" after the title, set on load.</summary>
     [ObservableProperty]
     public partial string VersionText { get; set; } = "";
+
+    /// <summary>Operating system of this build in the subtitle (a product name, the same in every language).</summary>
+    public static string OsName => OperatingSystem.IsWindows() ? "Windows" : OperatingSystem.IsLinux() ? "Linux" : "macOS";
 
     /// <summary>
     /// Open a link: only the browser, the launcher stays open (no Steam, no minimizing). The address is checked

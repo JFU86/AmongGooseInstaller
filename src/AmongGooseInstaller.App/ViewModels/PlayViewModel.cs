@@ -66,9 +66,17 @@ public sealed partial class PlayViewModel : ObservableObject
     [ObservableProperty]
     public partial string EmptyText { get; private set; } = "";
 
+    /// <summary>
+    /// From the start until the first rows arrive: the list shows a loading animation instead of the link rows
+    /// alone (reading the install state and finding Steam takes a moment).
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsStarting { get; private set; } = true;
+
     /// <summary>Take over new rows; <paramref name="loading"/>: the version list is loading right now.</summary>
     public void Apply(IReadOnlyList<ModEntry> entries, bool loading)
     {
+        IsStarting = false;
         Rows.Clear();
         foreach (var e in entries)
             Rows.Add(new ModRowViewModel(this, _ctx.Busy, e, !e.IsOriginal && InstallService.ReinstallVersion(e, _catalog.Versions) != null));

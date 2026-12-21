@@ -38,9 +38,18 @@
     <TextBlock x:Name="ModsEmptyText" IsVisible="{Binding Play.ShowEmpty}" Text="{Binding Play.EmptyText}" Margin="4,0,0,14"
                FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" />
 
+    <!-- From the start until the first rows: wandering bar instead of an empty list with the link rows alone.
+         Bound to IsStarting so the animation stops once the panel is hidden -->
+    <StackPanel x:Name="StartingPanel" IsVisible="{Binding Play.IsStarting}" Margin="4,24,4,24" Spacing="12">
+      <ProgressBar Theme="{StaticResource StatusProgress}" Height="4" IsIndeterminate="{Binding Play.IsStarting}"
+                   AutomationProperties.Name="{x:Static t:Strings.Play_Loading}" />
+      <TextBlock Text="{x:Static t:Strings.Play_Loading}" HorizontalAlignment="Center"
+                 FontSize="12.5" Foreground="{StaticResource MutedBrush}" />
+    </StackPanel>
+
     <!-- Links to the web from mods.json (Shadow Saloon first; without a loaded list the built-in row): same
-         layout as a mod row, "Öffnen" starts the browser -->
-    <ItemsControl x:Name="LinksList" ItemsSource="{Binding Play.Links}" Focusable="False">
+         layout as a mod row, "Öffnen" starts the browser. Hidden while starting -->
+    <ItemsControl x:Name="LinksList" ItemsSource="{Binding Play.Links}" Focusable="False" IsVisible="{Binding !Play.IsStarting}">
       <ItemsControl.ItemTemplate>
         <DataTemplate x:DataType="vm:LinkRowViewModel">
           <Border Padding="14" CornerRadius="14" BorderThickness="1" Margin="0,0,0,10"

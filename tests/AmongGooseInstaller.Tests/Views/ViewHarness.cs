@@ -91,7 +91,7 @@ internal sealed class ViewScene : IDisposable
             Installed(common, Gmia140.FolderName + " (2)", Gmia140);
         }
         Main = AppServices.CreateMain(Test.Core, Ui.Platform, []);
-        Main.Header.VersionText = " · v2.0.0";
+        Main.Header.VersionText = " · v2.0.0 · Windows";
         Main.Steam.Initialize(Main.Steam.Probe());   // as at the start: chip, original, lock of the Install tab
         Main.Install.UpdateInstallLock();
     }

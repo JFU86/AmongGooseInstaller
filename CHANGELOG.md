@@ -5,6 +5,12 @@ All notable changes to the Among Goose Mod Launcher (until 2.0.0 "Among Us Mod L
 ## 2.0.0
 
 ### Changed
+- **Loading animation at start:** Until the mod rows are built, the "Play" tab shows a moving bar with "Loading mods …"
+  instead of the link row alone.
+- **Reload in the "Play" tab:** A button next to the tabs reloads the list, like the one next to the version
+  selection in the "Install" tab (same lock during work, spins while loading).
+- **Operating system in the subtitle:** The header reads "v2.0.0 · Windows" or "v2.0.0 · Linux" and is shown right at
+  the start instead of only after the list is built.
 - **Texts from tables, English and German:** Every text players see now comes from `Core\Text\Strings.resx` (English) and
   `Strings.de.resx` (German) instead of being written into the code; the German wording is unchanged. The message
   texts that the log, the self-test and `--check-sources` write follow the chosen language as well. Number formats follow it too

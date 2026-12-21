@@ -20,11 +20,13 @@ public class MainViewModelTests
         using var flow = new Flow(Server(Flow.Gmia141, Flow.Gmia140));
         flow.SteamWithOriginal();
 
-        await flow.Main.InitializeAsync();
+        var init = flow.Main.InitializeAsync();
+        // Version and system are there right away, not only once the list is built
+        Assert.Equal(" · v2.0.0 · " + (OperatingSystem.IsWindows() ? "Windows" : "Linux"), flow.Main.Header.VersionText);
+        await init;
         await Flow.Until(() => flow.Status.Message == "Bereit. Mod auswählen und starten.", "List loaded");
         await Flow.Until(() => flow.Main.Welcome.IsOpen, "Welcome");
 
-        Assert.Equal(" · v2.0.0", flow.Main.Header.VersionText);
         Assert.Equal("Steam läuft", flow.Main.Header.SteamChipText);
         Assert.True(flow.Main.Play.Rows[0].IsOriginal);
         var gmia = flow.Main.Play.Rows[1];

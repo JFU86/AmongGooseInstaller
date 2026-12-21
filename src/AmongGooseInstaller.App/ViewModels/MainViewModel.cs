@@ -134,6 +134,8 @@ public sealed partial class MainViewModel : ObservableObject
     public async Task InitializeAsync()
     {
         var core = Context.Core;
+        // Known from the start: show it with the window, not only once the list is built
+        Header.VersionText = " · v" + core.Update.CurrentText + " · " + HeaderViewModel.OsName;
         await Task.Run(core.State.Load);
         bool shortcut = core.Prefs.ModShortcut;
         // Anyone who has changed the storage location once sees it expanded – the deviation should not go unnoticed
@@ -154,7 +156,6 @@ public sealed partial class MainViewModel : ObservableObject
         _ = Context.Crash.Guard(Sessions.RecoverAsync);
         _ = Context.Crash.Guard(LoadManifestAsync);
 
-        Header.VersionText = " · v" + core.Update.CurrentText;
         if (_launchFolder == null)   // started via shortcut: do not disturb
         {
             _ = Context.Crash.Guard(CheckLauncherUpdateAsync);

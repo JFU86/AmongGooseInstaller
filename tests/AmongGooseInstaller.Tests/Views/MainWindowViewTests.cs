@@ -113,8 +113,17 @@ public class MainWindowViewTests
     {
         BindingErrors.Start();
         using var s = new ViewScene(mods: false).Show();
+        // Before the first rows: loading animation, no link row alone
+        Assert.True(s.Visible("StartingPanel"));
+        Assert.True(s.Find<StackPanel>("StartingPanel").Children.OfType<ProgressBar>().Single().IsIndeterminate);
+        Assert.False(s.Visible("LinksList"));
+        ViewShots.Save(s.Window, "04-play-starting", "Start before the first rows");
         AmongGooseInstaller.App.Services.ModEntry[] onlyOriginal = [AmongGooseInstaller.App.Services.ModEntry.CreateOriginal(true, s.OriginalExe)];
         s.Main.Play.Apply(onlyOriginal, loading: true);
+        ViewScene.Pump();
+        Assert.False(s.Visible("StartingPanel"));
+        Assert.False(s.Find<StackPanel>("StartingPanel").Children.OfType<ProgressBar>().Single().IsIndeterminate);
+        Assert.True(s.Visible("LinksList"));
         s.Main.Status.Set(StatusKind.Info, 0, "Mods werden geladen …", indeterminate: true);
         ViewScene.Pump();
         Assert.True(s.Visible("ModsEmptyText"));
@@ -558,6 +567,37 @@ public class MainWindowViewTests
         Assert.False(hit != null && (ReferenceEquals(hit, panel) || panel.IsVisualAncestorOf(hit)), "Click lands in the empty area");
     }
 
+    [AvaloniaFact]
+    public void Play_Tab_Reloads_The_List_Like_The_Install_Tab_And_Is_Locked_During_Work()
+    {
+        BindingErrors.Start();
+        using var s = new ViewScene(mods: false).Show();
+        Assert.False(s.Visible("PlayRefreshButton"));   // not while starting
+        s.WithRows();
+        ViewScene.Pump();
+        var button = s.Find<Button>("PlayRefreshButton");
+        Assert.True(button.IsEffectivelyVisible);
+        Assert.Equal("Liste neu laden", ViewScene.NameOf(button));
+        Assert.Same(s.Main.Install.RefreshCommand, button.Command);
+        Assert.True(button.IsEnabled);
+
+        s.Main.Context.Busy.Set(true);
+        s.Main.Install.UpdateInstallLock();
+        ViewScene.Pump();
+        Assert.False(button.IsEnabled);
+        s.Main.Context.Busy.Set(false);
+        s.Main.Install.UpdateInstallLock();
+        ViewScene.Pump();
+        ViewShots.Save(s.Window, "06-play-reload", "Reload button next to the tabs");
+
+        // Installieren has its own button: the one next to the tabs goes away there
+        s.Main.SelectedTab = MainTab.Install;
+        ViewScene.Pump();
+        Assert.False(button.IsEffectivelyVisible);
+        ViewShots.Save(s.Window, "07-install-no-tab-reload", "Install tab without the reload button next to the tabs");
+        BindingErrors.AssertNone();
+    }
+
     /// <summary>
     /// At rest no animation runs, not even in invisible elements (indeterminate bar with
     /// "Mods werden geladen …", reload icon in the covered tab). Control: in the visible tab it spins.
@@ -575,12 +615,15 @@ public class MainWindowViewTests
         s.Main.Install.IsLoading = true;
         ViewScene.Pump(5);
         Assert.False(s.Find<ProgressBar>("StatusProgress").IsIndeterminate);
-        Assert.Empty(Animated(s.Window));
+        // Only "Neu laden" of the visible tab Spielen spins
+        Assert.Contains("PlayRefreshSpin", Animated(s.Window));
+        Assert.All(Animated(s.Window), n => Assert.Equal("PlayRefreshSpin", n));
 
-        // Control: tab Install visible, "Neu laden" spins – the search finds running animations
+        // Tab Install visible: its "Neu laden" spins, the one of the covered tab Spielen stands still
         s.Main.SelectedTab = MainTab.Install;
         ViewScene.Pump(5);
         Assert.Contains("RefreshSpin", Animated(s.Window));
+        Assert.DoesNotContain("PlayRefreshSpin", Animated(s.Window));
         s.Main.Install.IsLoading = false;
         s.Main.SelectedTab = MainTab.Play;
 
